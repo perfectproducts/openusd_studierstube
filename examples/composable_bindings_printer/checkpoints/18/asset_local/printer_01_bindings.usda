@@ -1,0 +1,19 @@
+#usda 1.0
+(
+    doc = "Asset-local source identities of printer SN-2026-001, authored at /Printer."
+)
+
+over "Printer" (
+    assetInfo = {
+        dictionary sourceIds = {
+            dictionary erp = {
+                string id = "EQ-4711"
+            }
+            dictionary print_farm = {
+                string id = "PRN-01"
+            }
+        }
+    }
+)
+{
+}

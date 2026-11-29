@@ -1,0 +1,26 @@
+#usda 1.0
+(
+    doc = "Planning application: show printers as simplified envelopes. Selection only; no geometry."
+)
+
+over "World"
+{
+    over "Factory"
+    {
+        over "Printer_01" (
+            variants = {
+                string representation = "simplified"
+            }
+        )
+        {
+        }
+
+        over "Printer_02" (
+            variants = {
+                string representation = "simplified"
+            }
+        )
+        {
+        }
+    }
+}

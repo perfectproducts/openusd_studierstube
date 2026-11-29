@@ -1,0 +1,11 @@
+$ uv run scripts/inspect_bindings.py checkpoints/07/twin.usda --mute erp_binding.usda --resolve erp EQ-4711
+muted checkpoints/07/erp_binding.usda
+/World/Factory/Printer_01
+  serialNumber : SN-2026-001
+  sourceIds.maintenance : M-0815
+  sourceIds.print_farm  : PRN-01
+  Geometry     : 8 prims, bounds (1.5, 0.5, 0.0) .. (2.5, 1.5, 1.65)
+index:
+  ('maintenance', 'M-0815') -> ['/World/Factory/Printer_01']
+  ('print_farm', 'PRN-01') -> ['/World/Factory/Printer_01']
+resolve (erp, EQ-4711) -> UNMATCHED

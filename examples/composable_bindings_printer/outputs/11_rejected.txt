@@ -1,0 +1,2 @@
+$ uv run scripts/offline_edge.py --contract contracts/base_11 --mapping contracts/adapters/print_farm.json --input contracts/readings/ch11_rejected.jsonl
+record 1 rejected: Event type is not applicable to print_farm/PRN-07

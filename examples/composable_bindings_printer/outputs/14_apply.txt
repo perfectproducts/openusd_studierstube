@@ -1,0 +1,8 @@
+$ uv run scripts/live_state.py apply checkpoints/14/twin.usda out/ch14_events.jsonl --view contracts/base_14/view.json --snapshot out/ch14_snapshot
+2026-11-27T09:04:00Z print_farm/PRN-01: printer.chamberTemperature=35 Cel (alarm: no) -> /World/Factory/Printer_01
+2026-11-27T09:04:10Z print_farm/PRN-01: printer.chamberTemperature=50 Cel (alarm: no) -> /World/Factory/Printer_01
+2026-11-27T09:04:20Z print_farm/PRN-01: printer.chamberTemperature=60 Cel (alarm: no) -> /World/Factory/Printer_01
+2026-11-27T09:04:30Z print_farm/PRN-01: printer.chamberTemperature=65 Cel ALARM -> /World/Factory/Printer_01
+composed state:
+  /World/Factory/Printer_01: {'live:chamberTemperature': 65.0}  StatusLight=(0.9, 0.05, 0.02)
+snapshot written: usdview out/ch14_snapshot/view.usda

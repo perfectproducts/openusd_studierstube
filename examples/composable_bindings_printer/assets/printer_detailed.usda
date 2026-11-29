@@ -1,0 +1,13 @@
+#usda 1.0
+(
+    defaultPrim = "Geometry"
+    metersPerUnit = 1
+    upAxis = "Z"
+    doc = "Detailed printer geometry. Default: the procedural fallback. Run scripts/fetch_assets.py to use the SimReady asset instead."
+)
+
+def Xform "Geometry" (
+    prepend references = @./procedural_printer.usda@
+)
+{
+}

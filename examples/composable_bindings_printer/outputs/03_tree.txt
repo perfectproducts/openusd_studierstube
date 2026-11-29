@@ -1,0 +1,6 @@
+$ uv run scripts/inspect_bindings.py checkpoints/03/factory.usda --tree 4
+Xform World  kind=assembly
+    Xform Factory  kind=group
+        Xform Printer_01  kind=component  serialNumber=SN-2026-001
+            Xform Geometry
+            Sphere StatusLight

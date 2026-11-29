@@ -1,0 +1,11 @@
+$ uv run scripts/inspect_bindings.py checkpoints/01/printer_type.usda --tree 3
+Xform Printer  kind=component
+    Xform Geometry
+        Cube Cabinet
+        Cube Chamber
+        Cube Lid
+        Cube Bed
+        Cube Gantry
+        Cylinder Nozzle
+        Cube Screen
+    Sphere StatusLight

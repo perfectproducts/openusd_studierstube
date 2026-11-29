@@ -1,0 +1,42 @@
+# References
+
+## Sources
+
+* **White paper:** Christoph Berlin, Aaron Luk, *Composable Bindings: Simplified System Integration*, Microsoft and NVIDIA, November 2025. Link used by the reference sample: <https://aka.ms/ComposableBindings>. The tutorial follows the sample's interpretation; the paper itself was not re-quoted here.
+* **Reference sample:** NVIDIA, *Composable Bindings Reference Sample*, version 0.3.0, Apache-2.0, in [NVIDIA-Omniverse/omniverse-labs `samples/composable-bindings-reference-sample`](https://github.com/NVIDIA-Omniverse/omniverse-labs/tree/main/samples/composable-bindings-reference-sample). Inspected at commit `4d41d90fe308c127242b2549731a800396cd80f1` (2026-11-18): `README.md`, `docs/reference/{ARCHITECTURE,CONFIGURATION,SOURCES,USD_BINDINGS,SCENE_COLORS,KIT}.md`, `source/composable_bindings/reference/{cli,config,composition,json_source,model,service,simulation,transport}.py`.
+* **Source identity in OpenUSD:** [OpenUSD-proposals#105](https://github.com/PixarAnimationStudios/OpenUSD-proposals/pull/105), *Separation of Concerns for Identifiers in USD*. The `assetInfo.sourceIds.<system>.id` spelling is the sample's convention inspired by it, **not** an accepted OpenUSD schema. The sample states this explicitly. Its status was not re-verified beyond that statement for this tutorial.
+* **3D printer asset:** NVIDIA SimReady Assets, `equipment_3d_printer_a01`, CC-BY-4.0, from the Hugging Face dataset [nvidia/simready-assets](https://huggingface.co/datasets/nvidia/simready-assets) (package `simready.hf.nvidia.simready-assets.equipment_3d_printer_a01.2026.10.09_020806419601`). Not redistributed; fetched by `scripts/fetch_assets.py`.
+
+## OpenUSD API used
+
+* [`UsdPrim` asset info](https://openusd.org/release/api/class_usd_prim.html): `GetAssetInfo`, `GetAssetInfoByKey`, `SetAssetInfoByKey`, `GetPrimStack`
+* [`UsdStage`](https://openusd.org/release/api/class_usd_stage.html): `MuteLayer`, `UnmuteLayer`, `GetSessionLayer`, `GetCompositionErrors`
+* [`UsdEditContext`](https://openusd.org/release/api/class_usd_edit_context.html), [`UsdVariantSet`](https://openusd.org/release/api/class_usd_variant_set.html), `UsdUtils.ComputeAllDependencies`
+* Standards in the event envelope: [CloudEvents 1.0](https://cloudevents.io/), [OpenTelemetry metrics data model (gauge)](https://opentelemetry.io/docs/specs/otel/metrics/data-model/). The sample implements a limited OTLP-shaped profile by hand.
+
+## Versions
+
+| Component | Version |
+|---|---|
+| usd-core | 26.11 (pinned in `pyproject.toml`) |
+| Python (OpenUSD scripts) | 3.11–3.13; developed with 3.12.13 |
+| Reference sample | 0.3.0 (Python 3.9+, stdlib only) |
+| MkDocs / Material | 1.6.1 / 9.6.19 |
+| Developed on | Windows 11 |
+
+## Files
+
+| Path | Purpose |
+|---|---|
+| `checkpoints/NN/` | cumulative OpenUSD layers per chapter (generated) |
+| `assets/` | procedural fallback, simplified box, collision proxy, `printer_detailed.usda` switch |
+| `contracts/` | base contracts, fragments, adapter mappings, simulated native records |
+| `scripts/generate_checkpoints.py` | writes all checkpoints |
+| `scripts/fetch_assets.py` | downloads the SimReady printer / switches back |
+| `scripts/inspect_bindings.py` | tree, identities, prim stack, muting, resolve |
+| `scripts/live_state.py` | OpenUSD client: `session`, `apply`, `listen` |
+| `scripts/offline_edge.py` | offline stand-in for adapter + edge (not the sample) |
+| `scripts/variant_demo.py`, `scripts/ch08_index.py` | chapter demos |
+| `scripts/validate_examples.py` | 294 OpenUSD checks |
+| `scripts/validate_contracts.py` | contract checks with the sample's own code |
+| `scripts/capture_outputs.py`, `scripts/make_illustrations.py` | regenerate page outputs and figures |

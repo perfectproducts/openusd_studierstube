@@ -1,0 +1,3 @@
+$ uv run scripts/offline_edge.py --contract contracts/base_11 --mapping contracts/adapters/print_farm_nozzle.json --input contracts/readings/ch15_nozzle.jsonl
+record 1 rejected: Undeclared event type org.example.printfarm.nozzle.v1
+record 2 rejected: Undeclared event type org.example.printfarm.nozzle.v1

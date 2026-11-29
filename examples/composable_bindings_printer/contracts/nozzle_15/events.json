@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "events": [
+    {
+      "type": "org.example.printfarm.nozzle.v1",
+      "source": "print_farm",
+      "assets": [
+        "PRN-01"
+      ],
+      "metrics": [
+        {
+          "name": "printer.nozzleTemperature",
+          "unit": "Cel"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "metric": "printer.chamberTemperature",
+      "threshold": 60
+    }
+  ]
+}

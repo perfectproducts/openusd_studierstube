@@ -1,0 +1,7 @@
+$ uv run scripts/live_state.py apply checkpoints/17/twin.usda out/ch17_events.jsonl --view contracts/base_17/view.json --snapshot out/ch17_snapshot
+2026-11-27T09:07:00Z print_farm/PRN-01: printer.chamberTemperature=65 Cel ALARM -> /World/Factory/Printer_01
+2026-11-27T09:07:00Z print_farm/PRN-02: printer.chamberTemperature=42 Cel (alarm: no) -> /World/Factory/Printer_02
+composed state:
+  /World/Factory/Printer_01: {'live:chamberTemperature': 65.0}  StatusLight=(0.9, 0.05, 0.02)
+  /World/Factory/Printer_02: {'live:chamberTemperature': 42.0}  StatusLight=(0.135, 0.185, 0.812)
+snapshot written: usdview out/ch17_snapshot/view.usda
