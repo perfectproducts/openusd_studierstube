@@ -2,13 +2,13 @@
 
 ![Chapter 12 illustration](img/12.svg)
 
-**Question.** An event for `(print_farm, PRN-01)` arrives. How does it reach `/World/Factory/Printer_01`, and what happens when the binding is gone?
+In the last chapter we got validated events flowing out of the edge. Now let's bring them onto the stage. When an event for `(print_farm, PRN-01)` arrives, it should reach `/World/Factory/Printer_01`, and we also want to know what happens when the binding is gone.
 
-**Start:** `checkpoints/12/` (layers of 06) and `contracts/base_11`. **New:** `scripts/live_state.py`, a small OpenUSD client.
+**You start with:** `checkpoints/12/` (layers of 06) and `contracts/base_11`. **New:** `scripts/live_state.py`, a small OpenUSD client.
 
-## From envelope to key
+## Turn the envelope into a key
 
-The client never parses prim paths out of events. It normalizes the CloudEvents identity into a key:
+Our client never parses prim paths out of events. Instead, it normalizes the CloudEvents identity into a key:
 
 | Event field | Value | Key part |
 |---|---|---|
@@ -22,7 +22,9 @@ Then it looks the key up in the index of chapter 08 and writes `live:chamberTemp
 --8<-- "scripts/live_state.py:55:81"
 ```
 
-## Run it
+## Run the client
+
+Let's send two readings and watch the value change:
 
 === "With the reference sample"
 
@@ -52,11 +54,11 @@ Then it looks the key up in the index of chapter 08 and writes `live:chamberTemp
     --8<-- "outputs/12_apply.txt"
     ```
 
-**Expected:** the value goes from 54 to 65 on `/World/Factory/Printer_01`, and the persistent layers stay unchanged (asserted in `validate_examples.py`). The status light is still neutral grey: color comes in chapter 14.
+**You should see** the value go from 54 to 65 on `/World/Factory/Printer_01`, while the persistent layers stay unchanged (asserted in `validate_examples.py`). The status light is still neutral grey: we'll add color in chapter 14.
 
-## When the binding disappears
+## Remove the binding mid-stream
 
-Mute the fleet binding layer mid-stream. `out/ch12_scenario.jsonl` (written by `scripts/capture_outputs.py`) interleaves the events with two tutorial-only directives, `{"mute": "fleet_binding.usda"}` and `{"unmute": …}`. You can also add those lines to any events file yourself:
+Now let's break things on purpose and mute the fleet binding layer mid-stream. `out/ch12_scenario.jsonl` (written by `scripts/capture_outputs.py`) interleaves the events with two tutorial-only directives, `{"mute": "fleet_binding.usda"}` and `{"unmute": …}`. You can also add those lines to any events file yourself:
 
 ```text
 --8<-- "outputs/12_scenario.txt"
@@ -68,7 +70,9 @@ Three things happen, in this order:
 2. The next event is **UNMATCHED**. Nothing is guessed.
 3. The event was still accepted and published by the service. Console, dashboards and logs keep receiving it, because they do not depend on the OpenUSD binding.
 
-## Composition
+## See how it composes
+
+The event travels through the key and the index into the session layer. Muting the binding layer takes the key out of the index:
 
 ```mermaid
 flowchart LR
@@ -80,11 +84,15 @@ flowchart LR
   classDef new stroke:#d97706,stroke-width:3px
 ```
 
-## How the sample's Kit client behaves
+## Compare with the sample's Kit client
 
 The Kit extension (not used here) shows gauges in its UI, marks authored IDs missing from the catalog as **UNMATCHED**, and rematches on scene or catalog changes. It can load our scene: start it with `--/exts/omni.example.reference_client/stageFile=<absolute path>/checkpoints/14/twin.usda` (see the sample's `KIT.md`). This was **not tested** for this tutorial.
 
-**Unchanged:** all files.
+No files changed in this chapter.
+
+## Where we are
+
+Live readings now land on the right prim, and they disappear cleanly when the binding goes away. The client just shows numbers, though. In the next chapter, let's decide, once and at the edge, when a temperature counts as too hot.
 
 !!! question "Discussion"
     Clearing stale state is a choice. Name a situation where *keeping* the last value (marked stale) would be the better behavior.

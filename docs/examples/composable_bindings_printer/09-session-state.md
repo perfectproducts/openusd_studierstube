@@ -2,16 +2,16 @@
 
 ![Chapter 09 illustration](img/09.svg)
 
-**Question.** A temperature changes every few seconds. Where can it live on the stage without ending up in any file?
+In the last chapter we built an index that finds the prim for a `(system, id)` key. Now that we know *where* a reading belongs, let's decide *how* to store it. A temperature changes every few seconds, so it needs a place on the stage that never ends up in any file.
 
-**Start / result:** `checkpoints/09/` (layers unchanged since 06).
+**You start with:** `checkpoints/09/` (layers unchanged since 06). **You end with:** the same files, untouched, and a value that exists only in memory.
 
 !!! info "A teaching extension"
     Writing measurements as `live:*` attributes is a convention of this tutorial. It is not a standardized telemetry schema, and the reference sample does not require it. The sample's Kit client keeps values in its UI and writes only display colors (chapter 14).
 
 ## Author a simulated value by hand
 
-Every stage has a **session layer**: an anonymous, in-memory layer that is stronger than the root layer stack and is never saved by `Stage.Save()`.
+Every stage has a **session layer**: an anonymous, in-memory layer that is stronger than the root layer stack and is never saved by `Stage.Save()`. Let's write a value into it:
 
 ```python
 from pxr import Usd, Sdf
@@ -21,13 +21,15 @@ with Usd.EditContext(stage, stage.GetSessionLayer()):
     prim.CreateAttribute("live:chamberTemperature", Sdf.ValueTypeNames.Float, custom=True).Set(65.0)
 ```
 
-`scripts/live_state.py session` runs this and then checks the consequences:
+## Check the consequences
+
+`scripts/live_state.py session` runs exactly this and then checks what happened:
 
 ```text
 --8<-- "outputs/09_session.txt"
 ```
 
-**Expected (and observed):**
+**You should see** (and the run confirms):
 
 * the value exists in **this** running stage only;
 * it was authored in the anonymous session layer;
@@ -37,7 +39,9 @@ with Usd.EditContext(stage, stage.GetSessionLayer()):
 
 `validate_examples.py` also calls `stage.Save()` and confirms the files are still unchanged.
 
-## Composition
+## See how it composes
+
+The session layer sits above everything we have authored so far:
 
 ```mermaid
 flowchart TB
@@ -46,17 +50,21 @@ flowchart TB
   classDef new stroke:#d97706,stroke-width:3px
 ```
 
-## How the reference sample does it
+## Compare with the reference sample
 
-The sample's Kit client composes **its own anonymous sublayer under the session layer** and writes only `primvars:displayColor` there. Removing that private layer restores the asset's colors, and other session edits are untouched. Chapter 14 uses the same structure for the status light.
+The sample's Kit client composes **its own anonymous sublayer under the session layer** and writes only `primvars:displayColor` there. Removing that private layer restores the asset's colors, and other session edits are untouched. We'll use the same structure for the status light in chapter 14.
 
-## Try it
+## Try it yourself
 
 ```powershell
 uv run scripts/live_state.py session checkpoints/09/twin.usda
 ```
 
-**Unchanged:** every file on disk.
+Every file on disk stays unchanged.
+
+## Where we are
+
+We now have the whole OpenUSD side: identities, an index, and a place for transient state. What's missing is real data. In the next chapter, let's start Part 2 and bring a reading from the fleet manager into a common pipeline with an adapter.
 
 !!! question "Discussion"
     If transient values are never saved, how would you show "the temperature at 14:32 yesterday"? (Hint: that is a question for the source system's history, not for OpenUSD. See [Architecture](architecture.md).)

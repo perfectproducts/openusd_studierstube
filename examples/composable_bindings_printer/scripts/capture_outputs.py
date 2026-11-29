@@ -1,9 +1,9 @@
 """Run every offline command shown in the tutorial and store its real output.
 
 The pages include outputs/*.txt verbatim, so what you read is what these
-commands printed. Run from this folder with the procedural fallback active:
+commands printed. Run from this folder with the SimReady printer active:
 
-    uv run scripts/fetch_assets.py --use procedural
+    uv run scripts/fetch_assets.py
     uv run scripts/capture_outputs.py
 """
 import json
@@ -47,8 +47,8 @@ def edge(contract, mapping, readings, *adds, target=None):
 
 
 def main():
-    if "procedural" not in (HERE / "assets/printer_detailed.usda").read_text(encoding="utf-8"):
-        sys.exit("Switch to the procedural fallback first: uv run scripts/fetch_assets.py --use procedural")
+    if "vendor" not in (HERE / "assets/printer_detailed.usda").read_text(encoding="utf-8"):
+        sys.exit("Switch to the SimReady printer first: uv run scripts/fetch_assets.py")
     OUT.mkdir(exist_ok=True)
     WORK.mkdir(exist_ok=True)
     cmd("01_tree", "scripts/inspect_bindings.py", "checkpoints/01/printer_type.usda", "--tree", "3")

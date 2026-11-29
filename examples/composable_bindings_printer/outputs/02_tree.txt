@@ -1,4 +1,4 @@
 $ uv run scripts/inspect_bindings.py checkpoints/02/printer_01.usda --tree 2
 Xform Printer  kind=component  serialNumber=SN-2026-001
-    Xform Geometry
+    Xform Geometry  kind=subcomponent  {MuJoCo=Disabled}  {Newton=Disabled}  {PhysX=Enabled}
     Sphere StatusLight

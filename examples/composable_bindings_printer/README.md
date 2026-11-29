@@ -8,6 +8,7 @@ The tutorial text lives in the MkDocs site: `docs/examples/composable_bindings_p
 
 ```powershell
 uv sync
+uv run scripts/fetch_assets.py                 # NVIDIA's SimReady printer (CC-BY-4.0, ~30 MB); skip to use the procedural fallback
 uv run scripts/validate_examples.py            # 294 OpenUSD checks
 uv run scripts/inspect_bindings.py checkpoints/18/twin.usda
 ```
@@ -15,7 +16,6 @@ uv run scripts/inspect_bindings.py checkpoints/18/twin.usda
 Optional:
 
 ```powershell
-uv run scripts/fetch_assets.py                 # use NVIDIA's SimReady printer (CC-BY-4.0, ~30 MB)
 uv run scripts/validate_contracts.py --sample <path>/composable-bindings-reference-sample
 ```
 
@@ -33,7 +33,7 @@ uv run scripts/validate_contracts.py --sample <path>/composable-bindings-referen
 
 ```powershell
 uv run scripts/generate_checkpoints.py
-uv run scripts/fetch_assets.py --use procedural
+uv run scripts/fetch_assets.py
 uv run scripts/capture_outputs.py
 uv run scripts/make_illustrations.py
 ```

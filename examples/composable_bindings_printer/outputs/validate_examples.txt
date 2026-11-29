@@ -293,5 +293,5 @@ PASS 18 independent selections per printer
 PASS 18 simulation variant carries collision authoring
 PASS 18 two application stages select independently
 PASS 18 asset-local bindings travel with the asset to a new path
-detailed geometry: procedural fallback
+detailed geometry: SimReady asset (31 optional vendor textures not downloaded)
 294 / 294 checks passed

@@ -2,17 +2,19 @@
 
 ![Chapter 18 illustration](img/18.svg)
 
-**Question.** Planning wants boxes, simulation wants colliders, operations wants the detailed model, all for *the same printer*. How do we switch representations without touching identity?
+In the last chapter we added a second printer of the same type. Now let's look at one printer from several angles: planning wants boxes, simulation wants colliders, operations wants the detailed model, all for *the same printer*. Let's switch representations without touching identity.
 
-**Start:** `checkpoints/17/`. **Result:** `checkpoints/18/`.
+**You start with:** `checkpoints/17/`. **You end with:** `checkpoints/18/`.
 
-## A variant set on the product type
+## Add a variant set to the product type
+
+Let's put the representations where all printers can share them, on the product type:
 
 ```usda title="checkpoints/18/printer_type.usda"
 --8<-- "checkpoints/18/printer_type.usda"
 ```
 
-Rules followed here:
+A few rules we followed here:
 
 * The original `Geometry` reference moved **into** the `detailed` variant. No `Geometry` spec is left outside the variant set (`validate_examples.py` checks the layer). A local opinion outside the variants would be stronger than any variant and would quietly win.
 * `StatusLight` stays **outside** the variant set, with the same transform as in chapter 01. Identity and bindings live on the physical asset and the binding layers, placement lives in the factory. None of them is affected by the switch.
@@ -20,9 +22,33 @@ Rules followed here:
 * `simulation` is labeled honestly: [`printer_simulation.usda`](#the-representation-assets) is a **collision proxy**, two boxes with `PhysicsCollisionAPI`, no rigid body, mass or joints, and not run in a physics engine. (The SimReady asset itself also ships physics variants, which are a separate matter.)
 * One set with mutually exclusive choices is deliberate here. If level of detail and physics became independent, use two variant sets instead.
 
-## Select per application: `planning_view.usda`
+So the line between inside and outside the variant set is the line between *how we show the printer* and *which printer it is*:
 
-A planning application authors only a selection, in its own layer, composed above the factory:
+| Varies with the representation (inside the variant set) | Stays stable (outside the variant set) |
+|---|---|
+| geometry | serial number |
+| representation-specific materials | source-system bindings |
+| collision shapes | `StatusLight` and its path |
+| physics authoring | live telemetry in the session layer |
+| | placement in the factory |
+
+Here are the three representations of `Printer_01`, rendered with ovrtx. The `StatusLight` stays in the same spot in all three:
+
+=== "detailed"
+
+    ![Detailed representation: the SimReady printer](img/render_18_detailed.png)
+
+=== "simplified"
+
+    ![Simplified representation: a box with the same footprint and height](img/render_18_simplified.png)
+
+=== "simulation"
+
+    ![Simulation representation: the green collision proxy](img/render_18_simulation.png)
+
+## Select a representation per application
+
+Now let's play the planning application. It authors only a selection, in its own layer, `planning_view.usda`, composed above the factory:
 
 ```usda title="checkpoints/18/planning_view.usda"
 --8<-- "checkpoints/18/planning_view.usda"
@@ -36,13 +62,15 @@ A planning application authors only a selection, in its own layer, composed abov
 --8<-- "outputs/18_tree.txt"
 ```
 
-Mute `planning_view.usda` and the type's default `detailed` returns:
+If we mute `planning_view.usda`, the type's default `detailed` returns:
 
 ```text
 --8<-- "outputs/18_without_planning.txt"
 ```
 
-## Select at runtime, in the session layer
+## Select a representation at runtime
+
+An application can also switch at runtime. Let's author the selection in the session layer and check that the identity didn't move:
 
 ```python
 printer = stage.GetPrimAtPath("/World/Factory/Printer_01")
@@ -59,9 +87,11 @@ assert printer.GetAssetInfo() == before
 --8<-- "outputs/18_variants.txt"
 ```
 
-**Expected (and observed):** the `Geometry` children change, while the size, the identity, the `StatusLight`, the live value and the index lookup stay the same. `Printer_02` keeps its own selection. `validate_examples.py` also opens two independent stages on the same files and selects different representations in each.
+**You should see (and we observed)** the `Geometry` children change, while the size, the identity, the `StatusLight`, the live value and the index lookup stay the same. `Printer_02` keeps its own selection. `validate_examples.py` also opens two independent stages on the same files and selects different representations in each.
 
-## Composition
+## See how it composes
+
+The selection can come from three places, and the diagram shows all of them:
 
 ```mermaid
 flowchart TB
@@ -77,9 +107,9 @@ flowchart TB
 
 The selection is the strongest opinion for `variants` on the prim: session over `planning_view.usda` over the default authored in the type.
 
-## Optional refactor: bindings that travel with the asset
+## Optional: let the bindings travel with the asset
 
-Chapter 07 showed that scene-level overs depend on the path. The alternative is to compose the binding opinions **into the physical asset's own layer stack**, at `/Printer`, so they move wherever the asset is referenced. This is shown as a separate, explicit refactor in `checkpoints/18/asset_local/`. The main checkpoints are deliberately left as they are.
+Chapter 07 showed that scene-level overs depend on the path. Let's try the alternative: compose the binding opinions **into the physical asset's own layer stack**, at `/Printer`, so they move wherever the asset is referenced. We do this as a separate, explicit refactor in `checkpoints/18/asset_local/`. The main checkpoints are deliberately left as they are.
 
 === "printer_01_bindings.usda"
 
@@ -107,6 +137,8 @@ Trade-off: the binding now travels, but each integration must write into an asse
 
 ## The representation assets
 
+For reference, here are the two new representation assets:
+
 ??? note "assets/printer_simplified.usda and assets/printer_simulation.usda"
 
     ```usda
@@ -117,7 +149,7 @@ Trade-off: the binding now travels, but each integration must write into an asse
     --8<-- "assets/printer_simulation.usda"
     ```
 
-## Chapter 17 vs. chapter 18
+## Compare chapter 17 and chapter 18
 
 | | Chapter 17 | Chapter 18 |
 |---|---|---|
@@ -125,6 +157,10 @@ Trade-off: the binding now travels, but each integration must write into an asse
 | Mechanism | two physical assets referencing one type | one variant set on the type |
 | Identity | different per printer | unchanged by the switch |
 | Who chooses | the factory layout | each application (layer or session) |
+
+## Where we are
+
+We've reached the end of Part 3. One printer type with three representations, two physical printers with their own identities, three source systems bound by composition, and live readings that find their prim without a hard-coded mapping. Now that we've built every piece, let's step back and look at the whole picture in the [architecture overview](architecture.md), then put it all to use in the [hands-on recap](exercises.md).
 
 !!! question "Discussion"
     The selection lives in `planning_view.usda`. Could a *measurement* ever legitimately choose a representation (for example "show the collision proxy while the printer is in an alarm state")? Where would that logic live?

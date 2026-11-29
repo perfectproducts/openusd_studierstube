@@ -6,7 +6,7 @@ What was run for this tutorial, what passed, and what was **not** tested. Date: 
 
 `uv run scripts/validate_examples.py` → **294 / 294 checks passed**, both with the procedural fallback and with the SimReady asset (OpenUSD layers + MDL, textures not downloaded).
 
-??? example "Full output (procedural fallback)"
+??? example "Full output (SimReady asset)"
 
     ```text
     --8<-- "outputs/validate_examples.txt"
@@ -31,7 +31,7 @@ Covered:
 * **variant independence**: no `Geometry` outside the variant set, planning-view selection, default after muting, geometry changes while identity/light/live value/index stay, per-printer and per-stage independence, collision schema present;
 * asset-local bindings travel to a new scene path.
 
-Every captured output on the chapter pages comes from `scripts/capture_outputs.py` (procedural fallback).
+Every captured output on the chapter pages comes from `scripts/capture_outputs.py` (SimReady asset, textures not downloaded).
 
 ## Offline stand-in: run, but it is not the sample
 

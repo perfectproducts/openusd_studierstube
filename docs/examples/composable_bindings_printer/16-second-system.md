@@ -2,11 +2,11 @@
 
 ![Chapter 16 illustration](img/16.svg)
 
-**Question.** The ERP identity has been on the prim since chapter 05. What does it take to let ERP data flow?
+In the last chapter we extended the fleet manager's contract with a second metric. The ERP identity, however, has been on the prim since chapter 05 without any data behind it. Now let's see what it takes to let ERP data flow.
 
-**Start:** chapter 15. **New:** fragment `contracts/erp_16/`, mapping `contracts/adapters/erp.json`.
+**You start with:** chapter 15. **New:** fragment `contracts/erp_16/`, mapping `contracts/adapters/erp.json`.
 
-## The ERP fragment
+## Write the ERP fragment
 
 === "events.json"
 
@@ -32,24 +32,30 @@
     --8<-- "contracts/erp_16/rules.json"
     ```
 
-This fragment brings its **own asset** `(erp, EQ-4711)` and therefore its own `bindings.json` entry. The sample requires a catalog label for every declared asset.
+Unlike the nozzle fragment, this one brings its **own asset** `(erp, EQ-4711)` and therefore its own `bindings.json` entry. The sample requires a catalog label for every declared asset.
 
-## What fits the sample, and what does not
+## Decide what fits the sample, and what does not
 
-The sample transports **numeric gauges** only. A purchase price of 4500 fits: a finite number with unit `EUR`. The unit is a declared label (at most 32 characters). The sample does not interpret currencies, so any conversion belongs in the ERP adapter. An **acquisition date** or a supplier name would need string or date values, which the v0.3.0 schemas do not support. They are deliberately left out rather than squeezed into a number.
+Before we send anything, let's be honest about what the sample can carry. It transports **numeric gauges** only. A purchase price of 4500 fits: a finite number with unit `EUR`. The unit is a declared label (at most 32 characters). The sample does not interpret currencies, so any conversion belongs in the ERP adapter. An **acquisition date** or a supplier name would need string or date values, which the v0.3.0 schemas do not support. We deliberately leave them out rather than squeeze them into a number.
 
 Calling a purchase price "telemetry" is a stretch, and it is labeled as an illustration. The point is the identity mechanics, not ERP modelling.
+
+## Send an ERP record
+
+Here is the simulated change record we'll send:
 
 ```json title="contracts/readings/ch16_erp.jsonl (simulated ERP change record)"
 --8<-- "contracts/readings/ch16_erp.jsonl"
 ```
+
+Let's add the fragment and run it through the ERP mapping:
 
 ```powershell
 python $CB/reference.py configure --add contracts/erp_16 --state .runtime/printer
 python $CB/reference.py adapt --mapping contracts/adapters/erp.json --input contracts/readings/ch16_erp.jsonl --state .runtime/printer
 ```
 
-## Two systems, one prim
+## Watch two systems land on one prim
 
 ```text
 --8<-- "outputs/16_apply.txt"
@@ -59,7 +65,9 @@ Fleet events (`urn:example:source:print_farm`, `PRN-01`) and the ERP event (`urn
 
 **There is no cross-system lookup table in the client.** "PRN-01 is EQ-4711" is never written down anywhere except as two `sourceIds` entries on one prim, each owned by its integration.
 
-## Composition
+## See how it composes
+
+Both event streams go through the same index and end up on the same prim:
 
 ```mermaid
 flowchart LR
@@ -70,6 +78,10 @@ flowchart LR
 ```
 
 **Unchanged:** `erp_binding.usda` (written in chapter 05, now used for the first time), every other layer, the fleet contract and adapter.
+
+## Where we are
+
+Our printer now receives data from two independent systems, and the only thing connecting them is the composed prim. Now that we can add metrics and systems, let's add something bigger: a second physical printer of the same model.
 
 !!! question "Discussion"
     Muting `erp_binding.usda` would make ERP events unmatched in OpenUSD but still visible in the console. Is that the right failure mode for financial data?

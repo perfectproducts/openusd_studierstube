@@ -4,7 +4,7 @@ $ uv run scripts/inspect_bindings.py checkpoints/06/twin.usda
   sourceIds.erp         : EQ-4711
   sourceIds.maintenance : M-0815
   sourceIds.print_farm  : PRN-01
-  Geometry     : 8 prims, bounds (1.5, 0.5, 0.0) .. (2.5, 1.5, 1.65)
+  Geometry     : 39 prims, bounds (1.5, 0.5, 0.0) .. (2.52, 1.5, 1.65)
 index:
   ('erp', 'EQ-4711') -> ['/World/Factory/Printer_01']
   ('maintenance', 'M-0815') -> ['/World/Factory/Printer_01']

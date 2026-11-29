@@ -3,6 +3,6 @@ $ uv run scripts/variant_demo.py checkpoints/18/twin.usda
     identity unchanged=True  StatusLight=True  live:chamberTemperature=65.0  resolves=[Sdf.Path('/World/Factory/Printer_01')]
 /World/Factory/Printer_01 representation=simulation Geometry children=['CabinetCollider', 'ChamberCollider'] size=(1.0, 1.0, 1.65)
     identity unchanged=True  StatusLight=True  live:chamberTemperature=65.0  resolves=[Sdf.Path('/World/Factory/Printer_01')]
-/World/Factory/Printer_01 representation=detailed   Geometry children=['Cabinet', 'Chamber', 'Lid', 'Bed', 'Gantry', 'Nozzle', 'Screen'] size=(1.0, 1.0, 1.65)
+/World/Factory/Printer_01 representation=detailed   Geometry children=['Geometry', 'PhysicsMaterials', 'Joints', 'Materials', 'ReferencePrims', 'Grasp', 'VisualMaterials'] size=(1.02, 1.0, 1.65)
     identity unchanged=True  StatusLight=True  live:chamberTemperature=65.0  resolves=[Sdf.Path('/World/Factory/Printer_01')]
 /World/Factory/Printer_02 representation=simplified (independent selection)

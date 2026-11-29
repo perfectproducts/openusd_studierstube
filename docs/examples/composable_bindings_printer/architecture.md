@@ -51,6 +51,32 @@ flowchart TB
 | How an application wants to see it | the application | `planning_view.usda` or session |
 | What it measures right now | runtime | session layer, never saved |
 
+## Two kinds of composition, side by side
+
+Both halves are "composable", but in different ways. Let's put them next to each other:
+
+| | OpenUSD composition | Integration contract |
+|---|---|---|
+| What it composes | representations, identities, placement, transient state | what each system may send: events, rules, views, bindings |
+| Mechanism | references, sublayers, variant sets, metadata dictionaries | additive JSON fragments (`configure --add`) |
+| Conflicts | resolved by composition strength: the stronger opinion wins, silently | rejected: a conflicting fragment is not activated |
+| Where live state lives | session layer, never saved | event stream: SSE snapshot + live |
+
+They meet through **shared identities**: the pair `(source system, source ID)` appears in the binding layers on one side and in the contract and events on the other.
+
+## Six levels of composability
+
+Looking back over the 18 chapters, the printer was composed on six levels:
+
+1. **Asset composition**: one product type, referenced by every physical printer (chapters 01, 17).
+2. **Spatial composition**: the factory places the asset (chapter 03).
+3. **Identity composition**: each system contributes its own ID in its own layer (chapters 04–06).
+4. **Semantic composition**: contracts add metrics, rules and views without touching OpenUSD (chapters 11–16).
+5. **State composition**: live values and colors arrive in the session layer (chapters 09, 12–14).
+6. **Representation independence**: the geometry can switch while the identity stays (chapter 18).
+
+The physical printer never changed geometrically. What changed is our ability to understand it.
+
 ## What OpenUSD is not
 
 * **Not the event bus.** Values arrive through the service; the stage only reflects the latest one.

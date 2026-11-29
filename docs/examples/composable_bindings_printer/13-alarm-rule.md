@@ -2,11 +2,13 @@
 
 ![Chapter 13 illustration](img/13.svg)
 
-**Question.** "Too hot" is domain knowledge. Where should it be decided, once, so that every client agrees?
+In the last chapter we connected live events to the printer prim. Now let's add some meaning to the numbers. "Too hot" is domain knowledge, so it should be decided once, in one place, so that every client agrees.
 
-**Start:** chapter 12. **New:** `contracts/base_13/rules.json` (the other files are the same as in `base_11`).
+**You start with:** chapter 12. **New:** `contracts/base_13/rules.json` (the other files are the same as in `base_11`).
 
-## The rule
+## Write the rule
+
+Let's add one rule to the contract:
 
 ```json title="contracts/base_13/rules.json"
 --8<-- "contracts/base_13/rules.json"
@@ -16,6 +18,8 @@ The sample implements exactly one operator: **strictly above**. The edge evaluat
 
 !!! warning "Illustrative threshold"
     60 °C is an exercise value, not manufacturer guidance for any printer.
+
+## Check the rule against three readings
 
 | Reading | `65` | `54` | `60` |
 |---|---|---|---|
@@ -31,12 +35,12 @@ The sample implements exactly one operator: **strictly above**. The edge evaluat
     --8<-- "outputs/13_alarm_gauge.txt"
     ```
 
-## Changing the base vs. adding a fragment
+## Activate the rule: change the base, don't add a fragment
 
-This chapter **edits the base configuration**: the rule applies to a metric declared in the base. The sample offers two supported ways:
+In this chapter we **edit the base configuration**, because the rule applies to a metric declared in the base. The sample offers two supported ways:
 
 * edit `rules.json` in the active base directory: the service's watcher reloads declarations, rules, labels and view about every 250 ms;
-* or switch the whole base explicitly, which this tutorial uses because it is reproducible:
+* or switch the whole base explicitly, which we use here because it is reproducible:
 
 ```powershell
 python $CB/reference.py configure --set contracts/base_13 --state .runtime/printer
@@ -48,7 +52,9 @@ Adding a nonconflicting **fragment** with `configure --add` is the other mechani
 
 Changing the contract or rules **clears retained readings**, so send new readings afterwards. The fixtures use unique occurrence IDs: re-sending a file in the same service session is acknowledged with `accepted: false` and not published again.
 
-### An invalid configuration is rejected
+### Try an invalid configuration
+
+Now let's see what happens when a rule is broken:
 
 ```json title="contracts/invalid_13/rules.json"
 --8<-- "contracts/invalid_13/rules.json"
@@ -58,9 +64,11 @@ Changing the contract or rules **clears retained readings**, so send new reading
 python $CB/reference.py configure --set contracts/invalid_13 --state .runtime/printer
 ```
 
-From the sample's code (`composition.configure`), the configuration is composed and validated **before** anything is switched. The command fails with `Each alarm rule requires a metric and a finite numeric threshold`, and the service keeps running on the last valid revision (`configure --status` still shows `base_13`). An invalid edit made in place to a watched file is likewise reported as *Configuration rejected; keeping last valid state*. Both are confirmed offline by `validate_contracts.py`; see the [validation report](validation.md).
+From the sample's code (`composition.configure`), the configuration is composed and validated **before** anything is switched. **You should see** the command fail with `Each alarm rule requires a metric and a finite numeric threshold`, and the service keeps running on the last valid revision (`configure --status` still shows `base_13`). An invalid edit made in place to a watched file is likewise reported as *Configuration rejected; keeping last valid state*. Both are confirmed offline by `validate_contracts.py`; see the [validation report](validation.md).
 
-## Composition
+## See how it composes
+
+The rule lives at the edge, and every client receives the same decision:
 
 ```mermaid
 flowchart LR
@@ -70,7 +78,11 @@ flowchart LR
   classDef new stroke:#2563eb,stroke-width:3px
 ```
 
-**Unchanged:** all OpenUSD layers, `events.json`, `bindings.json`, `view.json`.
+All OpenUSD layers, `events.json`, `bindings.json` and `view.json` stay unchanged.
+
+## Where we are
+
+Every reading now carries an alarm decision made once at the edge. The printer in the scene still looks the same, though. In the next chapter, let's decide how a temperature should *look* in 3D, and who gets to decide that.
 
 !!! question "Discussion"
     The OpenUSD client receives `alarm: no` at exactly 60 °C. Why is it important that the client does not compute `value >= 60` itself?
