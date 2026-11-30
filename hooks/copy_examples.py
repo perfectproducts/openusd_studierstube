@@ -16,6 +16,9 @@ EXAMPLE_FILES = [
     ("examples/composable_bindings_printer", "assets/*.usda", "examples/composable_bindings_printer/files"),
     ("examples/composable_bindings_printer", "contracts/**/*.json*", "examples/composable_bindings_printer/files"),
     ("examples/composable_bindings_printer", "scripts/*.py", "examples/composable_bindings_printer/files"),
+    ("examples/two_pump_bindings", "checkpoints/**/*.usda", "examples/two_pump_bindings/files"),
+    ("examples/two_pump_bindings", "upstream/**/*.json", "examples/two_pump_bindings/files"),
+    ("examples/two_pump_bindings", "scripts/*.py", "examples/two_pump_bindings/files"),
 ]
 
 # (source directory, zip path inside site, excluded top-level or nested folder names)
@@ -23,6 +26,9 @@ EXAMPLE_ZIPS = [
     ("examples/composable_bindings_printer",
      "examples/composable_bindings_printer/composable_bindings_printer.zip",
      {"vendor", ".venv", "out", ".runtime", "__pycache__"}),
+    ("examples/two_pump_bindings",
+     "examples/two_pump_bindings/two_pump_bindings.zip",
+     {".venv", "out", ".runtime", "__pycache__"}),
 ]
 
 

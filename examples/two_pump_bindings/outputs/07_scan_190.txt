@@ -1,0 +1,55 @@
+$ uv run scripts/pipeline.py scan --t 190
+# BMS scan at t=190.02 s from results.csv
+# CSV columns: n1=0.1 rpm, V1=2.00 m3/h, alarm=1, n2=0.0 rpm, T_tcs_sup=51.90 degC
+{
+  "source": "bms",
+  "source_id": "fws-bms:device/2101",
+  "event_type": "org.aif.fws.pump.v1",
+  "event_id": "tutorial:fws-bms:device/2101:t=190.02",
+  "time": "2026-11-27T08:03:10.020000Z",
+  "values": {
+    "pump.speed": 0.12748820577012648,
+    "pump.flow": 33.323550626907995,
+    "pump.head": -0.024065656659434085,
+    "pump.powerP1": 0.0,
+    "pump.trip": 1.0,
+    "pump.standbyRunning": 0.0
+  },
+  "alarms": {
+    "pump.trip": true,
+    "pump.standbyRunning": false
+  }
+}
+{
+  "source": "bms",
+  "source_id": "fws-bms:device/2102",
+  "event_type": "org.aif.fws.pump.v1",
+  "event_id": "tutorial:fws-bms:device/2102:t=190.02",
+  "time": "2026-11-27T08:03:10.020000Z",
+  "values": {
+    "pump.speed": 0.0,
+    "pump.flow": 33.041070103739315,
+    "pump.head": -0.02405365317375204,
+    "pump.powerP1": 0.0,
+    "pump.trip": 0.0,
+    "pump.standbyRunning": 0.0
+  },
+  "alarms": {
+    "pump.trip": false,
+    "pump.standbyRunning": false
+  }
+}
+{
+  "source": "bms",
+  "source_id": "fws-bms:device/3001",
+  "event_type": "org.aif.fws.cdu.v1",
+  "event_id": "tutorial:fws-bms:device/3001:t=190.02",
+  "time": "2026-11-27T08:03:10.020000Z",
+  "values": {
+    "cdu.tcsSupplyTemperature": 325.05057997858245,
+    "cdu.tcsReturnTemperature": 326.95099939165004,
+    "cdu.fwsValvePosition": 1.0,
+    "cdu.heatTransfer": 88179.46076633593
+  },
+  "alarms": {}
+}

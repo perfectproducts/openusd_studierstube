@@ -90,6 +90,29 @@ nav:
         - Hands-on recap: examples/composable_bindings_printer/exercises.md
         - Validation report: examples/composable_bindings_printer/validation.md
         - References: examples/composable_bindings_printer/references.md
+    - "Two-Pump Composable Bindings":
+      - Overview: examples/two_pump_bindings/index.md
+      - "Part 1 · The scene and its identities":
+        - 01 The pump type: examples/two_pump_bindings/01-pump-type.md
+        - 02 The planned hall: examples/two_pump_bindings/02-planned-hall.md
+        - "03 A second placement: the P&ID symbol": examples/two_pump_bindings/03-pid-symbol.md
+        - "04 As built: BMS IDs and units": examples/two_pump_bindings/04-as-built.md
+        - "05 The CDU's missing ID": examples/two_pump_bindings/05-cdu-overlay.md
+      - "Part 2 · The live half":
+        - 06 The contract: examples/two_pump_bindings/06-contract.md
+        - 07 The BMS adapter: examples/two_pump_bindings/07-bms-adapter.md
+        - 08 Who decides an alarm: examples/two_pump_bindings/08-alarm-owners.md
+        - 09 Fault codes: examples/two_pump_bindings/09-fault-codes.md
+        - 10 Values and colors on the prims: examples/two_pump_bindings/10-values-and-colors.md
+      - "Part 3 · The trip and what survives":
+        - 11 Watch a pump trip: examples/two_pump_bindings/11-pump-trip.md
+        - 12 What the binding survives: examples/two_pump_bindings/12-survives.md
+        - "13 Outlook: co-simulation and passports": examples/two_pump_bindings/13-outlook.md
+      - "Part 4 · Synthesis":
+        - Architecture: examples/two_pump_bindings/architecture.md
+        - Hands-on recap: examples/two_pump_bindings/exercises.md
+        - Validation report: examples/two_pump_bindings/validation.md
+        - References: examples/two_pump_bindings/references.md
   - Learning Material: material.md
   - Tools: tools.md
   - About us: about.md
@@ -112,7 +135,7 @@ markdown_extensions:
   - pymdownx.tabbed:
       alternate_style: true
   - pymdownx.snippets:
-      base_path: [examples/composable_bindings_printer]
+      base_path: [examples/composable_bindings_printer, examples]
       check_paths: true
   - pymdownx.superfences:
       custom_fences:

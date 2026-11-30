@@ -1,0 +1,70 @@
+#usda 1.0
+(
+    "Commissioning layer: which BMS device and which physical unit (serial) each placement is. SYNTHETIC IDs."
+)
+
+over "AIF"
+{
+    over "Hall1"
+    {
+        over "FWS"
+        {
+            over "Loop1"
+            {
+                over "P_101" (
+                    assetInfo = {
+                        dictionary sourceIds = {
+                            dictionary bms = {
+                                string id = "fws-bms:device/2101"
+                            }
+                            dictionary wilo_asset = {
+                                string id = "https://id.example-wilo.com/asset/2204744/SN-A1001"
+                                string kind = "instance"
+                            }
+                        }
+                    }
+                )
+                {
+                }
+
+                over "P_102" (
+                    assetInfo = {
+                        dictionary sourceIds = {
+                            dictionary bms = {
+                                string id = "fws-bms:device/2102"
+                            }
+                            dictionary wilo_asset = {
+                                string id = "https://id.example-wilo.com/asset/2204744/SN-A1002"
+                                string kind = "instance"
+                            }
+                        }
+                    }
+                )
+                {
+                }
+            }
+        }
+    }
+
+    over "Schematics"
+    {
+        over "FWS_PID"
+        {
+            over "P_101_sym" (
+                assetInfo = {
+                    dictionary sourceIds = {
+                        dictionary bms = {
+                            string id = "fws-bms:device/2101"
+                        }
+                        dictionary wilo_asset = {
+                            string id = "https://id.example-wilo.com/asset/2204744/SN-A1001"
+                            string kind = "instance"
+                        }
+                    }
+                }
+            )
+            {
+            }
+        }
+    }
+}

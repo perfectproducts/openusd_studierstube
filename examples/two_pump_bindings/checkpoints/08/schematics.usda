@@ -1,0 +1,32 @@
+#usda 1.0
+(
+    "P&ID drafter's layer: the schematic symbol of P-101. Same location ID as the 3D pump, role = symbol."
+)
+
+over "AIF"
+{
+    def Xform "Schematics"
+    {
+        def Xform "FWS_PID"
+        {
+            def BasisCurves "P_101_sym" (
+                assetInfo = {
+                    dictionary sourceIds = {
+                        dictionary aif_location = {
+                            string id = "AIF-01/FWS/L1/P-101"
+                        }
+                        string role = "symbol"
+                    }
+                }
+            )
+            {
+                int[] curveVertexCounts = [5]
+                point3f[] points = [(0.25, 0, 0), (0, 0.25, 0), (-0.25, 0, 0), (0, -0.25, 0), (0.25, 0, 0)]
+                uniform token type = "linear"
+                float[] widths = [0.02]
+                double3 xformOp:translate = (0, -6, 0.01)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+}

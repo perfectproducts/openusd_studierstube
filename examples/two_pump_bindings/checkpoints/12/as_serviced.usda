@@ -1,0 +1,46 @@
+#usda 1.0
+(
+    "Service record: the unit in slot P-101 was replaced by SN-A1003. Only the physical-unit identity changes."
+)
+
+over "AIF"
+{
+    over "Hall1"
+    {
+        over "FWS"
+        {
+            over "Loop1"
+            {
+                over "P_101" (
+                    assetInfo = {
+                        dictionary sourceIds = {
+                            dictionary wilo_asset = {
+                                string id = "https://id.example-wilo.com/asset/2204744/SN-A1003"
+                            }
+                        }
+                    }
+                )
+                {
+                }
+            }
+        }
+    }
+
+    over "Schematics"
+    {
+        over "FWS_PID"
+        {
+            over "P_101_sym" (
+                assetInfo = {
+                    dictionary sourceIds = {
+                        dictionary wilo_asset = {
+                            string id = "https://id.example-wilo.com/asset/2204744/SN-A1003"
+                        }
+                    }
+                }
+            )
+            {
+            }
+        }
+    }
+}

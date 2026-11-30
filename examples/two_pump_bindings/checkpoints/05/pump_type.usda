@@ -1,0 +1,27 @@
+#usda 1.0
+(
+    "Manufacturer layer (stand-in): one pump product type. Box geometry only; the identifier is SYNTHETIC."
+    defaultPrim = "StratosGIGA2"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "StratosGIGA2" (
+    kind = "component"
+    assetInfo = {
+        dictionary sourceIds = {
+            dictionary wilo_product = {
+                string id = "https://id.example-wilo.com/type/2204744"
+                string kind = "type"
+            }
+        }
+    }
+)
+{
+    def Cube "Body"
+    {
+        color3f[] primvars:displayColor = [(0.1, 0.35, 0.6)]
+        float3[] extent = [(-0.3, -0.3, -0.3), (0.3, 0.3, 0.3)]
+        double size = 0.6
+    }
+}

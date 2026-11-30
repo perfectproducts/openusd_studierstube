@@ -1,0 +1,12 @@
+$ uv run scripts/pipeline.py survives --stage checkpoints/12/two_pump_bindings.usda --serviced checkpoints/12/two_pump_bindings_serviced.usda
+# placements of P-101: ['/AIF/Hall1/FWS/Loop1/P_101', '/AIF/Schematics/FWS_PID/P_101_sym']
+# entity summary: {'entities': 3, 'placements': 4, 'physical': 3, 'symbol_only': 0}
+PASS P-101 has two placements (3D pump + P&ID symbol) and is counted once
+PASS values go to the physical placement only, never to the symbol
+# after the move: ['/AIF/Hall1/FWS/Loop1A/P_101_renamed', '/AIF/Schematics/FWS_PID/P_101_sym'], speed 3074.2 rpm
+PASS renamed /AIF/Hall1/FWS/Loop1/P_101 -> /AIF/Hall1/FWS/Loop1A/P_101_renamed: same binding, same value
+PASS nothing is defined at the old path any more
+# planner renamed P_101 in as_planned.usda only: P-101 placements now ['/AIF/Schematics/FWS_PID/P_101_sym']
+PASS the 3D pump lost its BMS binding: as_built.usda still says over P_101
+# as serviced: P_101 is now SN-A1003
+PASS as serviced: new serial, BMS binding and placements unchanged

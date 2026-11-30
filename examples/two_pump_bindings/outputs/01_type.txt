@@ -1,0 +1,5 @@
+$ uv run scripts/inspect_scene.py checkpoints/01/pump_type.usda --tree 3 --ids
+Xform  StratosGIGA2  kind=component  sourceIds: wilo_product
+    Cube  Body
+/StratosGIGA2
+    wilo_product  https://id.example-wilo.com/type/2204744  (type)

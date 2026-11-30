@@ -1,0 +1,2 @@
+$ python $TP/reference.py validate --config $TP/examples/two_pump
+Valid event contract, rules, source IDs and view configurations

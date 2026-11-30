@@ -4,3 +4,4 @@ Worked examples from the OpenUSD Studierstube, showing complete pipelines and ex
 
 - [Agentic ABENE Modelling](abene_agentic.md) — two AI agents model the ABENE VHF-680 milling machine as an OpenUSD asset and document their process.
 - [3D Printer: Composable Digital Twin](composable_bindings_printer/index.md) — an 18-step tutorial from a reusable product asset to live, validated measurements bound by source identity (composable bindings, layer muting, session layers, variant sets).
+- [Two-Pump Composable Bindings](two_pump_bindings/index.md) — a 13-chapter follow-up in an existing, multi-owner plant scene: two pumps and a CDU in an AI-factory cooling loop, a replayed BMS, alarm ownership and fault codes, a live pump trip, and what the binding survives (rename, double placement, replacement).

@@ -1,0 +1,7 @@
+$ uv run scripts/pipeline.py transitions
+# 1200 BMS scans x 3 devices from results.csv
+t= 180.52 s  bms/fws-bms:device/2101  F101 PUMP_TRIP        NORMAL -> ALARM  (1)
+t= 181.52 s  bms/fws-bms:device/3001  A301 TCS_SUPPLY_HIGH  NORMAL -> ALARM  (319.174 K)
+t= 195.52 s  bms/fws-bms:device/2102  W201 STANDBY_RUNNING  NORMAL -> ALARM  (1)
+t= 200.02 s  bms/fws-bms:device/3001  A301 TCS_SUPPLY_HIGH   ALARM -> NORMAL (317.524 K)
+# 3600 public events decoded; transitions from faults.Tracker

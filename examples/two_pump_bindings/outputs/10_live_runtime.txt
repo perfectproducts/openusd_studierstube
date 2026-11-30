@@ -1,0 +1,42 @@
+$ type out/ch10/live_runtime.usda   (exported at t=300 s)
+#usda 1.0
+
+over "AIF"
+{
+    over "Hall1"
+    {
+        over "FWS"
+        {
+            over "Loop1"
+            {
+                over "P_101"
+                {
+                    custom float aif:runtime:flow = 0
+                    custom float aif:runtime:head = 0
+                    custom float aif:runtime:powerP1 = 0
+                    custom float aif:runtime:speed = 0
+                }
+
+                over "P_102"
+                {
+                    custom float aif:runtime:flow = 385.82095
+                    custom float aif:runtime:head = 13.962739
+                    custom float aif:runtime:powerP1 = 1722.5892
+                    custom float aif:runtime:speed = 3170.0476
+                }
+            }
+        }
+
+        over "WhiteSpace"
+        {
+            over "Pod1"
+            {
+                over "CDU_01"
+                {
+                    custom float aif:runtime:fwsValvePosition = 0.3857946
+                    custom float aif:runtime:tcsSupplyTemperature = 315.01416
+                }
+            }
+        }
+    }
+}
