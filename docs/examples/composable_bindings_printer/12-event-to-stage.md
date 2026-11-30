@@ -70,6 +70,12 @@ Three things happen, in this order:
 2. The next event is **UNMATCHED**. Nothing is guessed.
 3. The event was still accepted and published by the service. Console, dashboards and logs keep receiving it, because they do not depend on the OpenUSD binding.
 
+Now let's route events ourselves. Pick an event and mute a binding layer to see where the reading ends up:
+
+<div class="twin-widget" data-widget="resolver"></div>
+
+*A browser simulation of the same logic, so you can explore it before running the scripts.*
+
 ## See how it composes
 
 The event travels through the key and the index into the session layer. Muting the binding layer takes the key out of the index:

@@ -1,0 +1,75 @@
+/* Interactive exercise cards for the composable bindings tutorial (see twin-widgets.js). */
+.twin-widget { margin: 1.2em 0; }
+.tw-card {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 12px;
+  padding: 16px 18px;
+  background: var(--md-default-bg-color);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.tw-title { font-weight: 700; font-size: 0.9rem; }
+.tw-muted { color: var(--md-default-fg-color--light); font-size: 0.72rem; }
+.tw-note { color: var(--md-default-fg-color--light); font-size: 0.72rem; margin: 0; }
+.tw-head { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.tw-head svg { flex: none; }
+.tw-headtext { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.tw-big { font-size: 2.2rem; font-weight: 500; line-height: 1.15; }
+.tw-inline { display: flex; align-items: center; gap: 6px; }
+.tw-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.tw-slider { width: 100%; accent-color: var(--md-accent-fg-color); }
+.tw-marks, .tw-ends { display: flex; justify-content: space-between; font-size: 0.68rem; color: var(--md-default-fg-color--light); }
+.tw-ends { font-size: 1.1rem; color: var(--md-default-fg-color); padding: 0 8px; }
+.tw-gradient { height: 20px; border-radius: 10px; margin: 4px 8px 0; }
+.tw-check { display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 0.78rem; }
+.tw-check input { width: 16px; height: 16px; accent-color: var(--md-default-fg-color); }
+.tw-check small { display: block; color: var(--md-default-fg-color--light); font-size: 0.68rem; }
+.tw-stack { display: flex; flex-direction: column; gap: 6px; }
+.tw-layer {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-left: 4px solid var(--md-default-fg-color--light);
+  border-radius: 6px;
+  padding: 6px 10px;
+}
+.tw-locked { font-size: 0.78rem; opacity: 0.75; }
+.tw-locked small { display: block; color: var(--md-default-fg-color--light); font-size: 0.68rem; }
+.tw-ids { display: flex; flex-direction: column; gap: 2px; font-size: 0.78rem; }
+.tw-code.tw-code {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--md-code-bg-color);
+  color: var(--md-code-fg-color);
+  font-size: 0.7rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.tw-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.tw-two > .tw-sub { flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px; }
+.tw-select {
+  font: inherit;
+  font-size: 0.78rem;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--md-default-fg-color--lighter);
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+  max-width: 100%;
+}
+.tw-flow { display: flex; flex-direction: column; gap: 6px; flex: 1 1 260px; min-width: 0; }
+.tw-step {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-left: 4px solid var(--md-default-fg-color--lighter);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 0.74rem;
+}
+.tw-step strong { display: block; font-size: 0.72rem; }
+.tw-good { border-left-color: #16a34a; }
+.tw-bad { border-left-color: #dc2626; }
+.tw-badge { align-self: flex-start; font-size: 0.7rem; font-weight: 700; padding: 2px 10px; border-radius: 10px; color: white; }
+.tw-alarm { background: #dc2626; }
+.tw-ok { background: #16a34a; }
+.tw-variant-img img { width: 100%; height: auto; border-radius: 8px; }
+.tw-variant-img p { margin: 0; }

@@ -40,6 +40,12 @@ stage.UnmuteLayer(erp)
 
 **You should see** only the muted systems' IDs disappear. The serial number and the geometry (same prim count, same bounds) stay. An ERP lookup now reports **UNMATCHED**; it does not fall back to some other ID.
 
+Let's get a feel for it first. Untick a binding layer and watch what is left of the composed `assetInfo`:
+
+<div class="twin-widget" data-widget="bindings"></div>
+
+*A browser simulation of the same logic, so you can explore it before running the scripts.*
+
 ## Optional: provoke a conflict
 
 Now let's see what happens when two layers disagree. `conflict_experiment.usda` is a misconfigured layer that re-issues the fleet ID. `twin_conflict.usda` stacks it on top of the normal twin:

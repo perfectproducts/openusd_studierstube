@@ -70,6 +70,13 @@ Let's render the chapter 17 snapshot to see it. Two identical printers, two iden
 
 ![Two identical printers with a red and a blue StatusLight, rendered from the chapter 17 snapshot](img/render_17_two_printers.png)
 
+Let's give each printer its own reading:
+
+<div class="twin-widget" data-widget="fleet"></div>
+
+*A browser simulation of the same logic, so you can explore it before running the scripts.*
+
+
 Same geometry, different entities. `validate_examples.py` asserts identical geometry signatures, distinct identities, distinct temperatures and distinct status-light colors.
 
 !!! note "References are not native instancing"

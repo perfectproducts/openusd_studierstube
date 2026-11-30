@@ -22,6 +22,13 @@ python $CB/reference.py configure --set contracts/base_14 --state .runtime/print
 
 A view-only change keeps retained readings.
 
+Before we run the client, let's see what the gradient does. Move the temperature and switch `view.json` off and on:
+
+<div class="twin-widget" data-widget="view"></div>
+
+*A browser simulation of the same logic, so you can explore it before running the scripts.*
+
+
 ## Let the client paint the StatusLight
 
 Now `live_state.py` has something to draw. It reads the view (from the SSE snapshot, or `--view` offline), computes the color and writes `primvars:displayColor` on `<bound prim>/StatusLight`, in a **private anonymous layer under the session layer**:

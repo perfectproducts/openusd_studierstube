@@ -39,6 +39,12 @@ with Usd.EditContext(stage, stage.GetSessionLayer()):
 
 `validate_examples.py` also calls `stage.Save()` and confirms the files are still unchanged.
 
+Let's play with it. Move the temperature and switch the session layer off and on:
+
+<div class="twin-widget" data-widget="session"></div>
+
+*A browser simulation of the same logic, so you can explore it before running the scripts.*
+
 ## See how it composes
 
 The session layer sits above everything we have authored so far:

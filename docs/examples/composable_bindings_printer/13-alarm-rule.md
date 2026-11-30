@@ -35,6 +35,12 @@ The sample implements exactly one operator: **strictly above**. The edge evaluat
     --8<-- "outputs/13_alarm_gauge.txt"
     ```
 
+Let's test the rule interactively. Move the reading and the threshold, and look at the gauges the edge publishes:
+
+<div class="twin-widget" data-widget="alarm"></div>
+
+*A browser simulation of the same logic, so you can explore it before running the scripts.*
+
 ## Activate the rule: change the base, don't add a fragment
 
 In this chapter we **edit the base configuration**, because the rule applies to a metric declared in the base. The sample offers two supported ways:

@@ -117,3 +117,8 @@ markdown_extensions:
         - name: mermaid
           class: mermaid
           format: !!python/name:pymdownx.superfences.fence_code_format
+extra_css:
+  - examples/composable_bindings_printer/widgets/twin-widgets.css
+
+extra_javascript:
+  - examples/composable_bindings_printer/widgets/twin-widgets.js

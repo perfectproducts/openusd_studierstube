@@ -32,19 +32,17 @@ So the line between inside and outside the variant set is the line between *how 
 | physics authoring | live telemetry in the session layer |
 | | placement in the factory |
 
-Here are the three representations of `Printer_01`, rendered with ovrtx. The `StatusLight` stays in the same spot in all three:
+Let's switch between the three representations of `Printer_01`. The images are real ovrtx renders; notice that the `StatusLight` stays in the same spot and nothing on the identity side changes:
 
-=== "detailed"
+<div class="twin-widget" data-widget="variants" markdown>
 
-    ![Detailed representation: the SimReady printer](img/render_18_detailed.png)
+![Detailed representation: the SimReady printer](img/render_18_detailed.png)
 
-=== "simplified"
+![Simplified representation: a box with the same footprint and height](img/render_18_simplified.png)
 
-    ![Simplified representation: a box with the same footprint and height](img/render_18_simplified.png)
+![Simulation representation: the green collision proxy](img/render_18_simulation.png)
 
-=== "simulation"
-
-    ![Simulation representation: the green collision proxy](img/render_18_simulation.png)
+</div>
 
 ## Select a representation per application
 
