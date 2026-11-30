@@ -1,0 +1,6 @@
+$ uv run scripts/passport.py join checkpoints/13/two_pump_bindings.usda --passports checkpoints/13/passport
+scene two_pump_bindings.usda: 2 pumps
+  fws-bms:device/2101  SN-A1001  placements 2  passport: StratosGIGA2_2204744_SN-A1001.usda  PCF 309 kg CO2e (instance)
+  fws-bms:device/2102  SN-A1002  placements 1  passport: StratosGIGA2_2204744_SN-A1002.usda  PCF 312 kg CO2e (type (inferred))
+carbon roll-up, own values only:    309 kg CO2e  (no own value: SN-A1002)
+carbon roll-up, with type fallback: 621 kg CO2e

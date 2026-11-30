@@ -79,6 +79,15 @@ def main():
         ours("11_live", "scripts/live_run.py", "--speed", "30")
     ours("12_survives", "scripts/pipeline.py", "survives", "--stage", "checkpoints/12/two_pump_bindings.usda",
          "--serviced", "checkpoints/12/two_pump_bindings_serviced.usda")
+    pp = "checkpoints/13/passport"
+    ours("13_fields", "scripts/passport.py", "fields", f"{pp}/instances/StratosGIGA2_2204744_SN-A1002.usda")
+    table = run([sys.executable, "scripts/passport.py", "fields", f"{pp}/instances/StratosGIGA2_2204744_SN-A1002.usda",
+                 "--markdown"])
+    (OUT / "13_fields_table.md").write_text(table, encoding="utf-8", newline="\n")
+    ours("13_join", "scripts/passport.py", "join", "checkpoints/13/two_pump_bindings.usda", "--passports", pp)
+    ours("13_join_serviced", "scripts/passport.py", "join", "checkpoints/13/two_pump_bindings_serviced.usda",
+         "--passports", pp)
+    ours("13_rules", "scripts/passport.py", "rules", pp)
     ours("validate_examples", "scripts/validate_examples.py", "-v")
     print(f"wrote {len(list(OUT.glob('*.txt')))} files to {OUT}")
 

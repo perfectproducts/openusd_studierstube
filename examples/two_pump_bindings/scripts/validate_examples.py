@@ -57,12 +57,84 @@ def mute(s, name):
     s.MuteLayer(next(l.identifier for l in s.GetUsedLayers() if l.identifier.endswith(name)))
 
 
+@contextlib.contextmanager
+def quiet_stderr():
+    sys.stderr.flush()
+    saved = os.dup(2)
+    with open(os.devnull, "w") as null:
+        os.dup2(null.fileno(), 2)
+        try:
+            yield
+        finally:
+            os.dup2(saved, 2)
+            os.close(saved)
+
+
+def passport_checks():
+    import passport
+    folder = CP / "13" / "passport"
+    a1001 = Usd.Stage.Open(str(folder / "instances/StratosGIGA2_2204744_SN-A1001.usda"))
+    a1002 = Usd.Stage.Open(str(folder / "instances/StratosGIGA2_2204744_SN-A1002.usda"))
+    check("13 serial passports compose without errors", not a1001.GetCompositionErrors() and not a1002.GetCompositionErrors())
+    rows = {r["path"]: r for r in passport.fields(a1002)}
+    serial, pcf = rows["Nameplate/SerialNumber"], rows["CarbonFootprint/ProductCarbonFootprints/t0/PcfCO2eq"]
+    check("13 SN-A1002: serial number is its own, meaning from the Nameplate template",
+          serial["value"] == "SN-A1002" and serial["provenance"] == "instance"
+          and serial["semanticId"] == "0112/2///61987#ABA951#009"
+          and serial["semantics_layer"].realPath.endswith("IDTA_02006-3-0_Nameplate.usda"))
+    check("13 SN-A1002: PCF 312 inherited from the type through specializes, meaning from Carbon Footprint",
+          pcf["value"] == 312 and pcf["provenance"] == "type (inferred)" and pcf["unit"] == "kg CO2e"
+          and pcf["value_layer"].realPath.endswith("StratosGIGA2_2204744_type.usda")
+          and pcf["semantics_layer"].realPath.endswith("IDTA_02023-1-0_CarbonFootprint.usda"))
+    check("13 SN-A1001: own PCF 309 wins; SN-A1002 falls back to 312 (inferred)",
+          passport.footprint(a1001) == (309, "instance") and passport.footprint(a1002) == (312, "type (inferred)"))
+    marks = sorted(r["path"] for r in passport.fields(a1002) if r["path"].endswith("MarkingName"))
+    check("13 list items add up: the type's CE marking t0 plus the serial's ID-link marking s0",
+          marks == ["Nameplate/Markings/s0/MarkingName", "Nameplate/Markings/t0/MarkingName"], str(marks))
+    check("13 identities merge: wilo_asset from the serial, wilo_product from the type",
+          set(a1002.GetDefaultPrim().GetAssetInfo()["sourceIds"]) == {"wilo_asset", "wilo_product"})
+    for template in sorted((folder / "templates").glob("*.usda")):
+        layer = Sdf.Layer.FindOrOpen(str(template))
+        values = []
+        layer.Traverse(Sdf.Path.absoluteRootPath, lambda p: values.append(p) if p.IsPropertyPath()
+                       and layer.GetAttributeAtPath(p) and layer.GetAttributeAtPath(p).HasDefaultValue() else None)
+        check(f"13 template {template.name} holds no values and defines no prims",
+              not values and all(layer.GetPrimAtPath(p.path).specifier == Sdf.SpecifierOver for p in layer.rootPrims))
+    import shutil
+    import tempfile
+    scratch = Path(tempfile.mkdtemp()) / "passport"
+    shutil.copytree(folder, scratch)
+    template = Sdf.Layer.FindOrOpen(str(scratch / "templates/IDTA_02006-3-0_Nameplate.usda"))
+    template.GetAttributeAtPath("/Nameplate.aas:ManufacturerName:en").default = "VALUE IN TEMPLATE"
+    template.Save()
+    trial = Usd.Stage.Open(str(scratch / "instances/StratosGIGA2_2204744_SN-A1002.usda"))
+    nameplate = trial.GetPrimAtPath("/SN_A1002/Nameplate")
+    check("13 experiment: a template value overrides the type's value (why templates hold none)",
+          nameplate.GetAttribute("aas:ManufacturerName:en").Get() == "VALUE IN TEMPLATE"
+          and nameplate.GetAttribute("aas:SerialNumber").Get() == "SN-A1002")
+    check("13 only the serial's root is traversed; class and template prims are not",
+          [str(x.GetPath()) for x in a1002.GetPseudoRoot().GetChildren()] == ["/SN_A1002"])
+    check("13 every filled field has a semantic ID",
+          all(r["semanticId"] for s in (a1001, a1002) for r in passport.fields(s)))
+    index = passport.index(folder)
+    scene = Usd.Stage.Open(str(CP / "13" / "two_pump_bindings.usda"))
+    serviced = Usd.Stage.Open(str(CP / "13" / "two_pump_bindings_serviced.usda"))
+    unit = lambda s, path: s.GetPrimAtPath(path).GetAssetInfo()["sourceIds"]["wilo_asset"]["id"]  # noqa: E731
+    check("13 the scene's P-101 and P-102 resolve to their passports",
+          index.get(unit(scene, P101), Path()).name.endswith("SN-A1001.usda")
+          and index.get(unit(scene, P102), Path()).name.endswith("SN-A1002.usda"))
+    check("13 as serviced: SN-A1003 has no passport (unresolved, not a missing value)",
+          unit(serviced, P101).endswith("SN-A1003") and unit(serviced, P101) not in index)
+
+
 def usd_checks():
     for layer_file in sorted(CP.rglob("*.usda")):
         s = Usd.Stage.Open(str(layer_file))
         rel = layer_file.relative_to(CP).as_posix()
         check(f"opens without composition errors: {rel}", not s.GetCompositionErrors())
-        _, _, unresolved = UsdUtils.ComputeAllDependencies(str(layer_file))
+        with quiet_stderr():  # linked https files (FMU, parameter sets) are links, not local dependencies
+            _, _, unresolved = UsdUtils.ComputeAllDependencies(str(layer_file))
+        unresolved = [u for u in unresolved if not u.startswith(("https:", "http:"))]
         check(f"all references resolve: {rel}", not unresolved, ", ".join(unresolved))
 
     s = stage(1, "pump_type.usda")
@@ -83,7 +155,7 @@ def usd_checks():
     stack = [Path(spec.layer.realPath).name for spec in s.GetPrimAtPath(P101).GetPrimStack()]
     check("04 P-101 is assembled from three owners' layers", stack == ["as_built.usda", "as_planned.usda", "pump_type.usda"],
           str(stack))
-    for step in range(5, 14):
+    for step in range(5, 15):
         check(f"{step:02d} composed identities equal the public minimal scene", ids(stage(step, "two_pump_bindings.usda")) == EXPECTED)
     s = stage(5, "two_pump_bindings.usda")
     mute(s, "bms_overlay.usda")
@@ -173,6 +245,7 @@ def main():
     parser.add_argument("-v", action="store_true")
     a = parser.parse_args()
     usd_checks()
+    passport_checks()
     if a.repo:
         pipeline_checks(a.repo)
     failed = [r for r in results if not r[0]]

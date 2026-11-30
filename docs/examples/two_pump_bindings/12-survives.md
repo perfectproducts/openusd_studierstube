@@ -62,7 +62,7 @@ The repository has its own version of these checks: `python $TP/reference.py usd
 
 ## Where we are
 
-The binding survives renames done properly, double placements and unit replacement. It breaks when one owner renames a prim behind the others' backs, and now we know why. Let's finish with a look at the two branches of the repository we haven't opened.
+The binding survives renames done properly, double placements and unit replacement. It breaks when one owner renames a prim behind the others' backs, and now we know why. The replacement changed one key, `wilo_asset`. Next, let's follow that key to the unit's Digital Product Passport.
 
 !!! question "Discussion"
     After the replacement, who should update `as_built.usda`? Would you keep SN-A1001 there as history, or move the record into `as_serviced.usda` for good?

@@ -107,7 +107,8 @@ nav:
       - "Part 3 · The trip and what survives":
         - 11 Watch a pump trip: examples/two_pump_bindings/11-pump-trip.md
         - 12 What the binding survives: examples/two_pump_bindings/12-survives.md
-        - "13 Outlook: co-simulation and passports": examples/two_pump_bindings/13-outlook.md
+        - "13 The digital product passport": examples/two_pump_bindings/13-passport.md
+        - "14 Outlook: co-simulation and passport sources": examples/two_pump_bindings/14-outlook.md
       - "Part 4 · Synthesis":
         - Architecture: examples/two_pump_bindings/architecture.md
         - Hands-on recap: examples/two_pump_bindings/exercises.md

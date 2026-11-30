@@ -26,6 +26,12 @@ A final exercise across the tutorial. Write down your prediction **before** runn
 2. Run `uv run scripts/pipeline.py usd --t 190 --stage <scratch>/two_pump_bindings.usda`. Is P-101 still bound? Is the symbol still red? *(yes and yes: both owners moved)*
 3. Undo the change in `as_built.usda` only and run again. *(the 3D pump is unbound; only the symbol is red)*
 
+## D · The passport
+
+1. Run `uv run scripts/passport.py fields` on SN-A1001's passport. Which fields are the unit's own? *(serial number, dates, the ID-link marking, its parameter file and its own footprint `s0`)*
+2. Copy `checkpoints/13/passport` to a scratch folder and add a carbon footprint `s0` of 315 kg to SN-A1002's layer. Run `join` again. *(own values only: 624 kg, no gaps; with fallback: 624 kg)*
+3. Write a passport layer for SN-A1003 by copying SN-A1002's and changing serial, IDs and date. Run `join` on the serviced scene. *(SN-A1003 resolves; its footprint is inherited from the type and flagged)*
+
 ## Reflection
 
 * Point to the single place where "fws-bms:device/3001 is this CDU" is recorded. *(the overlay's `over CDU_01`)*

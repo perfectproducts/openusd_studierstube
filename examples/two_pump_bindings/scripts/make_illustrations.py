@@ -101,8 +101,13 @@ FIGURES = {
     12: fig(12, "Survives", [("rename P_101 -> P_101_renamed: still bound", True), ("3D + symbol: one pump", True),
                              ("SN-A1001 -> SN-A1003: same BMS slot", True)],
             "the binding is the BMS ID, not the path or the unit", p101=GREEN, show_sym=True, hi=("p101", "sym")),
-    13: fig(13, "Outlook", [("fmu-cosim: where results.csv comes from", True),
-                            ("dpp-metadata: passports via wilo_asset", True)],
+    13: fig(13, "Passport", [("templates: IDTA 02006 / 02023 / 02005, meaning only", True),
+                             ("type layer: values common to the model", True),
+                             ("SN-A1001: own values; specializes the type", True)],
+            "sourceIds.wilo_asset leads from the pump to its passport", p101=BLUE, p102=BLUE, show_sym=True,
+            hi=("p101", "p102")),
+    14: fig(14, "Outlook", [("fmu-cosim: where results.csv comes from", True),
+                            ("dpp-metadata: passports from AAS, SyncTwin, Omniverse", True)],
             "two more branches of the same repository", show_sym=True),
 }
 

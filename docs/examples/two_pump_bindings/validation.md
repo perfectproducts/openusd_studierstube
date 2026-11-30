@@ -4,7 +4,7 @@ What was run for this tutorial, what passed, and what was not tested. Date: 2026
 
 ## Checks: run, passing
 
-`uv run scripts/validate_examples.py --repo $TP` → **196 / 196 checks passed**. Without `--repo`, the 183 OpenUSD checks run on their own.
+`uv run scripts/validate_examples.py --repo $TP` → **253 / 253 checks passed**. Without `--repo`, the 240 OpenUSD and passport checks run on their own.
 
 ??? example "Full output"
 
@@ -22,7 +22,8 @@ OpenUSD (no repository needed):
 * muting the overlay removes only the CDU's BMS ID; muting `as_built.usda` removes BMS IDs and units from pumps and symbol;
 * the overlay order: strong keeps its own ID against a later, different commissioning ID; weak lets commissioning win and still fills the gap today;
 * no layer changes between chapters 05 and 11;
-* as serviced: new unit SN-A1003, same BMS ID, on pump and symbol.
+* as serviced: new unit SN-A1003, same BMS ID, on pump and symbol;
+* chapter 13 passport: serial passports compose; for SN-A1002, the serial number is the unit's own and the 312 kg CO2e footprint is inherited from the type, each with its meaning from the right template layer; SN-A1001's own 309 kg wins; list items `t0` and `s0` add up; identities merge; template layers hold no values and define no prims; every filled field has a semantic ID; only the serial's root is traversed; a value put into a template overrides the type's value (the experiment behind the rule); the scene's pumps resolve to their passports, and SN-A1003 is unresolved.
 
 Pipeline (the repository's own modules, in-process):
 

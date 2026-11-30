@@ -1,4 +1,4 @@
-"""Write the cumulative OpenUSD checkpoints checkpoints/01 ... checkpoints/13.
+"""Write the cumulative OpenUSD checkpoints checkpoints/01 ... checkpoints/14.
 
 The scene is the public minimal stand-in of the two-pump example
 (perfectproducts/two-pump-bindings, usd/minimal/AIF_Hall1_minimal.usda): same prim
@@ -15,7 +15,11 @@ that different owners contribute in the full AI-factory hall:
     uv run scripts/generate_checkpoints.py
 """
 import shutil
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from passport_layers import passport_files  # noqa: E402
 
 HERE = Path(__file__).resolve().parent.parent
 OUT = HERE / "checkpoints"
@@ -365,7 +369,9 @@ def checkpoints():
     files["two_pump_bindings_serviced.usda"] = root(
         BINDINGS_DOC + " As serviced: P-101 replaced.", "bms_overlay.usda", "as_serviced.usda", "AIF_Hall1.usda")
     steps[12] = dict(files)
+    files.update(passport_files())  # chapter 13: the digital product passport
     steps[13] = dict(files)
+    steps[14] = dict(files)
     return steps
 
 
@@ -377,6 +383,7 @@ def main():
         folder = OUT / f"{step:02d}"
         folder.mkdir(parents=True)
         for name, text in layers.items():
+            (folder / name).parent.mkdir(parents=True, exist_ok=True)
             (folder / name).write_text(text, encoding="utf-8", newline="\n")
     print(f"Wrote {len(steps)} checkpoints to {OUT}")
 

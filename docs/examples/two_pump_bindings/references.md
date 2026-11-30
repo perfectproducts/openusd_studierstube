@@ -7,6 +7,7 @@
 * **White paper:** Christoph Berlin, Aaron Luk, *Composable Bindings: Simplified System Integration*, Microsoft and NVIDIA, November 2025, <https://aka.ms/ComposableBindings>.
 * **Source identity in OpenUSD:** [OpenUSD-proposals#105](https://github.com/PixarAnimationStudios/OpenUSD-proposals/pull/105). The `assetInfo.sourceIds.<system>.id` spelling is the sample's convention inspired by it, not an accepted OpenUSD schema. `kind` and `role` inside `sourceIds` are conventions of the two-pump repository.
 * **Scene:** rebuilt from the repository's public `usd/minimal/AIF_Hall1_minimal.usda` (same paths and synthetic identifiers), split into owner layers by this tutorial. The full Hall 1 scene with vendor assets is not public and is not used.
+* **Digital Product Passport:** the AAS-to-OpenUSD mapping of chapter 13 follows SyncTwin's "One Pump, One Passport" project (AAS and OpenUSD for the EU Digital Product Passport); its generator is not public. IDTA submodel templates: [admin-shell-io/submodel-templates](https://github.com/admin-shell-io/submodel-templates) (Digital Nameplate 02006, Carbon Footprint 02023, Provision of Simulation Models 02005). EU ESPR: [Regulation (EU) 2024/1781](https://eur-lex.europa.eu/eli/reg/2024/1781/oj).
 * **Companion tutorial:** [From a 3D Printer to a Composable Digital Twin](../composable_bindings_printer/index.md).
 
 ## Identifiers and data
@@ -30,6 +31,7 @@ All identifiers are synthetic exercise values: `id.example-wilo.com` URLs, seria
 | `upstream/examples/two_pump/` | verbatim reference copies of the repository's configuration, shown on the pages |
 | `scripts/generate_checkpoints.py` | writes all checkpoints |
 | `scripts/inspect_scene.py` | tree, composed IDs, prim stack, muting |
+| `scripts/passport_layers.py`, `scripts/passport.py` | chapter 13: generate the passport layers; read fields, join to the scene, check the rules |
 | `scripts/overlay_order.py` | chapter 05: strong vs. weak overlay, and the redundant/conflict audit |
 | `scripts/pipeline.py` | the repository's adapter, edge, tracker and USD bindings, in-process |
 | `scripts/live_run.py` | starts the repository's service, console and USD client as separate processes |

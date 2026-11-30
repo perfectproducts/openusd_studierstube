@@ -43,6 +43,7 @@ flowchart TB
 | What the integration needed | integration | `bms_overlay.usda` | CDU `bms` |
 | Which unit is installed now | service | `as_serviced.usda` | `wilo_asset` |
 | What it measures right now | runtime | session sublayers | `aif:runtime:*`, colors |
+| What the unit is, for the passport | manufacturer | `passport/` type, serial and template layers | `globalAssetId` = `wilo_asset` |
 
 ## Same pattern, different plant
 
@@ -63,7 +64,7 @@ What stayed the same across all three: the key is `(source system, source ID)`, 
 
 * **Not the BMS.** Values arrive through the service; the stage only reflects the latest one.
 * **Not the historian.** "P-101's speed during the trip" is a query to the BMS history, by `fws-bms:device/2101` and a time range. The repository doesn't implement that lookup, as upstream.
-* **Not the passport store.** `wilo_asset` points at the unit's record; the record lives in an AAS server or a twin platform (`dpp-metadata` branch).
+* **Not the passport's only home.** Chapter 13 keeps passports as OpenUSD layers next to the scene, joined through `wilo_asset`. The same content can be served by an AAS server, and the store and its access rules belong to the manufacturer, not to the scene.
 
 ## Closing
 
