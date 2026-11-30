@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "source": "erp",
+      "id": "EQ-4711"
+    }
+  ],
+  "events": [
+    {
+      "type": "org.example.erp.asset.v1",
+      "source": "erp",
+      "assets": [
+        "EQ-4711"
+      ],
+      "metrics": [
+        {
+          "name": "erp.purchasePrice",
+          "unit": "EUR"
+        }
+      ]
+    }
+  ]
+}

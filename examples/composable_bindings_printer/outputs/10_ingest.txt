@@ -1,0 +1,12 @@
+$ uv run scripts/offline_edge.py --contract contracts/base_11 --mapping contracts/adapters/print_farm.json --input contracts/readings/ch10_print_farm.jsonl --ingest-only
+{
+  "source": "print_farm",
+  "source_id": "PRN-01",
+  "event_id": "pf-1001",
+  "time": "2026-11-27T09:00:00Z",
+  "event_type": "org.example.printfarm.chamber.v1",
+  "values": {
+    "printer.chamberTemperature": 54
+  },
+  "alarms": {}
+}

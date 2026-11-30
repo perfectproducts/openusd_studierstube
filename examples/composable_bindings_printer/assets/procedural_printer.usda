@@ -1,0 +1,85 @@
+#usda 1.0
+(
+    defaultPrim = "ProceduralPrinter"
+    metersPerUnit = 1
+    upAxis = "Z"
+    doc = """PROCEDURAL FALLBACK PRINTER - not the NVIDIA SimReady asset.
+A box-built stand-in with the same frame as equipment_3d_printer_a01:
+Z-up, meters, origin on the floor at the footprint centre, about 1.0 x 1.0 x 1.65 m.
+Run scripts/fetch_assets.py to replace it with the SimReady asset."""
+)
+
+def Xform "ProceduralPrinter"
+{
+    def Cube "Cabinet"
+    {
+        double size = 1
+        float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+        color3f[] primvars:displayColor = [(0.82, 0.84, 0.86)]
+        double3 xformOp:translate = (0, 0, 0.35)
+        float3 xformOp:scale = (1, 1, 0.7)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Cube "Chamber"
+    {
+        double size = 1
+        float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+        color3f[] primvars:displayColor = [(0.18, 0.22, 0.27)]
+        float[] primvars:displayOpacity = [0.45]
+        double3 xformOp:translate = (0, 0, 1.125)
+        float3 xformOp:scale = (0.96, 0.96, 0.85)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Cube "Lid"
+    {
+        double size = 1
+        float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+        color3f[] primvars:displayColor = [(0.82, 0.84, 0.86)]
+        double3 xformOp:translate = (0, 0, 1.6)
+        float3 xformOp:scale = (1, 1, 0.1)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Cube "Bed"
+    {
+        double size = 1
+        float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+        color3f[] primvars:displayColor = [(0.1, 0.1, 0.1)]
+        double3 xformOp:translate = (0, 0, 0.82)
+        float3 xformOp:scale = (0.7, 0.7, 0.03)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Cube "Gantry"
+    {
+        double size = 1
+        float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+        color3f[] primvars:displayColor = [(0.55, 0.57, 0.6)]
+        double3 xformOp:translate = (0, 0, 1.4)
+        float3 xformOp:scale = (0.9, 0.06, 0.06)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Cylinder "Nozzle"
+    {
+        double height = 0.12
+        double radius = 0.025
+        token axis = "Z"
+        float3[] extent = [(-0.025, -0.025, -0.06), (0.025, 0.025, 0.06)]
+        color3f[] primvars:displayColor = [(0.85, 0.55, 0.2)]
+        double3 xformOp:translate = (0.1, 0, 1.31)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Cube "Screen"
+    {
+        double size = 1
+        float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+        color3f[] primvars:displayColor = [(0.05, 0.25, 0.35)]
+        double3 xformOp:translate = (0.3, -0.5005, 0.55)
+        float3 xformOp:scale = (0.25, 0.001, 0.15)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+}

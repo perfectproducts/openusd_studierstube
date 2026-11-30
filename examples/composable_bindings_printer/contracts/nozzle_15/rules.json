@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "metric": "printer.nozzleTemperature",
+      "threshold": 250
+    }
+  ]
+}

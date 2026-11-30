@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "source": "print_farm",
+  "event_type": "org.example.printfarm.nozzle.v1",
+  "id_field": "printer",
+  "time_field": "observed_at",
+  "event_id_field": "reading",
+  "values": {
+    "printer.nozzleTemperature": "nozzle_temp"
+  },
+  "alarms": {}
+}

@@ -1,0 +1,8 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Z"
+    subLayers = [@./conflict_experiment.usda@, @./twin.usda@]
+    doc = "Optional experiment from chapter 07: a stronger layer re-issues the print_farm ID."
+)

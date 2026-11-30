@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img"
+ aria-label="Architecture: source systems feed adapters and the edge; clients join events to the composed OpenUSD stage and write session state">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M0 0 10 5 0 10z" fill="#475569"/></marker></defs>
+<rect width="960" height="520" rx="14" fill="#f0f5fa"/>
+<g font-family="Arial,Helvetica,sans-serif" font-size="13" fill="#172b42">
+<text x="24" y="30" font-size="15" font-weight="bold">Live half: composable bindings (JSON contracts, events)</text>
+<g>
+<rect x="24" y="50" width="150" height="34" rx="6" fill="white" stroke="#b8c6d5"/><text x="99" y="72" text-anchor="middle">print_farm (fleet)</text>
+<rect x="24" y="92" width="150" height="34" rx="6" fill="white" stroke="#b8c6d5"/><text x="99" y="114" text-anchor="middle">erp</text>
+<rect x="24" y="134" width="150" height="34" rx="6" fill="white" stroke="#b8c6d5" stroke-dasharray="4 3"/><text x="99" y="156" text-anchor="middle">maintenance (later)</text>
+<rect x="210" y="70" width="120" height="76" rx="6" fill="white" stroke="#64748b"/><text x="270" y="102" text-anchor="middle">adapters</text><text x="270" y="122" text-anchor="middle" font-size="11">map native fields</text>
+<rect x="366" y="50" width="200" height="116" rx="6" fill="white" stroke="#2563eb" stroke-width="2"/>
+<text x="466" y="74" text-anchor="middle" font-weight="bold">edge service</text>
+<text x="466" y="96" text-anchor="middle" font-size="12">composed JSON contract</text>
+<text x="466" y="114" text-anchor="middle" font-size="12">events · rules · view · bindings</text>
+<text x="466" y="132" text-anchor="middle" font-size="12">validate · alarm · CloudEvents</text>
+<text x="466" y="150" text-anchor="middle" font-size="11" fill="#62748a">fragments are additive, not USD arcs</text>
+<rect x="602" y="80" width="120" height="56" rx="6" fill="white" stroke="#64748b"/><text x="662" y="104" text-anchor="middle">event bus</text><text x="662" y="122" text-anchor="middle" font-size="11">SSE snapshot + live</text>
+<rect x="760" y="44" width="176" height="34" rx="6" fill="white" stroke="#b8c6d5"/><text x="848" y="66" text-anchor="middle">console / dashboard</text>
+<rect x="760" y="88" width="176" height="34" rx="6" fill="white" stroke="#b8c6d5"/><text x="848" y="110" text-anchor="middle">capture log</text>
+<rect x="760" y="132" width="176" height="44" rx="6" fill="white" stroke="#2563eb" stroke-width="2"/><text x="848" y="152" text-anchor="middle" font-weight="bold">OpenUSD client</text><text x="848" y="168" text-anchor="middle" font-size="11">join key to sourceIds</text>
+</g>
+<g stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#a)">
+<path d="M174 67 H192 V100 H208"/><path d="M174 109 H208"/><path d="M330 108 H364"/><path d="M566 108 H600"/>
+<path d="M722 100 H740 V61 H758"/><path d="M722 105 H758"/><path d="M722 112 H740 V154 H758"/>
+</g>
+<text x="24" y="232" font-size="15" font-weight="bold">Spatial half: OpenUSD composition</text>
+<rect x="24" y="250" width="420" height="250" rx="8" fill="white" stroke="#b8c6d5"/>
+<text x="40" y="274" font-weight="bold">twin.usda layer stack (strongest first)</text>
+<rect x="40" y="286" width="388" height="28" rx="4" fill="#fff7ed" stroke="#d97706"/><text x="52" y="305">session layer · live:* values, StatusLight color (never saved)</text>
+<rect x="40" y="320" width="388" height="26" rx="4" fill="#f8fafc" stroke="#b8c6d5"/><text x="52" y="338">maintenance_binding.usda</text>
+<rect x="40" y="350" width="388" height="26" rx="4" fill="#f8fafc" stroke="#b8c6d5"/><text x="52" y="368">erp_binding.usda</text>
+<rect x="40" y="380" width="388" height="26" rx="4" fill="#f8fafc" stroke="#b8c6d5"/><text x="52" y="398">fleet_binding.usda</text>
+<rect x="40" y="410" width="388" height="26" rx="4" fill="#f8fafc" stroke="#b8c6d5"/><text x="52" y="428">planning_view.usda (variant selection)</text>
+<rect x="40" y="440" width="388" height="26" rx="4" fill="#f8fafc" stroke="#64748b"/><text x="52" y="458">factory.usda (placement)</text>
+<text x="40" y="488" font-size="11" fill="#62748a">solid boxes = sublayers of one layer stack</text>
+<g stroke="#475569" stroke-width="1.6" fill="none" stroke-dasharray="6 4" marker-end="url(#a)">
+<path d="M640 330 V354"/>
+</g>
+<rect x="502" y="440" width="260" height="30" rx="6" fill="white" stroke="#64748b"/><text x="632" y="460" text-anchor="middle">/World/Factory/Printer_01</text>
+<rect x="520" y="296" width="240" height="32" rx="6" fill="white" stroke="#64748b"/><text x="640" y="317" text-anchor="middle">printer_01.usda · serial</text>
+<rect x="520" y="356" width="240" height="42" rx="6" fill="white" stroke="#64748b"/><text x="640" y="374" text-anchor="middle">printer_type.usda</text><text x="640" y="391" text-anchor="middle" font-size="11">Geometry · StatusLight</text>
+<rect x="790" y="356" width="150" height="42" rx="6" fill="white" stroke="#64748b"/><text x="865" y="374" text-anchor="middle">{representation}</text><text x="865" y="391" text-anchor="middle" font-size="11">detailed · simplified · sim</text>
+<g stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#a)"><path d="M760 377 H788"/><path d="M428 453 H500"/></g>
+<path d="M632 440 V418 H500 V312 H518" stroke="#475569" stroke-width="1.6" fill="none" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<text x="508" y="285" font-size="11" fill="#62748a">dashed = references · solid = defines / selects variant</text>
+<path d="M848 176 V230 H234 V284" stroke="#d97706" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="560" y="224" font-size="12" fill="#b45309">client writes transient state into the session layer</text>
+</g></svg>

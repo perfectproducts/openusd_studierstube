@@ -1,0 +1,7 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Z"
+    subLayers = [@./fleet_binding.usda@, @./factory.usda@]
+)

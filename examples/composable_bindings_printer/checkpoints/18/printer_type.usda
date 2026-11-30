@@ -1,0 +1,50 @@
+#usda 1.0
+(
+    defaultPrim = "Printer"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Printer" (
+    kind = "component"
+    prepend variantSets = "representation"
+    variants = {
+        string representation = "detailed"
+    }
+)
+{
+    def Sphere "StatusLight"
+    {
+        double radius = 0.05
+        float3[] extent = [(-0.05, -0.05, -0.05), (0.05, 0.05, 0.05)]
+        color3f[] primvars:displayColor = [(0.5, 0.5, 0.5)]
+        double3 xformOp:translate = (0.42, -0.42, 1.72)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+    variantSet "representation" = {
+        "detailed" {
+            def Xform "Geometry" (
+                prepend references = @../../assets/printer_detailed.usda@
+            )
+            {
+            }
+
+        }
+        "simplified" {
+            def Xform "Geometry" (
+                prepend references = @../../assets/printer_simplified.usda@
+            )
+            {
+            }
+
+        }
+        "simulation" {
+            def Xform "Geometry" (
+                prepend references = @../../assets/printer_simulation.usda@
+            )
+            {
+            }
+
+        }
+    }
+}

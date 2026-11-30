@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "displays": [
+    {
+      "id": "chamber_temperature",
+      "metric": "printer.chamberTemperature",
+      "title": "Chamber temperature",
+      "kind": "gauge",
+      "range": [
+        0,
+        100
+      ],
+      "decimals": 1
+    }
+  ]
+}

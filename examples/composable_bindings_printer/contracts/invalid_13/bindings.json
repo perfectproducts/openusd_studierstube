@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "bindings": [
+    {
+      "source": "print_farm",
+      "id": "PRN-01",
+      "label": "Printer 1"
+    }
+  ]
+}

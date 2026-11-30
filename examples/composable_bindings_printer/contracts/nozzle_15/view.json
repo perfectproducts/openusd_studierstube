@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "displays": [
+    {
+      "id": "nozzle_temperature",
+      "metric": "printer.nozzleTemperature",
+      "title": "Nozzle temperature",
+      "kind": "gauge",
+      "range": [
+        0,
+        300
+      ],
+      "decimals": 0
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+# 14 · Presentation knowledge
+
+![Chapter 14 illustration](img/14.svg)
+
+In the last chapter we taught the edge when a temperature is an alarm. Now let's decide how a temperature should *look* in the 3D scene, and who gets to decide that.
+
+**You start with:** chapter 13. **New:** `contracts/base_14/view.json` (a `scene` entry with `display_color`).
+
+## Add a color gradient to the view
+
+Let's extend the view configuration with a `scene` entry:
+
+```json title="contracts/base_14/view.json"
+--8<-- "contracts/base_14/view.json"
+```
+
+`display_color` with `mode: gradient` is the sample's own presentation option. It maps 40 °C → blue and 60 °C → red, interpolates linear RGB in between, clamps outside the range, and uses grey for a missing value. Notice that the entry refers to the **source identity** `(print_farm, PRN-01)`, never to a prim path. We apply it just like the rule in chapter 13:
+
+```powershell
+python $CB/reference.py configure --set contracts/base_14 --state .runtime/printer
+```
+
+A view-only change keeps retained readings.
+
+Before we run the client, let's see what the gradient does. Move the temperature and switch `view.json` off and on:
+
+<div class="twin-widget" data-widget="view"></div>
+
+*A browser simulation of the same logic, so you can explore it before running the scripts.*
+
+
+## Let the client paint the StatusLight
+
+Now `live_state.py` has something to draw. It reads the view (from the SSE snapshot, or `--view` offline), computes the color and writes `primvars:displayColor` on `<bound prim>/StatusLight`, in a **private anonymous layer under the session layer**:
+
+```text
+--8<-- "outputs/14_apply.txt"
+```
+
+| Reading | Color | Alarm (from the edge) |
+|---|---|---|
+| 35 °C | blue (clamped) | no |
+| 50 °C | purple, halfway | no |
+| **60 °C** | **red** | **no** |
+| 65 °C | red | yes |
+
+Look at the 60 °C row: **the gradient is independent of the alarm.** At exactly 60 °C the light is fully red while the alarm is false. Presentation and policy are configured separately, and that is intended.
+
+To see this moment in usdview, we use the snapshot folder written by `--snapshot`: `usdview out/ch14_snapshot/view.usda`. The composed `presentation.usda` contains only:
+
+```usda
+over "World" { over "Factory" { over "Printer_01" { over "StatusLight" {
+    color3f[] primvars:displayColor = [(0.9, 0.05, 0.02)]
+} } } }
+```
+
+And here is that snapshot rendered with ovrtx. The geometry is untouched, only the `StatusLight` turned red at 65 °C:
+
+![The printer with a red StatusLight at 65 °C, rendered from the chapter 14 snapshot](img/render_14_status.png)
+
+## Why we color a StatusLight, and not the printer
+
+The sample's Kit client colors **every renderable descendant** of a bound prim. Its demo cylinders have no material. Our printer meshes (certainly the SimReady ones) are **material-bound**, and a bound material usually ignores `displayColor`, so recoloring them would show nothing. That's why we added the `StatusLight` sphere back in chapter 01: it has no material and sits at a stable path outside the geometry, so it responds reliably. Chapter 18 relies on that path staying the same when the geometry changes.
+
+## See how it composes
+
+The color lands in its own anonymous layer below the session layer, on top of everything authored on disk:
+
+```mermaid
+flowchart TB
+  P["presentation layer (anonymous)<br/>StatusLight displayColor"]:::new
+  S["session layer<br/>live:chamberTemperature"] -- sublayer --> P
+  S --> R["twin.usda → binding layers → factory"]
+  V["view.json display_color"] -.-> P
+  classDef new stroke:#d97706,stroke-width:3px
+```
+
+**Unchanged:** all files on disk, including the grey `displayColor` authored in `printer_type.usda`. Remove the presentation layer and the grey is back.
+
+## Where we are
+
+Our printer now shows its chamber temperature as a color, driven by a view configuration that knows only source identities. That completes Part 2: from a native record to a colored light on the right prim. Now that the whole path works, let's start extending it by composition, beginning with a second measurement in the next chapter.
+
+!!! question "Discussion"
+    A color-blind operator, a night-shift dashboard and a VR walkthrough want different palettes. Which file changes for each, and which stays shared?

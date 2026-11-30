@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "displays": [
+    {
+      "id": "chamber_temperature",
+      "metric": "printer.chamberTemperature",
+      "title": "Chamber temperature",
+      "kind": "gauge",
+      "range": [
+        0,
+        100
+      ],
+      "decimals": 1
+    }
+  ],
+  "scene": [
+    {
+      "source": "print_farm",
+      "id": "PRN-01",
+      "display_color": {
+        "mode": "gradient",
+        "metric": "printer.chamberTemperature",
+        "range": [
+          40,
+          60
+        ],
+        "colors": {
+          "low": [
+            0.05,
+            0.2,
+            0.9
+          ],
+          "high": [
+            0.9,
+            0.05,
+            0.02
+          ],
+          "unknown": [
+            0.5,
+            0.5,
+            0.5
+          ]
+        }
+      }
+    }
+  ]
+}

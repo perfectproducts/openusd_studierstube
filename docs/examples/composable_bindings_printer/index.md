@@ -1,0 +1,117 @@
+# From a 3D Printer to a Composable Digital Twin
+
+In this tutorial we'll take one physical 3D printer and build its digital twin in eighteen small steps. In each chapter we add **exactly one** composition or capability. We start with plain OpenUSD and finish with live, validated measurements that find their way to the right prim, without a hard-coded mapping anywhere.
+
+<figure markdown>
+  ![Left: a real large-format resin 3D printer on a lab stand. Right: the SimReady printer, rendered with ovrtx](img/real_vs_twin.jpg)
+  <figcaption>The physical world and its counterpart. <strong>Left:</strong> a comparable real large-format resin printer in a university lab (photo: <a href="https://commons.wikimedia.org/wiki/File:BMES_Make-A-Thon_2025_-_54278645492.jpg">UC Davis College of Engineering</a>, <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>, via Wikimedia Commons, cropped). <strong>Right:</strong> the NVIDIA SimReady printer we use as its digital twin, rendered with ovrtx. The SimReady asset does not model this exact product, and all identifiers in this tutorial are fictional.</figcaption>
+</figure>
+
+By the end, the printer on the right will know which machine it stands for, what three information systems call it, and how hot it is right now.
+
+![The running example: one printer, growing one layer at a time](img/04.svg)
+
+The tutorial follows the pattern described in the Microsoft/NVIDIA white paper [*Composable Bindings: Simplified System Integration*](https://aka.ms/ComposableBindings) (Christoph Berlin and Aaron Luk, November 2025). It uses NVIDIA's [composable-bindings reference sample v0.3.0](https://github.com/NVIDIA-Omniverse/omniverse-labs/tree/main/samples/composable-bindings-reference-sample) for the live half (contracts, edge service, events).
+
+## Before we start: three things that are easy to mix up
+
+| | Lives in | Example |
+|---|---|---|
+| **Product type**: what every printer of this model looks like | `printer_type.usda` | geometry, a status light |
+| **Physical entity**: *this* printer, with its own identity | `printer_01.usda` | serial `SN-2026-001` |
+| **Spatial representation**: where it stands in a scene | `factory.usda` | `/World/Factory/Printer_01` at (2, 1, 0) m |
+
+On top of that, **integrators** contribute source identities (one layer per system), and the **runtime** owns transient state (the session layer). A *binding* is the pair **(source system, source ID)**, for example `(print_farm, PRN-01)`. It is not a prim path and not a network endpoint.
+
+## Identifiers used throughout
+
+All identifiers are **fictional exercise values**, not manufacturer or company records. All readings are **simulated**.
+
+| | Printer 1 | Printer 2 (from chapter 17) |
+|---|---|---|
+| Serial number | `SN-2026-001` | `SN-2026-002` |
+| Fleet manager | `(print_farm, PRN-01)` | `(print_farm, PRN-02)` |
+| ERP | `(erp, EQ-4711)` | `(erp, EQ-4712)` |
+| Maintenance | `(maintenance, M-0815)` | – |
+| Stage path | `/World/Factory/Printer_01` | `/World/Factory/Printer_02` |
+
+## Where we're going
+
+We'll work through four parts. First we model the printer in plain OpenUSD. Then we connect it to live data. After that we extend it, purely by composition. Finally we step back and look at the whole picture.
+
+| Part | Chapters | We add |
+|---|---|---|
+| 1 · OpenUSD first | [01](01-product-asset.md)–[09](09-session-state.md) | product type, identity, placement, three binding layers, muting, an index, session state |
+| 2 · Connect to the physical world | [10](10-fleet-adapter.md)–[14](14-presentation.md) | adapter, measurement contract, live events on the stage, alarm rule, status color |
+| 3 · Extend by composition | [15](15-additional-measurement.md)–[18](18-variants.md) | a second metric, a second system, a second printer, alternative representations |
+| 4 · Synthesis | [Architecture](architecture.md), [Hands-on recap](exercises.md) | the whole picture and a final exercise |
+
+## Set up your workspace
+
+Let's get the files and tools ready first. Everything lives in [`examples/composable_bindings_printer`](https://github.com/perfectproducts/openusd_studierstube/tree/main/examples/composable_bindings_printer) of this repository. You can also <a href="composable_bindings_printer.zip" download>download it as a zip</a>. The OpenUSD part needs only Python and [uv](https://docs.astral.sh/uv/):
+
+```powershell
+cd examples/composable_bindings_printer
+uv sync                                   # usd-core 26.11, Python 3.11-3.13
+uv run scripts/validate_examples.py       # 294 checks over all checkpoints
+```
+
+Run every command in this tutorial from `examples/composable_bindings_printer`. The commands work the same way in PowerShell and in bash.
+
+**Checkpoints.** `checkpoints/01` … `checkpoints/18` are cumulative and complete: each folder contains every layer written up to that chapter, so you can open any chapter without doing the earlier ones. Shared geometry lives once in `assets/`. All OpenUSD files are generated by `scripts/generate_checkpoints.py`, and the pages include them verbatim.
+
+**Viewing.** `usd-core` has no viewer. If you have `usdview` (from a full OpenUSD build or NVIDIA's prebuilt binaries) or an Omniverse Kit app, open any `twin.usda`. The pages show the composed results as text output captured from real runs of the scripts.
+
+### The printer geometry
+
+For the "detailed" geometry we use NVIDIA's **SimReady 3D printer**. Let's fetch it next:
+
+```powershell
+uv run scripts/fetch_assets.py                    # OpenUSD layers + MDL, ~30 MB, no textures
+uv run scripts/fetch_assets.py --textures         # optional: plus ~0.9 GB of textures
+```
+
+If you skip this step, or are working offline, the repository falls back to a **procedural printer** (`assets/procedural_printer.usda`): boxes in the same frame and size as the real asset. You can switch to it at any time with `uv run scripts/fetch_assets.py --use procedural`.
+
+The script downloads `equipment_3d_printer_a01` from the Hugging Face dataset [nvidia/simready-assets](https://huggingface.co/datasets/nvidia/simready-assets) into `assets/vendor/` (git-ignored) and rewrites `assets/printer_detailed.usda`.
+
+![The SimReady 3D printer, rendered with ovrtx](img/render_simready_front.png)
+
+!!! info "Attribution"
+    3D printer model: **NVIDIA SimReady Assets, `equipment_3d_printer_a01`**, licensed under [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/) (license file and `com.nvidia.simready.packaging.json` in the downloaded package, package id `…equipment_3d_printer_a01.2026.10.09…`). The asset is not redistributed in this repository.
+
+Captured outputs on these pages were produced with the SimReady asset (textures not downloaded). With the procedural fallback, prim counts and names under `Geometry` differ; everything else is the same.
+
+### The reference sample (Part 2 onwards)
+
+Chapters 10–17 use the composable-bindings reference sample. It needs Python 3.9+ and no pip install:
+
+```powershell
+git clone --depth 1 --filter=blob:none --sparse https://github.com/NVIDIA-Omniverse/omniverse-labs.git
+cd omniverse-labs
+git sparse-checkout set samples/composable-bindings-reference-sample
+# this tutorial was written against commit 4d41d90 (2026-11-18), sample version 0.3.0
+```
+
+The pages call the sample folder `$CB`:
+
+```powershell
+$CB = "C:\path\to\omniverse-labs\samples\composable-bindings-reference-sample"   # PowerShell
+# CB=/path/to/omniverse-labs/samples/composable-bindings-reference-sample        # bash, then use $CB
+```
+
+Each OpenUSD step of Part 2 can also be followed **without** the service: `scripts/offline_edge.py` is a clearly labeled offline stand-in that turns native records into public events in the sample's envelope. The [validation report](validation.md) states exactly what was run and what was not.
+
+## Reference sample vs. this tutorial
+
+| From the reference sample (v0.3.0) | Pedagogical extension of this tutorial |
+|---|---|
+| `assetInfo.sourceIds.<system>.id` convention (inspired by [OpenUSD-proposals#105](https://github.com/PixarAnimationStudios/OpenUSD-proposals/pull/105), not a standardized schema) | one binding layer per source system, sublayered into `twin.usda` |
+| `events.json`, `rules.json`, `view.json`, `bindings.json`, `configure --add/--set`, `adapt` | the printer contracts and adapter mappings in `contracts/` |
+| CloudEvents + OTLP-shaped gauge envelope, SSE snapshot/live stream | `scripts/live_state.py`, a small OpenUSD client |
+| Kit client colors all renderable descendants of a bound prim in a session sublayer | this client writes `live:*` floats and colors only `<prim>/StatusLight` |
+| – | `assetInfo.serialNumber`, the `representation` variant set, the asset-local binding refactor |
+
+**Diagram conventions.** In the composition diagrams, solid arrows are **sublayers** (one layer stack), dashed arrows are **references** (a new layer stack is composed onto a prim), and blue outlines mark what is new in a chapter. The figure at the top of each chapter is conceptual, not an OpenUSD render. On the left it shows the layer stack, strongest on top, with one color per owner. On the right it shows what is composed on `Printer_01` and, from chapter 10 on, the edge contract. A **NEW** badge marks what the chapter adds. The printer images inside the chapters are real ovrtx renders of the checkpoint files.
+
+Once `validate_examples.py` passes, you're ready. Let's start with [chapter 01](01-product-asset.md) and describe what every printer of this model has in common.

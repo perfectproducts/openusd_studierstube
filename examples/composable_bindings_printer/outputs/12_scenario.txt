@@ -1,0 +1,10 @@
+$ uv run scripts/live_state.py apply checkpoints/12/twin.usda out/ch12_scenario.jsonl
+2026-11-27T09:02:00Z print_farm/PRN-01: printer.chamberTemperature=54 Cel -> /World/Factory/Printer_01
+2026-11-27T09:02:10Z print_farm/PRN-01: printer.chamberTemperature=65 Cel -> /World/Factory/Printer_01
+-- muted fleet_binding.usda
+  stale state cleared on /World/Factory/Printer_01: ['live:chamberTemperature']
+2026-11-27T09:02:10Z print_farm/PRN-01: printer.chamberTemperature=65 Cel -> UNMATCHED (no prim carries this ID)
+-- unmuted fleet_binding.usda
+2026-11-27T09:02:10Z print_farm/PRN-01: printer.chamberTemperature=65 Cel -> /World/Factory/Printer_01
+composed state:
+  /World/Factory/Printer_01: {'live:chamberTemperature': 65.0}  StatusLight=(0.5, 0.5, 0.5)

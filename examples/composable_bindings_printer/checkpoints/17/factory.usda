@@ -1,0 +1,32 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "World" (
+    kind = "assembly"
+)
+{
+    def Xform "Factory" (
+        kind = "group"
+    )
+    {
+        def Xform "Printer_01" (
+            prepend references = @./printer_01.usda@
+        )
+        {
+            double3 xformOp:translate = (2, 1, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "Printer_02" (
+            prepend references = @./printer_02.usda@
+        )
+        {
+            double3 xformOp:translate = (4, 1, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+}

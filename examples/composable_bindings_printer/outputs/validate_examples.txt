@@ -1,0 +1,297 @@
+$ uv run scripts/validate_examples.py -v
+PASS opens without composition errors: 01/printer_type.usda
+PASS all references resolve: 01/printer_type.usda
+PASS opens without composition errors: 02/printer_01.usda
+PASS all references resolve: 02/printer_01.usda
+PASS opens without composition errors: 02/printer_type.usda
+PASS all references resolve: 02/printer_type.usda
+PASS opens without composition errors: 03/factory.usda
+PASS all references resolve: 03/factory.usda
+PASS opens without composition errors: 03/printer_01.usda
+PASS all references resolve: 03/printer_01.usda
+PASS opens without composition errors: 03/printer_type.usda
+PASS all references resolve: 03/printer_type.usda
+PASS opens without composition errors: 04/factory.usda
+PASS all references resolve: 04/factory.usda
+PASS opens without composition errors: 04/fleet_binding.usda
+PASS all references resolve: 04/fleet_binding.usda
+PASS opens without composition errors: 04/printer_01.usda
+PASS all references resolve: 04/printer_01.usda
+PASS opens without composition errors: 04/printer_type.usda
+PASS all references resolve: 04/printer_type.usda
+PASS opens without composition errors: 04/twin.usda
+PASS all references resolve: 04/twin.usda
+PASS opens without composition errors: 05/erp_binding.usda
+PASS all references resolve: 05/erp_binding.usda
+PASS opens without composition errors: 05/factory.usda
+PASS all references resolve: 05/factory.usda
+PASS opens without composition errors: 05/fleet_binding.usda
+PASS all references resolve: 05/fleet_binding.usda
+PASS opens without composition errors: 05/printer_01.usda
+PASS all references resolve: 05/printer_01.usda
+PASS opens without composition errors: 05/printer_type.usda
+PASS all references resolve: 05/printer_type.usda
+PASS opens without composition errors: 05/twin.usda
+PASS all references resolve: 05/twin.usda
+PASS opens without composition errors: 06/erp_binding.usda
+PASS all references resolve: 06/erp_binding.usda
+PASS opens without composition errors: 06/factory.usda
+PASS all references resolve: 06/factory.usda
+PASS opens without composition errors: 06/fleet_binding.usda
+PASS all references resolve: 06/fleet_binding.usda
+PASS opens without composition errors: 06/maintenance_binding.usda
+PASS all references resolve: 06/maintenance_binding.usda
+PASS opens without composition errors: 06/printer_01.usda
+PASS all references resolve: 06/printer_01.usda
+PASS opens without composition errors: 06/printer_type.usda
+PASS all references resolve: 06/printer_type.usda
+PASS opens without composition errors: 06/twin.usda
+PASS all references resolve: 06/twin.usda
+PASS opens without composition errors: 07/conflict_experiment.usda
+PASS all references resolve: 07/conflict_experiment.usda
+PASS opens without composition errors: 07/erp_binding.usda
+PASS all references resolve: 07/erp_binding.usda
+PASS opens without composition errors: 07/factory.usda
+PASS all references resolve: 07/factory.usda
+PASS opens without composition errors: 07/fleet_binding.usda
+PASS all references resolve: 07/fleet_binding.usda
+PASS opens without composition errors: 07/maintenance_binding.usda
+PASS all references resolve: 07/maintenance_binding.usda
+PASS opens without composition errors: 07/printer_01.usda
+PASS all references resolve: 07/printer_01.usda
+PASS opens without composition errors: 07/printer_type.usda
+PASS all references resolve: 07/printer_type.usda
+PASS opens without composition errors: 07/twin.usda
+PASS all references resolve: 07/twin.usda
+PASS opens without composition errors: 07/twin_conflict.usda
+PASS all references resolve: 07/twin_conflict.usda
+PASS opens without composition errors: 08/erp_binding.usda
+PASS all references resolve: 08/erp_binding.usda
+PASS opens without composition errors: 08/factory.usda
+PASS all references resolve: 08/factory.usda
+PASS opens without composition errors: 08/fleet_binding.usda
+PASS all references resolve: 08/fleet_binding.usda
+PASS opens without composition errors: 08/maintenance_binding.usda
+PASS all references resolve: 08/maintenance_binding.usda
+PASS opens without composition errors: 08/printer_01.usda
+PASS all references resolve: 08/printer_01.usda
+PASS opens without composition errors: 08/printer_type.usda
+PASS all references resolve: 08/printer_type.usda
+PASS opens without composition errors: 08/twin.usda
+PASS all references resolve: 08/twin.usda
+PASS opens without composition errors: 09/erp_binding.usda
+PASS all references resolve: 09/erp_binding.usda
+PASS opens without composition errors: 09/factory.usda
+PASS all references resolve: 09/factory.usda
+PASS opens without composition errors: 09/fleet_binding.usda
+PASS all references resolve: 09/fleet_binding.usda
+PASS opens without composition errors: 09/maintenance_binding.usda
+PASS all references resolve: 09/maintenance_binding.usda
+PASS opens without composition errors: 09/printer_01.usda
+PASS all references resolve: 09/printer_01.usda
+PASS opens without composition errors: 09/printer_type.usda
+PASS all references resolve: 09/printer_type.usda
+PASS opens without composition errors: 09/twin.usda
+PASS all references resolve: 09/twin.usda
+PASS opens without composition errors: 10/erp_binding.usda
+PASS all references resolve: 10/erp_binding.usda
+PASS opens without composition errors: 10/factory.usda
+PASS all references resolve: 10/factory.usda
+PASS opens without composition errors: 10/fleet_binding.usda
+PASS all references resolve: 10/fleet_binding.usda
+PASS opens without composition errors: 10/maintenance_binding.usda
+PASS all references resolve: 10/maintenance_binding.usda
+PASS opens without composition errors: 10/printer_01.usda
+PASS all references resolve: 10/printer_01.usda
+PASS opens without composition errors: 10/printer_type.usda
+PASS all references resolve: 10/printer_type.usda
+PASS opens without composition errors: 10/twin.usda
+PASS all references resolve: 10/twin.usda
+PASS opens without composition errors: 11/erp_binding.usda
+PASS all references resolve: 11/erp_binding.usda
+PASS opens without composition errors: 11/factory.usda
+PASS all references resolve: 11/factory.usda
+PASS opens without composition errors: 11/fleet_binding.usda
+PASS all references resolve: 11/fleet_binding.usda
+PASS opens without composition errors: 11/maintenance_binding.usda
+PASS all references resolve: 11/maintenance_binding.usda
+PASS opens without composition errors: 11/printer_01.usda
+PASS all references resolve: 11/printer_01.usda
+PASS opens without composition errors: 11/printer_type.usda
+PASS all references resolve: 11/printer_type.usda
+PASS opens without composition errors: 11/twin.usda
+PASS all references resolve: 11/twin.usda
+PASS opens without composition errors: 12/erp_binding.usda
+PASS all references resolve: 12/erp_binding.usda
+PASS opens without composition errors: 12/factory.usda
+PASS all references resolve: 12/factory.usda
+PASS opens without composition errors: 12/fleet_binding.usda
+PASS all references resolve: 12/fleet_binding.usda
+PASS opens without composition errors: 12/maintenance_binding.usda
+PASS all references resolve: 12/maintenance_binding.usda
+PASS opens without composition errors: 12/printer_01.usda
+PASS all references resolve: 12/printer_01.usda
+PASS opens without composition errors: 12/printer_type.usda
+PASS all references resolve: 12/printer_type.usda
+PASS opens without composition errors: 12/twin.usda
+PASS all references resolve: 12/twin.usda
+PASS opens without composition errors: 13/erp_binding.usda
+PASS all references resolve: 13/erp_binding.usda
+PASS opens without composition errors: 13/factory.usda
+PASS all references resolve: 13/factory.usda
+PASS opens without composition errors: 13/fleet_binding.usda
+PASS all references resolve: 13/fleet_binding.usda
+PASS opens without composition errors: 13/maintenance_binding.usda
+PASS all references resolve: 13/maintenance_binding.usda
+PASS opens without composition errors: 13/printer_01.usda
+PASS all references resolve: 13/printer_01.usda
+PASS opens without composition errors: 13/printer_type.usda
+PASS all references resolve: 13/printer_type.usda
+PASS opens without composition errors: 13/twin.usda
+PASS all references resolve: 13/twin.usda
+PASS opens without composition errors: 14/erp_binding.usda
+PASS all references resolve: 14/erp_binding.usda
+PASS opens without composition errors: 14/factory.usda
+PASS all references resolve: 14/factory.usda
+PASS opens without composition errors: 14/fleet_binding.usda
+PASS all references resolve: 14/fleet_binding.usda
+PASS opens without composition errors: 14/maintenance_binding.usda
+PASS all references resolve: 14/maintenance_binding.usda
+PASS opens without composition errors: 14/printer_01.usda
+PASS all references resolve: 14/printer_01.usda
+PASS opens without composition errors: 14/printer_type.usda
+PASS all references resolve: 14/printer_type.usda
+PASS opens without composition errors: 14/twin.usda
+PASS all references resolve: 14/twin.usda
+PASS opens without composition errors: 15/erp_binding.usda
+PASS all references resolve: 15/erp_binding.usda
+PASS opens without composition errors: 15/factory.usda
+PASS all references resolve: 15/factory.usda
+PASS opens without composition errors: 15/fleet_binding.usda
+PASS all references resolve: 15/fleet_binding.usda
+PASS opens without composition errors: 15/maintenance_binding.usda
+PASS all references resolve: 15/maintenance_binding.usda
+PASS opens without composition errors: 15/printer_01.usda
+PASS all references resolve: 15/printer_01.usda
+PASS opens without composition errors: 15/printer_type.usda
+PASS all references resolve: 15/printer_type.usda
+PASS opens without composition errors: 15/twin.usda
+PASS all references resolve: 15/twin.usda
+PASS opens without composition errors: 16/erp_binding.usda
+PASS all references resolve: 16/erp_binding.usda
+PASS opens without composition errors: 16/factory.usda
+PASS all references resolve: 16/factory.usda
+PASS opens without composition errors: 16/fleet_binding.usda
+PASS all references resolve: 16/fleet_binding.usda
+PASS opens without composition errors: 16/maintenance_binding.usda
+PASS all references resolve: 16/maintenance_binding.usda
+PASS opens without composition errors: 16/printer_01.usda
+PASS all references resolve: 16/printer_01.usda
+PASS opens without composition errors: 16/printer_type.usda
+PASS all references resolve: 16/printer_type.usda
+PASS opens without composition errors: 16/twin.usda
+PASS all references resolve: 16/twin.usda
+PASS opens without composition errors: 17/erp_binding.usda
+PASS all references resolve: 17/erp_binding.usda
+PASS opens without composition errors: 17/factory.usda
+PASS all references resolve: 17/factory.usda
+PASS opens without composition errors: 17/fleet_binding.usda
+PASS all references resolve: 17/fleet_binding.usda
+PASS opens without composition errors: 17/maintenance_binding.usda
+PASS all references resolve: 17/maintenance_binding.usda
+PASS opens without composition errors: 17/printer_01.usda
+PASS all references resolve: 17/printer_01.usda
+PASS opens without composition errors: 17/printer_02.usda
+PASS all references resolve: 17/printer_02.usda
+PASS opens without composition errors: 17/printer_type.usda
+PASS all references resolve: 17/printer_type.usda
+PASS opens without composition errors: 17/twin.usda
+PASS all references resolve: 17/twin.usda
+PASS opens without composition errors: 18/asset_local/lab.usda
+PASS all references resolve: 18/asset_local/lab.usda
+PASS opens without composition errors: 18/asset_local/printer_01_bindings.usda
+PASS all references resolve: 18/asset_local/printer_01_bindings.usda
+PASS opens without composition errors: 18/asset_local/printer_01_local.usda
+PASS all references resolve: 18/asset_local/printer_01_local.usda
+PASS opens without composition errors: 18/erp_binding.usda
+PASS all references resolve: 18/erp_binding.usda
+PASS opens without composition errors: 18/factory.usda
+PASS all references resolve: 18/factory.usda
+PASS opens without composition errors: 18/fleet_binding.usda
+PASS all references resolve: 18/fleet_binding.usda
+PASS opens without composition errors: 18/maintenance_binding.usda
+PASS all references resolve: 18/maintenance_binding.usda
+PASS opens without composition errors: 18/planning_view.usda
+PASS all references resolve: 18/planning_view.usda
+PASS opens without composition errors: 18/printer_01.usda
+PASS all references resolve: 18/printer_01.usda
+PASS opens without composition errors: 18/printer_02.usda
+PASS all references resolve: 18/printer_02.usda
+PASS opens without composition errors: 18/printer_type.usda
+PASS all references resolve: 18/printer_type.usda
+PASS opens without composition errors: 18/twin.usda
+PASS all references resolve: 18/twin.usda
+PASS 01 defaultPrim is /Printer, kind component
+PASS 01 stage is Z-up, meters
+PASS 01 type carries no individual identity
+PASS 01 Geometry and StatusLight are siblings
+PASS 01 geometry is about 1.0 x 1.0 x 1.65 m, origin on the floor
+PASS 01 model hierarchy valid (Geometry is not a nested component)
+PASS 02 serial on the physical asset
+PASS 03 Printer_01 placed at (2, 1, 0)
+PASS 03 serial reaches the factory through nested references
+PASS 03 model hierarchy: Printer_01 is a model
+PASS 04 fleet identity + serial
+PASS 05 recursive dictionary composition keeps both sourceIds and the serial
+PASS 06 three identities
+PASS 06 product type, physical asset and factory files untouched since 03
+PASS 07 muting fleet_binding.usda removes only print_farm
+PASS 07 unmuting fleet_binding.usda restores it
+PASS 07 muting erp_binding.usda removes only erp
+PASS 07 unmuting erp_binding.usda restores it
+PASS 07 muting maintenance_binding.usda removes only maintenance
+PASS 07 unmuting maintenance_binding.usda restores it
+PASS 07 conflict: stronger layer wins the same leaf, other leaves survive
+PASS 07 scene-level overs are path-dependent: renamed prim loses its identities
+PASS 08 resolve (print_farm, PRN-01)
+PASS 08 unknown ID is unmatched, not guessed
+PASS 08 multiple prims per key
+PASS 08 malformed entry reported
+PASS 09 session value visible in the running stage
+PASS 09 persistent files unchanged
+PASS 09 Stage.Save() does not persist session opinions
+PASS 09 clearing removes the opinion
+PASS 12 value follows events 54 -> 65
+PASS 12 persistent layers unchanged
+PASS 12 binding muted: stale state cleared
+PASS 12 binding muted: event is unmatched
+PASS 12 binding restored: event matches again
+PASS 11 offline edge rejects an undeclared device
+PASS 13 alarm gauge: 65 -> true, 54 -> false, 60 -> false (strictly above)
+PASS 14 below range clamps to low (blue)
+PASS 14 midpoint blends
+PASS 14 at 60: red light while alarm is false
+PASS 14 at 65: red light and alarm true
+PASS 14 color authored in a layer under the session layer, not in files
+PASS 15 nozzle alarm: 245 -> false, 255 -> true
+PASS 16 fleet and ERP events resolve to the same prim
+PASS 16 both values present, each from its own source
+PASS 17 same geometry for both printers
+PASS 17 different identities
+PASS 17 different temperatures 65 / 42
+PASS 17 status lights distinguish the printers
+PASS 17 references, not native instancing
+PASS 18 no Geometry outside the variant set
+PASS 18 planning view selects simplified on both printers
+PASS 18 without the planning view the type default (detailed) applies
+PASS 18 geometry actually changes (simplified -> simulation)
+PASS 18 sizes stay consistent across representations
+PASS 18 identity unchanged by the switch
+PASS 18 status light and live temperature persist
+PASS 18 index resolves the same identity
+PASS 18 independent selections per printer
+PASS 18 simulation variant carries collision authoring
+PASS 18 two application stages select independently
+PASS 18 asset-local bindings travel with the asset to a new path
+detailed geometry: SimReady asset (31 optional vendor textures not downloaded)
+294 / 294 checks passed

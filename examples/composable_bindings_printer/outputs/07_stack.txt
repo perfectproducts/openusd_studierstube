@@ -1,0 +1,18 @@
+$ uv run scripts/inspect_bindings.py checkpoints/07/twin.usda --stack /World/Factory/Printer_01
+/World/Factory/Printer_01
+  serialNumber : SN-2026-001
+  sourceIds.erp         : EQ-4711
+  sourceIds.maintenance : M-0815
+  sourceIds.print_farm  : PRN-01
+  Geometry     : 39 prims, bounds (1.5, 0.5, 0.0) .. (2.52, 1.5, 1.65)
+index:
+  ('erp', 'EQ-4711') -> ['/World/Factory/Printer_01']
+  ('maintenance', 'M-0815') -> ['/World/Factory/Printer_01']
+  ('print_farm', 'PRN-01') -> ['/World/Factory/Printer_01']
+prim stack of /World/Factory/Printer_01 (strongest first):
+  maintenance_binding.usda     Over        assetInfo
+  erp_binding.usda             Over        assetInfo
+  fleet_binding.usda           Over        assetInfo
+  factory.usda                 Def        
+  printer_01.usda              Def         assetInfo
+  printer_type.usda            Def

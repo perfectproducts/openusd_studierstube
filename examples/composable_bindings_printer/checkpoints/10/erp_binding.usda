@@ -1,0 +1,22 @@
+#usda 1.0
+(
+    doc = "Source identities issued by the ERP system. Owned by that integration; no geometry, no placement."
+)
+
+over "World"
+{
+    over "Factory"
+    {
+        over "Printer_01" (
+            assetInfo = {
+                dictionary sourceIds = {
+                    dictionary erp = {
+                        string id = "EQ-4711"
+                    }
+                }
+            }
+        )
+        {
+        }
+    }
+}

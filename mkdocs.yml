@@ -8,6 +8,7 @@ theme:
   name: material
   features:
     - navigation.instant
+    - navigation.footer
     - content.code.copy
 
 nav:
@@ -61,6 +62,34 @@ nav:
   - Examples:
     - examples/index.md
     - Agentic ABENE Modelling: examples/abene_agentic.md
+    - "3D Printer: Composable Digital Twin":
+      - Overview: examples/composable_bindings_printer/index.md
+      - "Part 1 · OpenUSD first":
+        - 01 Reusable product asset: examples/composable_bindings_printer/01-product-asset.md
+        - 02 Individual physical identity: examples/composable_bindings_printer/02-physical-identity.md
+        - 03 Spatial context: examples/composable_bindings_printer/03-spatial-context.md
+        - 04 First external identity: examples/composable_bindings_printer/04-fleet-identity.md
+        - 05 Second external identity: examples/composable_bindings_printer/05-erp-identity.md
+        - 06 Third external identity: examples/composable_bindings_printer/06-maintenance-identity.md
+        - 07 Inspect and mute layers: examples/composable_bindings_printer/07-inspect-and-mute.md
+        - 08 Resolve identities generically: examples/composable_bindings_printer/08-resolve-identities.md
+        - 09 Temporary state in a session layer: examples/composable_bindings_printer/09-session-state.md
+      - "Part 2 · Connect to the physical world":
+        - 10 Fleet adapter: examples/composable_bindings_printer/10-fleet-adapter.md
+        - 11 Measurement contract: examples/composable_bindings_printer/11-measurement-contract.md
+        - 12 Connect event to stage: examples/composable_bindings_printer/12-event-to-stage.md
+        - 13 Operational knowledge: examples/composable_bindings_printer/13-alarm-rule.md
+        - 14 Presentation knowledge: examples/composable_bindings_printer/14-presentation.md
+      - "Part 3 · Extend by composition":
+        - 15 Additional measurement: examples/composable_bindings_printer/15-additional-measurement.md
+        - 16 Second information system: examples/composable_bindings_printer/16-second-system.md
+        - 17 Second physical printer: examples/composable_bindings_printer/17-second-printer.md
+        - 18 Alternative representations: examples/composable_bindings_printer/18-variants.md
+      - "Part 4 · Synthesis":
+        - Architecture: examples/composable_bindings_printer/architecture.md
+        - Hands-on recap: examples/composable_bindings_printer/exercises.md
+        - Validation report: examples/composable_bindings_printer/validation.md
+        - References: examples/composable_bindings_printer/references.md
   - Learning Material: material.md
   - Tools: tools.md
   - About us: about.md
@@ -75,4 +104,21 @@ markdown_extensions:
   - admonition
   - toc:
       permalink: true
-  - pymdownx.superfences
+  - attr_list
+  - md_in_html
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.snippets:
+      base_path: [examples/composable_bindings_printer]
+      check_paths: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+extra_css:
+  - examples/composable_bindings_printer/widgets/twin-widgets.css
+
+extra_javascript:
+  - examples/composable_bindings_printer/widgets/twin-widgets.js

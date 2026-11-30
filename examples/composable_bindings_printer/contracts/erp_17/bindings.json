@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "bindings": [
+    {
+      "source": "erp",
+      "id": "EQ-4711",
+      "label": "Printer 1 (ERP asset)"
+    },
+    {
+      "source": "erp",
+      "id": "EQ-4712",
+      "label": "Printer 2 (ERP asset)"
+    }
+  ]
+}

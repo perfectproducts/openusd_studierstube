@@ -1,0 +1,11 @@
+$ uv run scripts/inspect_bindings.py checkpoints/01/printer_type.usda --tree 3
+Xform Printer  kind=component
+    Xform Geometry  kind=subcomponent  {MuJoCo=Disabled}  {Newton=Disabled}  {PhysX=Enabled}
+        Scope Geometry
+        Scope PhysicsMaterials
+        Scope Joints
+        Scope Materials
+        Scope ReferencePrims
+        Scope Grasp
+        Scope VisualMaterials
+    Sphere StatusLight

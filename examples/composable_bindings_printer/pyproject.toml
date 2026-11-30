@@ -1,0 +1,6 @@
+[project]
+name = "composable-bindings-printer"
+version = "0.1.0"
+description = "OpenUSD study-group tutorial: from a 3D printer to a composable digital twin"
+requires-python = ">=3.11,<3.14"
+dependencies = ["usd-core==26.11"]

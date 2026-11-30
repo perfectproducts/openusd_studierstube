@@ -1,0 +1,22 @@
+$ uv run scripts/live_state.py session checkpoints/09/twin.usda
+simulated value in this stage : 65.0
+authored in                   : ['anon:00000278F4432BE0:twin-session.usda']
+session layer contents:
+#usda 1.0
+
+over "World"
+{
+    over "Factory"
+    {
+        over "Printer_01"
+        {
+            custom float live:chamberTemperature = 65
+        }
+    }
+}
+
+
+persistent files unchanged    : True
+value in a freshly opened stage: None
+cleared                       : ['live:chamberTemperature']
+value after clearing          : None

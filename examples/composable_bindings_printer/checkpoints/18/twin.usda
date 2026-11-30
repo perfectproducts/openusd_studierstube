@@ -1,0 +1,7 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Z"
+    subLayers = [@./maintenance_binding.usda@, @./erp_binding.usda@, @./fleet_binding.usda@, @./planning_view.usda@, @./factory.usda@]
+)

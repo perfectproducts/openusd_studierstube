@@ -1,0 +1,62 @@
+$ uv run scripts/offline_edge.py --contract contracts/base_11 --mapping contracts/adapters/print_farm.json --input contracts/readings/ch10_print_farm.jsonl
+{
+  "specversion": "1.0",
+  "id": "pf-1001",
+  "source": "urn:example:source:print_farm",
+  "subject": "PRN-01",
+  "type": "org.example.printfarm.chamber.v1",
+  "time": "2026-11-27T09:00:00Z",
+  "dataschema": "urn:example:composable:metrics:2",
+  "datacontenttype": "application/json",
+  "data": {
+    "resourceMetrics": [
+      {
+        "resource": {
+          "attributes": [
+            {
+              "key": "source.name",
+              "value": {
+                "stringValue": "print_farm"
+              }
+            },
+            {
+              "key": "source.id",
+              "value": {
+                "stringValue": "PRN-01"
+              }
+            }
+          ]
+        },
+        "scopeMetrics": [
+          {
+            "scope": {
+              "name": "offline-edge"
+            },
+            "metrics": [
+              {
+                "name": "printer.chamberTemperature",
+                "unit": "Cel",
+                "gauge": {
+                  "dataPoints": [
+                    {
+                      "timeUnixNano": "1795770000000000000",
+                      "attributes": [
+                        {
+                          "key": "quality",
+                          "value": {
+                            "stringValue": "good"
+                          }
+                        }
+                      ],
+                      "asDouble": 54.0
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

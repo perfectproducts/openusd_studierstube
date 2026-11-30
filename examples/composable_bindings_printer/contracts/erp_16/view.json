@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "displays": [
+    {
+      "id": "erp_purchase_price",
+      "metric": "erp.purchasePrice",
+      "title": "Purchase price",
+      "kind": "label",
+      "decimals": 0
+    }
+  ]
+}

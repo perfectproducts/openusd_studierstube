@@ -1,0 +1,39 @@
+$ (alarm gauge of the first event in out/ch13_events.jsonl)
+{
+  "name": "printer.chamberTemperature.alarm",
+  "unit": "1",
+  "gauge": {
+    "dataPoints": [
+      {
+        "timeUnixNano": "1795770180000000000",
+        "attributes": [
+          {
+            "key": "kind",
+            "value": {
+              "stringValue": "condition"
+            }
+          },
+          {
+            "key": "metric",
+            "value": {
+              "stringValue": "printer.chamberTemperature"
+            }
+          },
+          {
+            "key": "rule",
+            "value": {
+              "stringValue": "above"
+            }
+          },
+          {
+            "key": "threshold",
+            "value": {
+              "stringValue": "60"
+            }
+          }
+        ],
+        "asDouble": 1.0
+      }
+    ]
+  }
+}

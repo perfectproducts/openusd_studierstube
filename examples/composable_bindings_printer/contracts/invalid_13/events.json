@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "source": "print_farm",
+      "id": "PRN-01"
+    }
+  ],
+  "events": [
+    {
+      "type": "org.example.printfarm.chamber.v1",
+      "source": "print_farm",
+      "assets": [
+        "PRN-01"
+      ],
+      "metrics": [
+        {
+          "name": "printer.chamberTemperature",
+          "unit": "Cel"
+        }
+      ]
+    }
+  ]
+}
