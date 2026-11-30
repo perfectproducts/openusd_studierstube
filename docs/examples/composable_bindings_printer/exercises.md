@@ -36,11 +36,14 @@ Then we work through the table:
 
 This is the one moment we want everyone to see with their own eyes. The fleet contract is active and readings flow, but let's take away the fleet **identity**:
 
+This one runs offline, no service needed:
+
 ```powershell
+uv run scripts/make_events.py 17
 uv run scripts/live_state.py apply checkpoints/17/twin.usda out/ch17_events.jsonl --view contracts/base_17/view.json --mute fleet_binding.usda
 ```
 
-**Predict first**, then run it. *(Both readings arrive and the console still shows them, but the OpenUSD client reports `UNMATCHED (no prim carries this ID)`. No prim gets a temperature and both status lights stay grey.)*
+**Predict first**, then run it. *(Both events exist (in the live setup the console shows them), but the OpenUSD client reports `UNMATCHED (no prim carries this ID)`. No prim gets a temperature and both status lights stay grey.)*
 
 Now let's run the same command without `--mute`. The same events land on `Printer_01` and `Printer_02`. Nothing in the contract or the adapter changed. Only the binding layer came back. **Data finds its prim through composed identity, and only through it.**
 
@@ -50,7 +53,7 @@ Next, let's write our own simulated readings:
 
 1. Edit a copy of `contracts/readings/ch14_print_farm.jsonl`: give it **new** occurrence IDs and the values 40, 55, 61.
 2. Predict the color and the alarm for each. *(blue/no · reddish purple/no · red/yes)*
-3. Send it with `adapt` (or run it through `offline_edge.py --contract contracts/base_14 … --output out/c.jsonl` and `live_state.py apply … --view contracts/base_14/view.json`).
+3. Send it with `adapt` (or run it through `offline_edge.py --contract contracts/base_14 … --output out/c.jsonl` and `live_state.py apply … --view contracts/base_14/view.json`). Offline, `apply` prints each reading with its alarm, but only the **final** light color; to check each color, apply one reading at a time, or use the card in [chapter 14](14-presentation.md).
 
 ## D · Switch variants
 

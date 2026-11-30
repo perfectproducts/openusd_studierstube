@@ -49,11 +49,22 @@ python $CB/reference.py configure --set contracts/base_17 --bindings contracts/b
 python $CB/reference.py configure --add contracts/nozzle_15 --state .runtime/printer
 python $CB/reference.py configure --add contracts/erp_17 --state .runtime/printer
 python $CB/reference.py adapt --mapping contracts/adapters/print_farm.json --input contracts/readings/ch17_print_farm.jsonl --state .runtime/printer
+python $CB/reference.py adapt --mapping contracts/adapters/erp.json --input contracts/readings/ch17_erp.jsonl --state .runtime/printer
 ```
+
+The last command sends the ERP record of the new printer: `EQ-4712` resolves to `Printer_02`, just as `EQ-4711` resolves to `Printer_01`.
 
 **No new adapter code:** the same mapping carries `PRN-02` because the adapter copies the ID verbatim.
 
 ## Compare the two printers
+
+Offline, let's build this chapter's events with the edge stand-in and apply them. `make_events.py` prints the `offline_edge.py` commands it runs.
+
+```powershell
+uv run scripts/make_events.py 17
+uv run scripts/live_state.py apply checkpoints/17/twin.usda out/ch17_events.jsonl --view contracts/base_17/view.json --snapshot out/ch17_snapshot
+```
+
 
 ```text
 --8<-- "outputs/17_apply.txt"

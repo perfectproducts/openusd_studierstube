@@ -57,6 +57,14 @@ python $CB/reference.py adapt --mapping contracts/adapters/erp.json --input cont
 
 ## Watch two systems land on one prim
 
+Offline, let's build this chapter's events with the edge stand-in and apply them. `make_events.py` prints the `offline_edge.py` commands it runs. For chapter 16 it chains the last chamber reading, the nozzle readings and the ERP record into one stream.
+
+```powershell
+uv run scripts/make_events.py 16
+uv run scripts/live_state.py apply checkpoints/16/twin.usda out/ch16_events.jsonl --view contracts/base_14/view.json
+```
+
+
 ```text
 --8<-- "outputs/16_apply.txt"
 ```

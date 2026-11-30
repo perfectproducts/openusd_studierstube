@@ -9,7 +9,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from pxr import Usd, UsdGeom
+from pxr import Sdf, Usd, UsdGeom
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from twinlib import build_index, layer_by_name, resolve  # noqa: E402
@@ -30,6 +30,23 @@ def describe(stage, path):
               f"bounds {tuple(round(v, 2) for v in r.GetMin())} .. {tuple(round(v, 2) for v in r.GetMax())}")
     if prim.GetVariantSets().HasVariantSet("representation"):
         print(f"  representation: {prim.GetVariantSet('representation').GetVariantSelection()}")
+
+
+def prim_path_arg(stage, text):
+    """Undo Git Bash's path conversion of a prim path argument.
+
+    Git Bash rewrites `/World/Factory/Printer_01` to `C:/Program Files/Git/World/Factory/Printer_01`
+    before Python sees it. If the argument is not a prim path, take the longest trailing
+    `/...` part that names a prim on the stage.
+    """
+    if text.startswith("/"):
+        return text
+    parts = text.replace("\\", "/").split("/")
+    for i in range(1, len(parts)):
+        candidate = "/" + "/".join(parts[i:])
+        if Sdf.Path.IsValidPathString(candidate) and stage.GetPrimAtPath(candidate):
+            return candidate
+    sys.exit(f"not a prim path: {text!r} (in Git Bash, prefix the command with MSYS_NO_PATHCONV=1)")
 
 
 def print_tree(stage, depth):
@@ -83,6 +100,7 @@ def main():
         print("problem:", problem)
 
     if a.stack:
+        a.stack = prim_path_arg(stage, a.stack)
         print(f"prim stack of {a.stack} (strongest first):")
         for spec in stage.GetPrimAtPath(a.stack).GetPrimStack():
             has_info = " assetInfo" if spec.HasInfo("assetInfo") else ""
