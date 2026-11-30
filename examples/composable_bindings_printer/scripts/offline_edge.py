@@ -109,6 +109,8 @@ def main():
     mapping = read(a.mapping)
     status = 0
     lines = [line for path in a.input for line in Path(path).read_text(encoding="utf-8").splitlines()]
+    if a.output:
+        Path(a.output).parent.mkdir(parents=True, exist_ok=True)
     output = open(a.output, "w", encoding="utf-8", newline="\n") if a.output else sys.stdout
     for number, line in enumerate(lines, 1):
         if not line.strip():

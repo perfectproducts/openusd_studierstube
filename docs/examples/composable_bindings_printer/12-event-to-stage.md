@@ -58,7 +58,7 @@ Let's send two readings and watch the value change:
 
 ## Remove the binding mid-stream
 
-Now let's break things on purpose and mute the fleet binding layer mid-stream. `out/ch12_scenario.jsonl` (written by `scripts/capture_outputs.py`) interleaves the events with two tutorial-only directives, `{"mute": "fleet_binding.usda"}` and `{"unmute": …}`. You can also add those lines to any events file yourself:
+Now let's break things on purpose and mute the fleet binding layer mid-stream. `out/ch12_scenario.jsonl` (written by `uv run scripts/make_events.py 12`, together with `out/ch12_events.jsonl`) interleaves the events with two tutorial-only directives, `{"mute": "fleet_binding.usda"}` and `{"unmute": …}`. You can also add those lines to any events file yourself:
 
 ```text
 --8<-- "outputs/12_scenario.txt"

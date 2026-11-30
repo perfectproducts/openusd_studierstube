@@ -75,7 +75,7 @@ Now let's test the contract with a reading it should accept and one it should re
     python $CB/reference.py adapt --mapping contracts/adapters/print_farm.json --input contracts/readings/ch11_rejected.jsonl --state .runtime/printer
     ```
 
-    **You should see** (from the sample's code; see the [validation report](validation.md) for what was actually run): `validate` prints `Valid event contract, rules, source IDs and view configurations`; the first `adapt` prints `{"accepted": true}` and the console shows the 54.0 Cel reading for `print_farm/PRN-01`; the second exits with `Source record 1 rejected: HTTP Error 400: Bad Request`.
+    **You should see** (from the sample's code; see the [validation report](validation.md) for what was run): `validate` prints `Valid event contract, rules, source IDs and view configurations`; the first `adapt` prints `{"accepted": true}` and the console shows the 54.0 Cel reading for `print_farm/PRN-01`; the second prints `Source record 1 rejected: HTTP Error 400: Bad Request`, followed by the command's usage text, and exits with code 2. That exit code is the rejection, not a mistake in the command.
 
 === "Offline stand-in"
 

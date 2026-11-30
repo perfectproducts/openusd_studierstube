@@ -58,6 +58,14 @@ python $CB/reference.py adapt --mapping contracts/adapters/print_farm_nozzle.jso
 
 Offline, the composed contract now accepts the readings that chapter 11 rejected. The 245 °C reading is not an alarm; 255 °C is (> 250):
 
+Offline, let's build this chapter's events with the edge stand-in and apply them. `make_events.py` prints the `offline_edge.py` commands it runs.
+
+```powershell
+uv run scripts/make_events.py 15
+uv run scripts/live_state.py apply checkpoints/15/twin.usda out/ch15_events.jsonl --view contracts/base_14/view.json
+```
+
+
 ```text
 --8<-- "outputs/15_apply.txt"
 ```

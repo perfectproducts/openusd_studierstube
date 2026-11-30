@@ -33,6 +33,14 @@ Before we run the client, let's see what the gradient does. Move the temperature
 
 Now `live_state.py` has something to draw. It reads the view (from the SSE snapshot, or `--view` offline), computes the color and writes `primvars:displayColor` on `<bound prim>/StatusLight`, in a **private anonymous layer under the session layer**:
 
+Offline, let's build this chapter's events with the edge stand-in and apply them. `make_events.py` prints the `offline_edge.py` commands it runs.
+
+```powershell
+uv run scripts/make_events.py 14
+uv run scripts/live_state.py apply checkpoints/14/twin.usda out/ch14_events.jsonl --view contracts/base_14/view.json --snapshot out/ch14_snapshot
+```
+
+
 ```text
 --8<-- "outputs/14_apply.txt"
 ```

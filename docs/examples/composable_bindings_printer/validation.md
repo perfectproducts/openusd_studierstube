@@ -41,22 +41,25 @@ Chapters 12–17 on the OpenUSD side were exercised with events from `scripts/of
 
 `scripts/validate_contracts.py --sample $CB` imports the sample's `config`, `composition`, `json_source` and `service` modules (v0.3.0) and checks every base contract, the invalid contract, every base + fragment composition, a duplicate fragment, every adapter mapping, and every fixture against the sample's `Edge`, comparing it with the offline stand-in.
 
-**Status: not yet run by the author of this tutorial.** The contracts were written against the sample's schemas as read from its source (`config.py`, `composition.py`, `simulation.py`), but executing the downloaded sample was not part of this session. Run it before relying on the contracts:
+**Status: run, 48 / 48 passed** (2026-11-30, in a fresh folder from the site's zip, sample commit `4d41d90`, Python 3.13.13, usd-core 26.11). To repeat it:
 
 ```powershell
 uv run scripts/validate_contracts.py --sample $CB
 python $CB/reference.py validate --config contracts/base_11
 ```
 
-## End-to-end with the running service: not run
+## End-to-end with the running service: run
 
-The `serve` / `adapt` / `console` / `configure` command sequences in chapters 11–17 and `live_state.py listen` follow the sample's CLI (`cli.py`) and SSE format (`transport.py`), but they were **not executed** for this tutorial. Expected outputs on those pages are marked as derived from the sample's code. The original tutorial's author reported service, simulator, console and JSON-adapter tests of their own version; that is not a validation of this one.
+On 2026-11-30 a reader-style trial followed the published pages in a fresh folder (zip from the site, sample commit `4d41d90`, Windows 11, Python 3.13.13). The `validate` / `serve` / `console` / `configure` / `adapt` sequences of chapters 11–17 and `live_state.py listen` ran against the real service, and the results matched the pages: accepted and rejected readings (chapter 11), alarm gauges and the invalid contract keeping the last valid revision (chapter 13), the gradient (chapter 14), the nozzle and ERP fragments (chapters 15–16) and two printers (chapter 17). The sample was called as `uv run python $CB/reference.py`.
+
+The same trial found gaps in the pages (missing commands for the offline event files, a Git Bash path issue, unrendered tabs). They are fixed in the current version.
 
 ## Not tested
 
 * **Kit** (the sample's Kit client with `stageFile` pointing at our `twin.usda`): not run.
+* **Live recap B1–B4** and the **interactive cards** in the browser: not part of the trial.
 * **Physics:** the collision proxy has `PhysicsCollisionAPI` authored; it was never simulated.
-* **usdview screenshots:** none; usd-core has no viewer. Pages show text output instead.
+* **usdview screenshots:** none; usd-core has no viewer. Pages show text output and ovrtx renders instead.
 * **SimReady textures:** not downloaded; materials were not checked visually.
 * **Linux / macOS:** the scripts are platform-neutral Python but were run on Windows only.
 

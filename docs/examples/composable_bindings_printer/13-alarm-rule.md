@@ -25,6 +25,14 @@ The sample implements exactly one operator: **strictly above**. The edge evaluat
 |---|---|---|---|
 | Alarm gauge | 1 | 0 | **0** (equal is not above) |
 
+Offline, let's build this chapter's events with the edge stand-in and apply them. `make_events.py` prints the `offline_edge.py` commands it runs.
+
+```powershell
+uv run scripts/make_events.py 13
+uv run scripts/live_state.py apply checkpoints/13/twin.usda out/ch13_events.jsonl
+```
+
+
 ```text
 --8<-- "outputs/13_apply.txt"
 ```

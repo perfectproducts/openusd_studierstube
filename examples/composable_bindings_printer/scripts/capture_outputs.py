@@ -12,6 +12,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import make_events
+
 HERE = Path(__file__).resolve().parent.parent
 OUT = HERE / "outputs"
 WORK = HERE / "out"
@@ -77,42 +79,24 @@ def main():
                       "contracts/readings/ch15_nozzle.jsonl")
     save("11_undeclared_metric", "uv run " + " ".join(args), text)
 
-    edge("contracts/base_11", "contracts/adapters/print_farm.json", "contracts/readings/ch12_54.jsonl", target="e54.jsonl")
-    edge("contracts/base_11", "contracts/adapters/print_farm.json", "contracts/readings/ch12_65.jsonl", target="e65.jsonl")
-    e54 = (WORK / "e54.jsonl").read_text(encoding="utf-8")
-    e65 = (WORK / "e65.jsonl").read_text(encoding="utf-8")
-    (WORK / "ch12_events.jsonl").write_text(e54 + e65, encoding="utf-8")
-    (WORK / "ch12_scenario.jsonl").write_text(
-        e54 + e65 + '{"mute": "fleet_binding.usda"}\n' + e65 + '{"unmute": "fleet_binding.usda"}\n' + e65, encoding="utf-8")
+    make_events.main(["all"])     # the same event files the pages tell readers to build
     cmd("12_apply", "scripts/live_state.py", "apply", "checkpoints/12/twin.usda", "out/ch12_events.jsonl")
     cmd("12_scenario", "scripts/live_state.py", "apply", "checkpoints/12/twin.usda", "out/ch12_scenario.jsonl")
 
-    args, text = edge("contracts/base_13", "contracts/adapters/print_farm.json",
-                      "contracts/readings/ch13_print_farm.jsonl", target="ch13_events.jsonl")
+    text = (WORK / "ch13_events.jsonl").read_text(encoding="utf-8")
     cmd("13_apply", "scripts/live_state.py", "apply", "checkpoints/13/twin.usda", "out/ch13_events.jsonl")
     alarm = json.loads(text.splitlines()[0])["data"]["resourceMetrics"][0]["scopeMetrics"][0]["metrics"][1]
     save("13_alarm_gauge", "(alarm gauge of the first event in out/ch13_events.jsonl)", json.dumps(alarm, indent=2))
 
-    edge("contracts/base_14", "contracts/adapters/print_farm.json", "contracts/readings/ch14_print_farm.jsonl",
-         target="ch14_events.jsonl")
     cmd("14_apply", "scripts/live_state.py", "apply", "checkpoints/14/twin.usda", "out/ch14_events.jsonl",
         "--view", "contracts/base_14/view.json", "--snapshot", "out/ch14_snapshot")
 
-    edge("contracts/base_14", "contracts/adapters/print_farm_nozzle.json", "contracts/readings/ch15_nozzle.jsonl",
-         "contracts/nozzle_15", target="ch15_events.jsonl")
     cmd("15_apply", "scripts/live_state.py", "apply", "checkpoints/15/twin.usda", "out/ch15_events.jsonl",
         "--view", "contracts/base_14/view.json")
 
-    edge("contracts/base_14", "contracts/adapters/erp.json", "contracts/readings/ch16_erp.jsonl",
-         "contracts/nozzle_15", "contracts/erp_16", target="ch16_erp.jsonl")
-    (WORK / "ch16_events.jsonl").write_text((WORK / "ch14_events.jsonl").read_text(encoding="utf-8").splitlines()[-1] + "\n"
-                                            + (WORK / "ch15_events.jsonl").read_text(encoding="utf-8")
-                                            + (WORK / "ch16_erp.jsonl").read_text(encoding="utf-8"))
     cmd("16_apply", "scripts/live_state.py", "apply", "checkpoints/16/twin.usda", "out/ch16_events.jsonl",
         "--view", "contracts/base_14/view.json")
 
-    edge("contracts/base_17", "contracts/adapters/print_farm.json", "contracts/readings/ch17_print_farm.jsonl",
-         target="ch17_events.jsonl")
     cmd("17_inspect", "scripts/inspect_bindings.py", "checkpoints/17/twin.usda")
     cmd("17_apply", "scripts/live_state.py", "apply", "checkpoints/17/twin.usda", "out/ch17_events.jsonl",
         "--view", "contracts/base_17/view.json", "--snapshot", "out/ch17_snapshot")
