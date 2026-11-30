@@ -34,6 +34,7 @@ uv run scripts/live_run.py --speed 30                     # the pump trip, live,
 uv run scripts/generate_checkpoints.py
 uv run scripts/capture_outputs.py          # needs TWO_PUMP_REPO
 uv run scripts/make_illustrations.py
+uv run scripts/render_scenes.py --url http://127.0.0.1:8000   # needs a running ovrtx render service
 ```
 
 ## Credits

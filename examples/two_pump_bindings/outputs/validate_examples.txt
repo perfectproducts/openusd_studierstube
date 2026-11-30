@@ -176,6 +176,10 @@ PASS 12 composed identities equal the public minimal scene
 PASS 13 composed identities equal the public minimal scene
 PASS 05 muting the overlay removes only the CDU's BMS ID
 PASS 05 muting as_built removes BMS IDs and units from pumps and symbol
+PASS 05 overlay strong, commissioning ID absent: CDU bms = fws-bms:device/3001
+PASS 05 overlay weak, commissioning ID absent: CDU bms = fws-bms:device/3001
+PASS 05 overlay strong, commissioning ID fws-bms:device/3101: CDU bms = fws-bms:device/3001
+PASS 05 overlay weak, commissioning ID fws-bms:device/3101: CDU bms = fws-bms:device/3101
 PASS 06-11 no layer changes while the live half is added
 PASS 12 as serviced: new unit SN-A1003, same BMS ID
 PASS repo: the two_pump configuration loads
@@ -191,4 +195,4 @@ PASS 10 at 190 s the CDU is clamped red (above 50 degC)
 PASS 10 P-102 running: amber
 PASS 10 values and colors live in session sublayers; files unchanged
 PASS 12 rename, double placement, layered-rename trap and replacement checks
-192 / 192 checks passed
+196 / 196 checks passed

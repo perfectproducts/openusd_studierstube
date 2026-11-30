@@ -44,6 +44,15 @@ Read it from top to bottom:
 * **t = 190 s:** P-101 has tripped (red), the CDU is above 50 °C and clamped red.
 * **t = 300 s:** P-102 runs at 3170 rpm (amber: no redundancy), the CDU is back to blue, and P-101 stays red because the trip is latched.
 
+Here are the same three moments, rendered. The client's exported session layers are composed over our checkpoint, plus a small rig layer with lights, a floor and cameras:
+
+| t = 150 s | t = 190 s | t = 300 s |
+|---|---|---|
+| ![Both pumps green before the trip](img/render_10_t150_loop.png) | ![P-101 red after the trip, P-102 still green](img/render_10_t190_loop.png) | ![P-101 red, P-102 amber while running as standby](img/render_10_t300_loop.png) |
+| ![CDU blue-purple at 42.45 degC](img/render_10_t150_cdu.png) | ![CDU red, clamped above 50 degC](img/render_10_t190_cdu.png) | |
+
+*Rendered with a local ovrtx render service by `scripts/render_scenes.py` (`render/rig.usda` holds the lights and cameras; no scene file is changed). Under this lighting P-102's amber reads as yellow. The CDU sits half below the floor because the minimal scene centers its box at z = 0. The P&ID symbol, a `BasisCurves` prim, did not appear in these ovrtx renders, so its red state is visible only in the client output above.*
+
 The client can export what's in its session sublayers, so usdview can show the moment:
 
 ```text

@@ -4,7 +4,7 @@ What was run for this tutorial, what passed, and what was not tested. Date: 2026
 
 ## Checks: run, passing
 
-`uv run scripts/validate_examples.py --repo $TP` → **192 / 192 checks passed**. Without `--repo`, the 179 OpenUSD checks run on their own.
+`uv run scripts/validate_examples.py --repo $TP` → **196 / 196 checks passed**. Without `--repo`, the 183 OpenUSD checks run on their own.
 
 ??? example "Full output"
 
@@ -20,6 +20,7 @@ OpenUSD (no repository needed):
 * P-101 is assembled from three owners' layers, in the expected strength order;
 * chapters 05–13: the composed identities equal those of the repository's public minimal scene, prim for prim;
 * muting the overlay removes only the CDU's BMS ID; muting `as_built.usda` removes BMS IDs and units from pumps and symbol;
+* the overlay order: strong keeps its own ID against a later, different commissioning ID; weak lets commissioning win and still fills the gap today;
 * no layer changes between chapters 05 and 11;
 * as serviced: new unit SN-A1003, same BMS ID, on pump and symbol.
 
@@ -36,12 +37,16 @@ Every output block on the chapter pages comes from `scripts/capture_outputs.py`,
 
 `python $TP/reference.py validate --config $TP/examples/two_pump` was run: valid.
 
+## Renders: run
+
+`scripts/render_scenes.py` rendered seven images (1280 × 720) with a local ovrtx render service (`examples/ovrtx_render_service`, `POST /render`), about 1–1.5 s each with a warm cache. Each image composes `render/rig.usda` (lights, floor, cameras) with the scene or with the session layers exported by `UsdBindings` at t = 150, 190 and 300 s. The colors match the client output. The P&ID symbol (`BasisCurves`) did not appear in the renders, even with a wider curve tried in the rig. The cause was not investigated.
+
 ## Not run or not tested
 
 * **HTML dashboard** (`reference.py html`): mentioned in chapter 11, not started for this report.
 * **Co-simulation** (`sim/run_cosim.py`, FMPy): not re-run; the tutorial replays the committed `results.csv`.
 * **Passports** (`dpp-metadata` branch): not run; they need an AAS server, SyncTwin or Omniverse Storage.
-* **usdview**: not available with usd-core; the exported `live_view.usda` was opened and composed with usd-core only.
+* **usdview**: not available with usd-core. The exported `live_view.usda` files were opened with usd-core and composed without errors (P-102 at 3170 rpm and amber at t = 300 s).
 * **The repository's `usdcheck`** with an explicit `--stage usd/two_pump_bindings_minimal.usda` stops at the as-serviced step: `check.py` compares the given relative path with an absolute fallback path, decides it is not the fallback, and opens `two_pump_bindings_serviced.usda`, which needs the private sibling scene. Without `--stage` the fallback is detected correctly. This is a repository issue, not a tutorial one; chapter 12 runs its own version of the checks.
 * **Linux / macOS:** not run; the scripts are plain Python.
 

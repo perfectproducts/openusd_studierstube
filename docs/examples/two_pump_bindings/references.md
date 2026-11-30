@@ -30,7 +30,9 @@ All identifiers are synthetic exercise values: `id.example-wilo.com` URLs, seria
 | `upstream/examples/two_pump/` | verbatim reference copies of the repository's configuration, shown on the pages |
 | `scripts/generate_checkpoints.py` | writes all checkpoints |
 | `scripts/inspect_scene.py` | tree, composed IDs, prim stack, muting |
+| `scripts/overlay_order.py` | chapter 05: strong vs. weak overlay, and the redundant/conflict audit |
 | `scripts/pipeline.py` | the repository's adapter, edge, tracker and USD bindings, in-process |
 | `scripts/live_run.py` | starts the repository's service, console and USD client as separate processes |
 | `scripts/validate_examples.py` | OpenUSD and pipeline checks |
 | `scripts/capture_outputs.py`, `scripts/make_illustrations.py` | regenerate page outputs and figures |
+| `scripts/render_scenes.py`, `render/rig.usda` | render chapter images with a local ovrtx render service |

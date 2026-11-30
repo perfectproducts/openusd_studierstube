@@ -47,6 +47,12 @@ What to look for:
 
 The timestamps are the replay's wall clock (start + t / 30). The CSV time is kept at the end of each event ID, which is how you can read the incident timeline straight off the log.
 
+Ten seconds after the trip, this is what the USD client's state looks like on the scene. P-101 is red, and P-102 is still green, because its standby start comes at 195.52 s:
+
+![t = 190 s: P-101 red after its trip, P-102 not yet running](img/render_10_t190_pumps.png)
+
+*Rendered with a local ovrtx render service by `scripts/render_scenes.py`, from the session layers that `UsdBindings` writes at t = 190 s.*
+
 ## The timeline
 
 | CSV time | Event | Who decided | Code |

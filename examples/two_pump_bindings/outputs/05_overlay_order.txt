@@ -1,0 +1,10 @@
+$ uv run scripts/overlay_order.py checkpoints/05
+overlay says fws-bms:device/3001
+
+situation     hall says              overlay composed bms.id        from                audit
+today         -                      strong  fws-bms:device/3001    bms_overlay.usda    overlay needed
+today         -                      weak    fws-bms:device/3001    bms_overlay.usda    overlay needed
+later, same   fws-bms:device/3001    strong  fws-bms:device/3001    bms_overlay.usda    REDUNDANT: remove the overlay
+later, same   fws-bms:device/3001    weak    fws-bms:device/3001    as_built (update)   REDUNDANT: remove the overlay
+later, new    fws-bms:device/3101    strong  fws-bms:device/3001    bms_overlay.usda    CONFLICT: hall and overlay disagree
+later, new    fws-bms:device/3101    weak    fws-bms:device/3101    as_built (update)   CONFLICT: hall and overlay disagree

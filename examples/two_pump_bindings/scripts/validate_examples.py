@@ -93,6 +93,14 @@ def usd_checks():
     mute(s, "as_built.usda")
     check("05 muting as_built removes BMS IDs and units from pumps and symbol",
           all("bms" not in ids(s)[p] and "wilo_asset" not in ids(s)[p] for p in (P101, P102, SYM)))
+    import overlay_order
+    folder = (CP / "05").resolve()
+    for update, strong, expected in ((None, True, "fws-bms:device/3001"), (None, False, "fws-bms:device/3001"),
+                                     ("fws-bms:device/3101", True, "fws-bms:device/3001"),
+                                     ("fws-bms:device/3101", False, "fws-bms:device/3101")):
+        value = overlay_order.compose(folder, strong, overlay_order.commissioning_update(update))[0]
+        check(f"05 overlay {'strong' if strong else 'weak'}, commissioning ID {update or 'absent'}: CDU bms = {expected}",
+              value == expected, str(value))
     same = all((CP / "05" / f).read_text() == (CP / "11" / f).read_text()
                for f in ("pump_type.usda", "as_planned.usda", "schematics.usda", "as_built.usda", "bms_overlay.usda"))
     check("06-11 no layer changes while the live half is added", same)

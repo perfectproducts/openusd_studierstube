@@ -54,6 +54,7 @@ def main():
     ours("05_muted", "scripts/inspect_scene.py", "checkpoints/05/two_pump_bindings.usda",
          "--mute", "bms_overlay.usda", "--stack", "/AIF/Hall1/WhiteSpace/Pod1/CDU_01")
     ours("05_ids", "scripts/inspect_scene.py", "checkpoints/05/two_pump_bindings.usda", "--ids")
+    ours("05_overlay_order", "scripts/overlay_order.py", "checkpoints/05")
 
     save("06_validate", "python $TP/reference.py validate --config $TP/examples/two_pump",
          run([sys.executable, str(repo / "reference.py"), "validate", "--config", str(repo / "examples/two_pump")], repo))
