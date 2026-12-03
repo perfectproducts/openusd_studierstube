@@ -12,7 +12,7 @@ Whether you are just getting started or already working with OpenUSD, the Studie
 
 ## What to expect
 
-Every **Friday at 3:00 PM (CEST)**, we meet for a live session in [Discord](https://discord.com/invite/nvidiaomniverse) in the [Community Room]( https://discord.gg/kHWypa7u ) 
+Every **Friday at 4:00 PM (CET)**, we meet for a live session in [Discord](https://discord.com/invite/nvidiaomniverse) in the [Community Room]( https://discord.gg/kHWypa7u ) 
 
 The Channel to Chat is here:  [OpenUSD Studierstube Channel](https://discord.com/channels/827959428476174346/1532362789031510136) .
 
