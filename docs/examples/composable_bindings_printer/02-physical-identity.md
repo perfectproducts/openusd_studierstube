@@ -59,7 +59,7 @@ You might ask why we didn't simply add the serial to `printer_type.usda`. If we 
 
 ## Where we are
 
-We now have one physical printer with its own serial number, and `printer_type.usda` is byte-identical to checkpoint 01. The printer still doesn't stand anywhere, though. In the next chapter, let's deliver it to the factory and give it a place in a scene.
+We now have one physical printer with its own serial number, and `printer_type.usda` is byte-identical to checkpoint 01. The printer still doesn't stand anywhere, though. In the next chapter, let's deliver it to our shop floor and give it a place in a scene.
 
 !!! question "Discussion"
     Which other facts are "per physical printer" (purchase date, firmware, location)? Which of them should be authored in OpenUSD at all, and which should stay in their source system?

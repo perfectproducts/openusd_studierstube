@@ -1,0 +1,62 @@
+#usda 1.0
+(
+    defaultPrim = "Shopfloor"
+    doc = "The shop floor without printers: the room, furniture, props, lights and cameras. Extraction ducts run down to the two printer stations at (-1.45, 2.4) and (0.55, 2.4), cabinet top 1.652 m."
+    metersPerUnit = 1
+    subLayers = [
+        @Shopfloor_simready.usda@
+    ]
+    upAxis = "Z"
+)
+
+over "Shopfloor"
+{
+    over "Extraction_duct"
+    {
+        float3 xformOp:scale = (1, 1, 1.3966101)
+        double3 xformOp:translate = (-1.45, 2.7, 2.476)
+    }
+
+    over "Duct_branch"
+    {
+        float3 xformOp:scale = (1, 1, 2.4444444)
+        double3 xformOp:translate = (-1.45, 3.25, 3.3)
+    }
+
+    def Cylinder "Extraction_duct_collar" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        uniform token axis = "Z"
+        double height = 0.06
+        rel material:binding = </Shopfloor/_materials/Brushed_aluminium>
+        double radius = 0.11
+        double3 xformOp:translate = (-1.45, 2.7, 1.682)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    over "Extraction_duct_001"
+    {
+        float3 xformOp:scale = (1, 1, 1.3966101)
+        double3 xformOp:translate = (0.55, 2.7, 2.476)
+    }
+
+    over "Duct_branch_001"
+    {
+        float3 xformOp:scale = (1, 1, 2.4444444)
+        double3 xformOp:translate = (0.55, 3.25, 3.3)
+    }
+
+    def Cylinder "Extraction_duct_001_collar" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        uniform token axis = "Z"
+        double height = 0.06
+        rel material:binding = </Shopfloor/_materials/Brushed_aluminium>
+        double radius = 0.11
+        double3 xformOp:translate = (0.55, 2.7, 1.682)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+}
+

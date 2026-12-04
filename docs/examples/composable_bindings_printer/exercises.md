@@ -16,7 +16,7 @@ Let's start with plain OpenUSD and switch layers on and off:
 | A1 | `uv run scripts/inspect_bindings.py checkpoints/18/twin.usda` | How many keys are in the index? *(5: two printers × fleet/ERP + maintenance for printer 1)* |
 | A2 | add `--mute erp_binding.usda` | Which keys disappear? Does the geometry change? *(both `erp` keys; no)* |
 | A3 | `--mute planning_view.usda` | Which representation do both printers show? *(detailed)* |
-| A4 | `uv run scripts/inspect_bindings.py checkpoints/07/twin_conflict.usda --stack /World/Factory/Printer_01` | Which layer wins `print_farm`? *(conflict_experiment.usda → PRN-99)* |
+| A4 | `uv run scripts/inspect_bindings.py checkpoints/07/twin_conflict.usda --stack /World/Shopfloor/Printer_01` | Which layer wins `print_farm`? *(conflict_experiment.usda → PRN-99)* |
 
 ## B · Activate contracts (reference sample)
 

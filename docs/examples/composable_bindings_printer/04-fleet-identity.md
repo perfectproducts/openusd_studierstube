@@ -7,7 +7,7 @@ hide:
 
 ![Chapter 04 illustration](img/04.svg)
 
-In the last chapter we placed the printer in the factory. Now the print-farm fleet manager comes along, and it knows this printer as `PRN-01`. Let's record that without touching the geometry, the physical asset or the factory.
+In the last chapter we placed the printer on the shop floor. Now the print-farm fleet manager comes along, and it knows this printer as `PRN-01`. Let's record that without touching the geometry, the physical asset or the shop floor.
 
 **You start with:** `checkpoints/03/`. **You end with:** `checkpoints/04/`.
 
@@ -38,12 +38,12 @@ This is where sublayers meet references:
 ```mermaid
 flowchart TB
   R["twin.usda (root)"] -- sublayer 1 --> B["fleet_binding.usda<br/>over Printer_01 · print_farm/PRN-01"]:::new
-  R -- sublayer 2 --> F["factory.usda"]
+  R -- sublayer 2 --> F["shopfloor.usda"]
   F -. reference .-> P["printer_01.usda"] -. reference .-> T["printer_type.usda"]
   classDef new stroke:#2563eb,stroke-width:3px
 ```
 
-The binding layer and the factory form **one layer stack**, so their opinions for `/World/Factory/Printer_01` are combined directly, and the binding layer is stronger. The serial still comes in through the references.
+The binding layer and the shop floor form **one layer stack**, so their opinions for `/World/Shopfloor/Printer_01` are combined directly, and the binding layer is stronger. The serial still comes in through the references.
 
 ```text
 --8<-- "outputs/04_inspect.txt"
@@ -61,7 +61,7 @@ uv run scripts/inspect_bindings.py checkpoints/04/twin.usda
 
 ## Where we are
 
-The printer now has its first source identity, and `printer_type.usda`, `printer_01.usda` and `factory.usda` are unchanged. Open `factory.usda` alone and it still has no source IDs. Next, let's add a second system, the ERP, and see whether it overwrites the first.
+The printer now has its first source identity, and `printer_type.usda`, `printer_01.usda` and `shopfloor.usda` are unchanged. Open `shopfloor.usda` alone and it still has no source IDs. Next, let's add a second system, the ERP, and see whether it overwrites the first.
 
 !!! question "Discussion"
-    The fleet layer refers to `/World/Factory/Printer_01`, a path in *this* factory scene. What happens to the binding if the printer is moved to another hall? (Chapter 07 tests it.)
+    The fleet layer refers to `/World/Shopfloor/Printer_01`, a path in *this* shop-floor scene. What happens to the binding if the printer is moved to another hall? (Chapter 07 tests it.)

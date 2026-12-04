@@ -9,6 +9,27 @@ from pxr import Sdf, Usd
 
 SOURCE_PREFIX = "urn:example:source:"  # reference sample v0.3.0, service.py
 LIVE_NAMESPACE = "live:"              # teaching convention of this tutorial
+ENVIRONMENT = "Environment"           # teaching convention: the room, brought in as a payload
+
+
+# --------------------------------------------------------------------------
+# Chapter 03: open a stage without its environment
+# --------------------------------------------------------------------------
+def open_stage(path):
+    """Open a stage with every payload loaded except the environment's.
+
+    Identities, bindings and live state never live in the room, so the tools
+    of this tutorial don't load it. Other payloads (the SimReady printer keeps
+    its geometry in one) are loaded as usual.
+    """
+    layer = path if isinstance(path, Sdf.Layer) else Sdf.Layer.FindOrOpen(str(path))
+    stage = Usd.Stage.Open(layer, Usd.Stage.LoadNone)
+    rules = Usd.StageLoadRules.LoadAll()
+    for prim in stage.TraverseAll():  # Traverse() would skip the (still unloaded) payload prims
+        if prim.GetName() == ENVIRONMENT and prim.HasAuthoredPayloads():
+            rules.AddRule(prim.GetPath(), Usd.StageLoadRules.NoneRule)
+    stage.SetLoadRules(rules)
+    return stage
 
 
 # --------------------------------------------------------------------------

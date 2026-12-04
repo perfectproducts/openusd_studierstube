@@ -45,4 +45,4 @@ hide:
 | `scripts/variant_demo.py`, `scripts/ch08_index.py` | chapter demos |
 | `scripts/validate_examples.py` | 294 OpenUSD checks |
 | `scripts/validate_contracts.py` | contract checks with the sample's own code |
-| `scripts/capture_outputs.py`, `scripts/make_illustrations.py` | regenerate page outputs and figures |
+| `scripts/capture_outputs.py`, `scripts/make_illustrations.py`, `scripts/render_chapters.py` | regenerate page outputs, figures and the renders in the shop floor |

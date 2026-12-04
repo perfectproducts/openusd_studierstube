@@ -86,7 +86,7 @@ Both event streams go through the same index and end up on the same prim:
 flowchart LR
   F["print_farm event · PRN-01"] --> I["index"]
   E["erp event · EQ-4711"]:::new --> I
-  I --> P["/World/Factory/Printer_01<br/>sourceIds.print_farm · sourceIds.erp"]
+  I --> P["/World/Shopfloor/Printer_01<br/>sourceIds.print_farm · sourceIds.erp"]
   classDef new stroke:#2563eb,stroke-width:3px
 ```
 

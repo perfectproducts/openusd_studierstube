@@ -9,7 +9,7 @@ What was run for this tutorial, what passed, and what was **not** tested. Date: 
 
 ## OpenUSD checkpoints: run, passing
 
-`uv run scripts/validate_examples.py` → **294 / 294 checks passed**, both with the procedural fallback and with the SimReady asset (OpenUSD layers + MDL, textures not downloaded).
+`uv run scripts/validate_examples.py` → **297 / 297 checks passed**, both with the procedural fallback and with the SimReady asset (OpenUSD layers + MDL, textures not downloaded).
 
 ??? example "Full output (SimReady asset)"
 
@@ -21,9 +21,9 @@ Covered:
 
 * every `.usda` in `checkpoints/` opens without composition errors, and every reference resolves (missing optional vendor textures are reported separately, not as failures);
 * product type has no identity; Z-up, meters; model hierarchy valid;
-* serial reaches the factory through nested references; placement (2, 1, 0);
+* serial reaches the shop floor through nested references; placement (-1.45, 2.4, 0), door to the aisle;
 * **recursive dictionary composition** of `sourceIds` + serial;
-* product type, physical asset and factory files unchanged by the binding chapters;
+* product type, physical asset and shop-floor files unchanged by the binding chapters;
 * **muting** each binding layer removes only its own key; unmuting restores it;
 * **conflict strength**: a stronger layer wins the same leaf, other keys survive;
 * scene-level overs are path-dependent (renamed prim loses its identities);

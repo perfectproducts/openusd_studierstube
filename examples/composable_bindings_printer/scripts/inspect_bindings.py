@@ -2,7 +2,7 @@
 
     uv run scripts/inspect_bindings.py checkpoints/06/twin.usda
     uv run scripts/inspect_bindings.py checkpoints/06/twin.usda --mute erp_binding.usda
-    uv run scripts/inspect_bindings.py checkpoints/06/twin.usda --stack /World/Factory/Printer_01
+    uv run scripts/inspect_bindings.py checkpoints/06/twin.usda --stack /World/Shopfloor/Printer_01
     uv run scripts/inspect_bindings.py checkpoints/17/twin.usda --resolve print_farm PRN-02
 """
 import argparse
@@ -12,7 +12,7 @@ from pathlib import Path
 from pxr import Sdf, Usd, UsdGeom
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from twinlib import build_index, layer_by_name, resolve  # noqa: E402
+from twinlib import build_index, layer_by_name, open_stage, resolve  # noqa: E402
 
 
 def describe(stage, path):
@@ -35,7 +35,7 @@ def describe(stage, path):
 def prim_path_arg(stage, text):
     """Undo Git Bash's path conversion of a prim path argument.
 
-    Git Bash rewrites `/World/Factory/Printer_01` to `C:/Program Files/Git/World/Factory/Printer_01`
+    Git Bash rewrites `/World/Shopfloor/Printer_01` to `C:/Program Files/Git/World/Shopfloor/Printer_01`
     before Python sees it. If the argument is not a prim path, take the longest trailing
     `/...` part that names a prim on the stage.
     """
@@ -51,7 +51,8 @@ def prim_path_arg(stage, text):
 
 def print_tree(stage, depth):
     root = stage.GetPseudoRoot()
-    for prim in Usd.PrimRange(root):
+    # the default predicate would hide unloaded payload prims; we want to see them
+    for prim in Usd.PrimRange(root, Usd.PrimIsActive & Usd.PrimIsDefined & ~Usd.PrimIsAbstract):
         level = len(prim.GetPath().GetPrefixes())
         if prim == root or level > depth:
             continue
@@ -60,6 +61,8 @@ def print_tree(stage, depth):
         details = []
         if kind:
             details.append(f"kind={kind}")
+        if prim.HasAuthoredPayloads() and not prim.IsLoaded():
+            details.append("(payload, not loaded)")
         if info.get("serialNumber"):
             details.append(f"serialNumber={info['serialNumber']}")
         for system, entry in sorted(info.get("sourceIds", {}).items()):
@@ -78,7 +81,7 @@ def main():
     p.add_argument("--tree", type=int, metavar="DEPTH", help="print the composed prim tree to this depth")
     a = p.parse_args()
 
-    stage = Usd.Stage.Open(a.stage)
+    stage = open_stage(a.stage)
     for name in a.mute:
         identifier = layer_by_name(stage, name)  # MuteLayer needs the resolved identifier
         stage.MuteLayer(identifier)

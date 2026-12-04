@@ -1,11 +1,11 @@
 $ uv run scripts/inspect_bindings.py checkpoints/07/twin_conflict.usda
-/World/Factory/Printer_01
+/World/Shopfloor/Printer_01
   serialNumber : SN-2026-001
   sourceIds.erp         : EQ-4711
   sourceIds.maintenance : M-0815
   sourceIds.print_farm  : PRN-99
-  Geometry     : 39 prims, bounds (1.5, 0.5, 0.0) .. (2.52, 1.5, 1.65)
+  Geometry     : 39 prims, bounds (-1.95, 1.88, 0.0) .. (-0.95, 2.9, 1.65)
 index:
-  ('erp', 'EQ-4711') -> ['/World/Factory/Printer_01']
-  ('maintenance', 'M-0815') -> ['/World/Factory/Printer_01']
-  ('print_farm', 'PRN-99') -> ['/World/Factory/Printer_01']
+  ('erp', 'EQ-4711') -> ['/World/Shopfloor/Printer_01']
+  ('maintenance', 'M-0815') -> ['/World/Shopfloor/Printer_01']
+  ('print_farm', 'PRN-99') -> ['/World/Shopfloor/Printer_01']

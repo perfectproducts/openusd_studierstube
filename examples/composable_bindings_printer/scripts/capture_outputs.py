@@ -55,11 +55,11 @@ def main():
     WORK.mkdir(exist_ok=True)
     cmd("01_tree", "scripts/inspect_bindings.py", "checkpoints/01/printer_type.usda", "--tree", "3")
     cmd("02_tree", "scripts/inspect_bindings.py", "checkpoints/02/printer_01.usda", "--tree", "2")
-    cmd("03_tree", "scripts/inspect_bindings.py", "checkpoints/03/factory.usda", "--tree", "4")
+    cmd("03_tree", "scripts/inspect_bindings.py", "checkpoints/03/shopfloor.usda", "--tree", "4")
     cmd("04_inspect", "scripts/inspect_bindings.py", "checkpoints/04/twin.usda")
     cmd("05_inspect", "scripts/inspect_bindings.py", "checkpoints/05/twin.usda")
     cmd("06_inspect", "scripts/inspect_bindings.py", "checkpoints/06/twin.usda")
-    cmd("07_stack", "scripts/inspect_bindings.py", "checkpoints/07/twin.usda", "--stack", "/World/Factory/Printer_01")
+    cmd("07_stack", "scripts/inspect_bindings.py", "checkpoints/07/twin.usda", "--stack", "/World/Shopfloor/Printer_01")
     cmd("07_mute_erp", "scripts/inspect_bindings.py", "checkpoints/07/twin.usda", "--mute", "erp_binding.usda",
         "--resolve", "erp", "EQ-4711")
     cmd("07_mute_fleet_maintenance", "scripts/inspect_bindings.py", "checkpoints/07/twin.usda",

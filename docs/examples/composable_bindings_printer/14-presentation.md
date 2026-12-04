@@ -62,7 +62,7 @@ Look at the 60 °C row: **the gradient is independent of the alarm.** At exactly
 To see this moment in usdview, we use the snapshot folder written by `--snapshot`: `usdview out/ch14_snapshot/view.usda`. The composed `presentation.usda` contains only:
 
 ```usda
-over "World" { over "Factory" { over "Printer_01" { over "StatusLight" {
+over "World" { over "Shopfloor" { over "Printer_01" { over "StatusLight" {
     color3f[] primvars:displayColor = [(0.9, 0.05, 0.02)]
 } } } }
 ```
@@ -83,7 +83,7 @@ The color lands in its own anonymous layer below the session layer, on top of ev
 flowchart TB
   P["presentation layer (anonymous)<br/>StatusLight displayColor"]:::new
   S["session layer<br/>live:chamberTemperature"] -- sublayer --> P
-  S --> R["twin.usda → binding layers → factory"]
+  S --> R["twin.usda → binding layers → shop floor"]
   V["view.json display_color"] -.-> P
   classDef new stroke:#d97706,stroke-width:3px
 ```

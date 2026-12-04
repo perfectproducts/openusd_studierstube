@@ -42,13 +42,13 @@ OWNER = {
     "erp": ("#16a34a", "erp_binding.usda", "ERP identity"),
     "fleet": ("#2563eb", "fleet_binding.usda", "fleet identity"),
     "planning": ("#d97706", "planning_view.usda", "variant selection"),
-    "factory": ("#64748b", "factory.usda", "spatial context"),
+    "shopfloor": ("#64748b", "shopfloor.usda", "spatial context"),
     "printer_01": ("#0891b2", "printer_01.usda", "physical identity · SN-2026-001"),
     "printer_02": ("#0891b2", "printer_02.usda", "physical identity · SN-2026-002"),
     "type": ("#475569", "printer_type.usda", "reusable product definition"),
     "variants": ("#a16207", "{representation}", "detailed · simplified · simulation"),
 }
-SUBLAYERS = ["session", "maintenance", "erp", "fleet", "planning", "factory"]
+SUBLAYERS = ["session", "maintenance", "erp", "fleet", "planning", "shopfloor"]
 PW, SKEW, PH, STEP = 250, 46, 30, 38      # plate width, skew, height, vertical step
 
 
@@ -164,13 +164,13 @@ def figure(number, title, layers, lines, items, light, caption):
 def chapter(n):
     """Cumulative state of the twin after chapter n."""
     layers = {"type": "old"}
-    for first, owner in ((2, "printer_01"), (3, "factory"), (4, "fleet"), (5, "erp"), (6, "maintenance"),
+    for first, owner in ((2, "printer_01"), (3, "shopfloor"), (4, "fleet"), (5, "erp"), (6, "maintenance"),
                          (17, "printer_02"), (18, "planning"), (18, "variants")):
         if n >= first:
             layers[owner] = "old"
     if n == 9 or n >= 12:
         layers["session"] = "old"
-    for owner in {1: ["type"], 2: ["printer_01"], 3: ["factory"], 4: ["fleet"], 5: ["erp"], 6: ["maintenance"],
+    for owner in {1: ["type"], 2: ["printer_01"], 3: ["shopfloor"], 4: ["fleet"], 5: ["erp"], 6: ["maintenance"],
                   9: ["session"], 12: ["session"], 17: ["printer_02"], 18: ["planning", "variants"]}.get(n, []):
         layers[owner] = "new"
     if n == 7:
@@ -182,7 +182,7 @@ def chapter(n):
     if n >= 2:
         lines.append(("serial SN-2026-001", "printer_01", n == 2))
     if n >= 3:
-        lines.append(("placed at (2, 1, 0) m", "factory", n == 3))
+        lines.append(("placed at (-1.45, 2.4, 0) m", "shopfloor", n == 3))
     if n >= 4:
         lines.append(("print_farm / PRN-01", "fleet", n == 4))
     if n >= 5:
@@ -227,14 +227,14 @@ def chapter(n):
     return layers, lines, items, RED if n >= 14 else GRAY
 
 
-TITLES = {1: "Product type", 2: "Physical identity", 3: "Factory placement", 4: "Fleet binding",
+TITLES = {1: "Product type", 2: "Physical identity", 3: "Shop-floor placement", 4: "Fleet binding",
           5: "ERP binding", 6: "Maintenance binding", 7: "Inspect and mute", 8: "Resolve identities",
           9: "Session state", 10: "Fleet adapter", 11: "Measurement contract", 12: "Event to stage",
           13: "Alarm rule", 14: "Presentation", 15: "Additional measurement", 16: "Second system",
           17: "Second printer", 18: "Representation variants"}
 CAPTIONS = {1: "printer_type.usda: a type, no individual identity",
             2: "printer_01.usda references the type and adds the serial number",
-            3: "factory.usda references the physical asset and places it",
+            3: "shopfloor.usda references the physical asset and places it",
             4: "fleet_binding.usda is sublayered by twin.usda; no other file is edited",
             5: "dictionaries compose key by key: both source IDs survive",
             6: "a third integrator, a third layer: the pattern repeats",
@@ -289,12 +289,12 @@ ARCH = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="im
 <rect x="40" y="350" width="388" height="26" rx="4" fill="#f8fafc" stroke="#b8c6d5"/><text x="52" y="368">erp_binding.usda</text>
 <rect x="40" y="380" width="388" height="26" rx="4" fill="#f8fafc" stroke="#b8c6d5"/><text x="52" y="398">fleet_binding.usda</text>
 <rect x="40" y="410" width="388" height="26" rx="4" fill="#f8fafc" stroke="#b8c6d5"/><text x="52" y="428">planning_view.usda (variant selection)</text>
-<rect x="40" y="440" width="388" height="26" rx="4" fill="#f8fafc" stroke="#64748b"/><text x="52" y="458">factory.usda (placement)</text>
+<rect x="40" y="440" width="388" height="26" rx="4" fill="#f8fafc" stroke="#64748b"/><text x="52" y="458">shopfloor.usda (placement)</text>
 <text x="40" y="488" font-size="11" fill="#62748a">solid boxes = sublayers of one layer stack</text>
 <g stroke="#475569" stroke-width="1.6" fill="none" stroke-dasharray="6 4" marker-end="url(#a)">
 <path d="M640 330 V354"/>
 </g>
-<rect x="502" y="440" width="260" height="30" rx="6" fill="white" stroke="#64748b"/><text x="632" y="460" text-anchor="middle">/World/Factory/Printer_01</text>
+<rect x="502" y="440" width="260" height="30" rx="6" fill="white" stroke="#64748b"/><text x="632" y="460" text-anchor="middle">/World/Shopfloor/Printer_01</text>
 <rect x="520" y="296" width="240" height="32" rx="6" fill="white" stroke="#64748b"/><text x="640" y="317" text-anchor="middle">printer_01.usda · serial</text>
 <rect x="520" y="356" width="240" height="42" rx="6" fill="white" stroke="#64748b"/><text x="640" y="374" text-anchor="middle">printer_type.usda</text><text x="640" y="391" text-anchor="middle" font-size="11">Geometry · StatusLight</text>
 <rect x="790" y="356" width="150" height="42" rx="6" fill="white" stroke="#64748b"/><text x="865" y="374" text-anchor="middle">{representation}</text><text x="865" y="391" text-anchor="middle" font-size="11">detailed · simplified · sim</text>
@@ -312,7 +312,7 @@ PHASES = ["Product", "Purchase & install", "Integrate", "Operate", "Extend"]
 LANES = [  # (role, colour, [(phase index, label, chapters)])
     ("Printer manufacturer", "#6b5bb5", [(0, "printer type", "01"), (4, "representations", "18")]),
     ("Asset owner", "#2f6fb3", [(1, "serial: printer_01", "02"), (4, "printer_02", "17")]),
-    ("Layout planner", "#2f6fb3", [(1, "factory placement", "03"), (4, "place Printer_02", "17")]),
+    ("Layout planner", "#2f6fb3", [(1, "shop-floor placement", "03"), (4, "place Printer_02", "17")]),
     ("Fleet team", "#3c8a4f", [(2, "fleet binding", "04"), (2, "adapter", "10"), (4, "nozzle sensor", "15")]),
     ("ERP team", "#3c8a4f", [(2, "ERP binding", "05"), (4, "ERP data", "16")]),
     ("Maintenance team", "#3c8a4f", [(2, "maint. binding", "06")]),
