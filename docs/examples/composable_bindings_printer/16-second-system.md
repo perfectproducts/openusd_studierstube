@@ -56,8 +56,8 @@ Here is the simulated change record we'll send:
 Let's add the fragment and run it through the ERP mapping:
 
 ```powershell
-python reference_sample/reference.py configure --add contracts/erp_16 --state .runtime/printer
-python reference_sample/reference.py adapt --mapping contracts/adapters/erp.json --input contracts/readings/ch16_erp.jsonl --state .runtime/printer
+uv run python reference_sample/reference.py configure --add contracts/erp_16 --state .runtime/printer
+uv run python reference_sample/reference.py adapt --mapping contracts/adapters/erp.json --input contracts/readings/ch16_erp.jsonl --state .runtime/printer
 ```
 
 ## Watch two systems land on one prim

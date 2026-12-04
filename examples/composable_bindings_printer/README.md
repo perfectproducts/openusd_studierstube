@@ -17,7 +17,7 @@ Optional, for the live part (chapters 10–17); the reference sample is bundled,
 
 ```powershell
 uv run scripts/validate_contracts.py                       # contracts against the sample's own code
-python reference_sample/reference.py validate --config contracts/base_11
+uv run python reference_sample/reference.py validate --config contracts/base_11
 ```
 
 ## Layout

@@ -48,10 +48,10 @@ One mapping produces one event type, so the adapter needs a second mapping:
 Now let's add the fragment to the running configuration, checking the status before and after, and send the nozzle readings:
 
 ```powershell
-python reference_sample/reference.py configure --status --state .runtime/printer            # before: additions []
-python reference_sample/reference.py configure --add contracts/nozzle_15 --state .runtime/printer
-python reference_sample/reference.py configure --status --state .runtime/printer            # after: additions [.../nozzle_15]
-python reference_sample/reference.py adapt --mapping contracts/adapters/print_farm_nozzle.json --input contracts/readings/ch15_nozzle.jsonl --state .runtime/printer
+uv run python reference_sample/reference.py configure --status --state .runtime/printer            # before: additions []
+uv run python reference_sample/reference.py configure --add contracts/nozzle_15 --state .runtime/printer
+uv run python reference_sample/reference.py configure --status --state .runtime/printer            # after: additions [.../nozzle_15]
+uv run python reference_sample/reference.py adapt --mapping contracts/adapters/print_farm_nozzle.json --input contracts/readings/ch15_nozzle.jsonl --state .runtime/printer
 ```
 
 **Before/after catalog** (what the sample's `compose()` should produce; `validate_contracts.py` prints it, see the [validation report](validation.md)):

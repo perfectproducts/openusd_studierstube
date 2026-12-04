@@ -50,7 +50,7 @@ Chapters 12–17 on the OpenUSD side were exercised with events from `scripts/of
 
 ```powershell
 uv run scripts/validate_contracts.py          # uses the bundled reference_sample/ by default
-python reference_sample/reference.py validate --config contracts/base_11
+uv run python reference_sample/reference.py validate --config contracts/base_11
 ```
 
 ## End-to-end with the running service: run
