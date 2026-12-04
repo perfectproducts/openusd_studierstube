@@ -1,0 +1,58 @@
+#usda 1.0
+(
+    doc = """The tutorial's twin (checkpoint 18) standing in our shop floor.
+
+Two sublayers: the complete twin of chapter 18, with its identities and
+bindings, and the shop-floor scene. This layer only adds the opinions that
+bring them together: it switches off the scene's placeholder printers, puts
+our two printers where the placeholders stood, and asks for the detailed
+representation. No file of the twin or of the scene is changed."""
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Z"
+    subLayers = [
+        @../checkpoints/18/twin.usda@,
+        @../assets/shopfloor/Shopfloor_printer_fit.usda@
+    ]
+)
+
+over "World"
+{
+    over "Factory"
+    {
+        # The scene's printer positions: 2 m apart against the back wall,
+        # under the extraction ducts. The asset's door faces +X, so -90 deg
+        # about Z turns it towards the aisle (-Y).
+        over "Printer_01" (
+            variants = {
+                string representation = "detailed"
+            }
+        )
+        {
+            double3 xformOp:translate = (-1.45, 2.4, 0)
+            float xformOp:rotateZ = -90
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+        }
+
+        over "Printer_02" (
+            variants = {
+                string representation = "detailed"
+            }
+        )
+        {
+            double3 xformOp:translate = (0.55, 2.4, 0)
+            float xformOp:rotateZ = -90
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+        }
+    }
+}
+
+over "Shopfloor"
+{
+    # The scene's own printers were placeholders for a layout check.
+    over "TutorialPrinters" (
+        active = false
+    )
+    {
+    }
+}

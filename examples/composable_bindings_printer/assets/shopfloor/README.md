@@ -4,6 +4,8 @@ A 10 × 8 m fabrication lab, the setting of the tutorial's print shop: preparati
 
 It is **visual scenery and a layout study**. The two printers in it are a fit check, not the tutorial's twin: they carry no identity, no bindings and no live state, and their status spheres and the "TWIN / LIVE" screen are static props. Physics, collision and clearances are not set up or checked.
 
+To see the tutorial's own printers (checkpoint 18, with their identities and bindings) in this room, open `../../scenes/shopfloor_twin.usda`.
+
 ## Files
 
 | File | Role |

@@ -29,7 +29,7 @@ Throughout this tutorial, **we are the people running a print shop**. Customers 
 
 <figure markdown>
   ![The two printers at eye level, with the inspection station's screen on the right](img/shopfloor_eye_level.png)
-  <figcaption>The same room at eye level. The scene is in <code>assets/shopfloor/</code>; the printers in it are a layout study, not yet the twin we build in this tutorial.</figcaption>
+  <figcaption>The same room at eye level. The two printers are the twin we build in this tutorial, as it stands after chapter 18. Their status lights are grey because no live data is connected.</figcaption>
 </figure>
 
 Like any business of our size, we already run several information systems, and each of them knows our printers in its own way:
@@ -139,7 +139,7 @@ uv run scripts/fetch_assets.py --shopfloor              # printer and furniture,
 uv run scripts/fetch_assets.py --shopfloor --textures   # with all textures, ~1.5 GB
 ```
 
-Then open `assets/shopfloor/Shopfloor_printer_fit.usda` in `usdview` or an Omniverse Kit app.
+Then open `scenes/shopfloor_twin.usda` in `usdview` or an Omniverse Kit app. That file is the scene in the pictures: it sublayers the twin of chapter 18 and the room, turns off the room's placeholder printers and puts ours in their place, all without changing either. The room on its own, with its placeholder printers, is `assets/shopfloor/Shopfloor_printer_fit.usda`.
 
 Furniture: NVIDIA SimReady Assets `table_metal_stainless_a03`, `storage_shelf_basic_a01`, `equipment_mechanic_tool_cart_g01` and `wasteManagement_trashBin_wheeled_a01`, [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/), not redistributed here. The room, props and filament spools were modelled for this tutorial. See `assets/shopfloor/README.md` for the files and what is changed.
 
