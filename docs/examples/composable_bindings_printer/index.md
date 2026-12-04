@@ -5,7 +5,7 @@ hide:
 
 # From a 3D Printer to a Composable Digital Twin
 
-In this tutorial we'll take one physical 3D printer and build its digital twin in eighteen small steps. In each chapter we add **exactly one** composition or capability. We start with plain OpenUSD and finish with live, validated measurements that find their way to the right prim, without a hard-coded mapping anywhere.
+In this tutorial we run a small 3D print shop. We'll take one of our printers and build its digital twin in eighteen small steps. In each chapter we add **exactly one** composition or capability. We start with plain OpenUSD and finish with live, validated measurements that find their way to the right prim, without a hard-coded mapping anywhere.
 
 <figure markdown>
   ![Left: a real large-format resin 3D printer on a lab stand. Right: the SimReady printer, rendered with ovrtx](img/real_vs_twin.jpg)
@@ -17,6 +17,34 @@ By the end, the printer on the right will know which machine it stands for, what
 ![The running example: one printer, growing one layer at a time](img/04.svg)
 
 The tutorial follows the pattern described in the Microsoft/NVIDIA white paper [*Composable Bindings: Simplified System Integration*](https://aka.ms/ComposableBindings) (Christoph Berlin and Aaron Luk, November 2025). It uses NVIDIA's [composable-bindings reference sample v0.3.0](https://github.com/NVIDIA-Omniverse/omniverse-labs/tree/main/samples/composable-bindings-reference-sample) for the live half (contracts, edge service, events).
+
+## The scenario: our print shop
+
+Throughout this tutorial, **we are the people running a print shop**. Customers send us 3D print jobs; we print them on our own machines and deliver the parts. We buy the printers, set them up on our shop floor, run them and keep them running.
+
+Like any business of our size, we already run several information systems, and each of them knows our printers in its own way:
+
+| Our system | What we use it for | Printer 1 is called | What it sends in this tutorial |
+|---|---|---|---|
+| **Fleet manager** (print farm) | running print jobs on the machines and watching their state | `PRN-01` | chamber temperature (chapters 10–14), nozzle temperature (chapter 15) |
+| **ERP** | purchasing, accounting, our equipment records | `EQ-4711` | the purchase price (chapter 16) |
+| **Maintenance** | planning service and keeping service records | `M-0815` | nothing yet: the ID is bound, but no data is connected |
+
+The printers themselves come from a **manufacturer**, the one party outside our organization. It describes the model once for all its customers; NVIDIA's SimReady printer plays that part here.
+
+None of our systems knows about 3D, and none of them knows the others' IDs. What we want is **one 3D view of our shop floor** in which each printer shows what our systems know about it right now: which machine it is, how hot it is, whether that's a problem. We want it without building yet another system that copies their data, and without a mapping table that someone has to keep up to date by hand.
+
+## What we want to show
+
+The print shop is the setting; the subject is how to connect a 3D scene to the systems an organization already has. Along the way we want to show:
+
+* **One printer, many names.** The same machine is `SN-2026-001` on its type plate, `PRN-01` in the fleet manager, `EQ-4711` in the ERP, `M-0815` in maintenance and `/World/Factory/Printer_01` on the stage. Each system adds its own ID in its own layer, and none overwrites another. *Chapters 02–08.*
+* **Readings find their printer by identity, not by path.** A reading for `(print_farm, PRN-01)` reaches the right prim through the composed bindings. No system ever needs to know a prim path. *Chapters 08 and 12.*
+* **Live values stay out of the files.** A temperature lives in the session layer and is never saved into a scene file. *Chapters 09 and 12.*
+* **Meaning is decided once.** When a chamber temperature counts as an alarm, and which colour it shows, is decided in one place, so every client, the 3D view included, agrees. *Chapters 13 and 14.*
+* **The shop grows without rebuilding.** A new sensor, ERP data, a second printer and a planning view each arrive as new files next to the existing ones. *Chapters 15–18.*
+
+What we leave out: customer orders and the print jobs themselves are not modelled, the systems are simulated, and every identifier and reading is fictional. Running the shop is not the point; connecting it is.
 
 ## Before we start: three things that are easy to mix up
 
@@ -54,7 +82,7 @@ We'll start by meeting the people behind each layer, then work through four part
 
 ## Who brings what
 
-Even one printer brings nine parties together across five phases: the printer manufacturer, the asset owner, the layout planner, the fleet, ERP and maintenance teams, the twin integrator, operations and a planning application. [Chapter 00](00-who-brings-what.md) introduces them, and shows which layer or file each one brings.
+Even one printer brings nine parties together across five phases: the printer manufacturer, the asset owner, the layout planner, the fleet, ERP and maintenance teams, the twin integrator, operations and a planning application. All but the manufacturer belong to our own print shop. [Chapter 00](00-who-brings-what.md) introduces them, and shows which layer or file each one brings.
 
 ## Set up your workspace
 
