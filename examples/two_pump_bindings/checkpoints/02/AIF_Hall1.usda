@@ -1,0 +1,10 @@
+#usda 1.0
+(
+    "Hall 1: the composed scene of all owners (strongest first)."
+    defaultPrim = "AIF"
+    metersPerUnit = 1
+    upAxis = "Z"
+    subLayers = [
+        @./as_planned.usda@
+    ]
+)

@@ -1,0 +1,5 @@
+$ uv run scripts/inspect_scene.py checkpoints/04/AIF_Hall1.usda --stack /AIF/Hall1/FWS/Loop1/P_101
+/AIF/Hall1/FWS/Loop1/P_101: specs strongest first, and the sourceIds keys each one authors
+    as_built.usda            Over   sourceIds: bms, wilo_asset
+    as_planned.usda          Def    sourceIds: aif_location, role
+    pump_type.usda           Def    sourceIds: wilo_product

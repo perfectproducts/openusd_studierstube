@@ -1,0 +1,110 @@
+#usda 1.0
+(
+    "IDTA 02006-3-0 Digital Nameplate for Industrial Equipment: submodel template as an OpenUSD layer. Semantics only: declared attributes, no values. Passport prims specialize these prims (via local over prims)."
+)
+
+over "Nameplate" (
+    customData = {
+        dictionary aas = {
+            string modelType = "Submodel"
+            string semanticId = "https://admin-shell.io/idta/nameplate/3/0/Nameplate"
+            string template = "IDTA 02006-3-0 Digital Nameplate for Industrial Equipment"
+        }
+    }
+)
+{
+    custom string aas:ManufacturerName:en (
+        customData = {
+            dictionary aas = {
+                string language = "en"
+                string modelType = "MultiLanguageProperty"
+                string semanticId = "0112/2///61987#ABA565#009"
+            }
+        }
+    )
+    custom string aas:ManufacturerProductDesignation:en (
+        customData = {
+            dictionary aas = {
+                string language = "en"
+                string modelType = "MultiLanguageProperty"
+                string semanticId = "0112/2///61987#ABA567#009"
+            }
+        }
+    )
+    custom string aas:ProductArticleNumberOfManufacturer (
+        customData = {
+            dictionary aas = {
+                string modelType = "Property"
+                string semanticId = "0112/2///61987#ABA581#007"
+                string valueType = "xs:string"
+            }
+        }
+    )
+    custom string aas:SerialNumber (
+        customData = {
+            dictionary aas = {
+                string modelType = "Property"
+                string semanticId = "0112/2///61987#ABA951#009"
+                string valueType = "xs:string"
+            }
+        }
+    )
+    custom string aas:DateOfManufacture (
+        customData = {
+            dictionary aas = {
+                string modelType = "Property"
+                string semanticId = "0112/2///61987#ABB757#007"
+                string valueType = "xs:date"
+            }
+        }
+    )
+    custom string aas:YearOfConstruction (
+        customData = {
+            dictionary aas = {
+                string modelType = "Property"
+                string semanticId = "0112/2///61987#ABP000#002"
+                string valueType = "xs:string"
+            }
+        }
+    )
+}
+
+over "Markings" (
+    customData = {
+        dictionary aas = {
+            string modelType = "SubmodelElementList"
+            string semanticId = "0112/2///61360_7#AAS006#001"
+        }
+    }
+)
+{
+}
+
+over "Marking" (
+    customData = {
+        dictionary aas = {
+            string modelType = "SubmodelElementCollection"
+            string semanticId = "0112/2///61360_7#AAS009#001"
+        }
+    }
+)
+{
+    custom string aas:MarkingName (
+        customData = {
+            dictionary aas = {
+                string modelType = "Property"
+                string semanticId = "0112/2///61987#ABA231#009"
+                string valueType = "xs:string"
+            }
+        }
+    )
+    custom string aas:MarkingAdditionalText (
+        customData = {
+            dictionary aas = {
+                string modelType = "Property"
+                string semanticId = "0112/2///61987#ABB146#007"
+                string valueType = "xs:string"
+            }
+        }
+    )
+}

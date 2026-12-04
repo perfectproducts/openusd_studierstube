@@ -1,0 +1,16 @@
+$ uv run scripts/inspect_scene.py checkpoints/03/AIF_Hall1.usda --ids
+/AIF/Hall1/FWS/Loop1/P_101
+    aif_location  AIF-01/FWS/L1/P-101
+    role          physical   <- a plain value, not a source system
+    wilo_product  https://id.example-wilo.com/type/2204744  (type)
+/AIF/Hall1/FWS/Loop1/P_102
+    aif_location  AIF-01/FWS/L1/P-102
+    role          physical   <- a plain value, not a source system
+    wilo_product  https://id.example-wilo.com/type/2204744  (type)
+/AIF/Hall1/WhiteSpace/Pod1/CDU_01
+    aif_location  AIF-01/WS/POD1/CDU-01
+/AIF/Plant/Chiller_01
+    aif_location  AIF-01/CHW/CH-01
+/AIF/Schematics/FWS_PID/P_101_sym
+    aif_location  AIF-01/FWS/L1/P-101
+    role          symbol   <- a plain value, not a source system

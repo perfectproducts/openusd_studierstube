@@ -1,0 +1,41 @@
+$ uv run scripts/pipeline.py event --t 190 --device fws-bms:device/3001   (alarm gauges only)
+[
+  {
+    "name": "cdu.tcsSupplyTemperature.alarm",
+    "unit": "1",
+    "gauge": {
+      "dataPoints": [
+        {
+          "timeUnixNano": "1795766590020000000",
+          "attributes": [
+            {
+              "key": "kind",
+              "value": {
+                "stringValue": "condition"
+              }
+            },
+            {
+              "key": "metric",
+              "value": {
+                "stringValue": "cdu.tcsSupplyTemperature"
+              }
+            },
+            {
+              "key": "rule",
+              "value": {
+                "stringValue": "above"
+              }
+            },
+            {
+              "key": "threshold",
+              "value": {
+                "stringValue": "318.15"
+              }
+            }
+          ],
+          "asDouble": 1.0
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,110 @@
+#usda 1.0
+(
+    "IDTA 02005-1-1 Provision of Simulation Models: submodel template as an OpenUSD layer. Semantics only: declared attributes, no values. Passport prims specialize these prims (via local over prims)."
+)
+
+over "SimulationModels" (
+    customData = {
+        dictionary aas = {
+            string modelType = "Submodel"
+            string semanticId = "https://admin-shell.io/idta/SubmodelTemplate/SimulationModels/1/1"
+            string template = "IDTA 02005-1-1 Provision of Simulation Models"
+        }
+    }
+)
+{
+}
+
+over "SimulationModel" (
+    customData = {
+        dictionary aas = {
+            string modelType = "SubmodelElementCollection"
+            string semanticId = "https://admin-shell.io/idta/SimulationModels/SimulationModel/1/1"
+        }
+    }
+)
+{
+    custom string aas:TypeOfModel (
+        customData = {
+            dictionary aas = {
+                string modelType = "Property"
+                string semanticId = "https://admin-shell.io/idta/SimulationModels/TypeOfModel/1/0"
+                string valueType = "xs:string"
+            }
+        }
+    )
+    custom string aas:ScopeOfModel (
+        customData = {
+            dictionary aas = {
+                string modelType = "Property"
+                string semanticId = "https://admin-shell.io/idta/SimulationModels/ScopeOfModel/1/0"
+                string valueType = "xs:string"
+            }
+        }
+    )
+    custom string aas:ParamMethod (
+        customData = {
+            dictionary aas = {
+                string modelType = "Property"
+                string semanticId = "https://admin-shell.io/idta/SimulationModels/ParamMethod/1/0"
+                string valueType = "xs:string"
+            }
+        }
+    )
+    custom asset aas:ParamFile (
+        customData = {
+            dictionary aas = {
+                string modelType = "File"
+                string semanticId = "https://admin-shell.io/idta/SimulationModels/ParamFile/1/0"
+            }
+        }
+    )
+}
+
+over "ModelFile" (
+    customData = {
+        dictionary aas = {
+            string modelType = "SubmodelElementCollection"
+            string semanticId = "https://admin-shell.io/idta/SimulationModels/ModelFile/1/0"
+        }
+    }
+)
+{
+    custom string aas:ModelFileType (
+        customData = {
+            dictionary aas = {
+                string modelType = "Property"
+                string semanticId = "https://admin-shell.io/idta/SimulationModels/ModelFileType/1/0"
+                string valueType = "xs:string"
+            }
+        }
+    )
+}
+
+over "ModelFileVersion" (
+    customData = {
+        dictionary aas = {
+            string modelType = "SubmodelElementCollection"
+            string semanticId = "https://admin-shell.io/idta/SimulationModels/ModelFileVersion/1/0"
+        }
+    }
+)
+{
+    custom string aas:ModelVersionId (
+        customData = {
+            dictionary aas = {
+                string modelType = "Property"
+                string semanticId = "https://admin-shell.io/idta/SimulationModels/ModelVersionId/1/0"
+                string valueType = "xs:string"
+            }
+        }
+    )
+    custom asset aas:DigitalFile (
+        customData = {
+            dictionary aas = {
+                string modelType = "File"
+                string semanticId = "https://admin-shell.io/idta/SimulationModels/DigitalFile/1/0"
+            }
+        }
+    )
+}

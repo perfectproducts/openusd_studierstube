@@ -1,0 +1,125 @@
+#usda 1.0
+(
+    "Plant planner's layer: hall layout, placement and location IDs (SYNTHETIC). No live-data identities."
+    defaultPrim = "AIF"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "AIF" (
+    kind = "group"
+)
+{
+    def Xform "Hall1" (
+        kind = "group"
+    )
+    {
+        def Xform "FWS" (
+            kind = "group"
+        )
+        {
+            def Xform "Loop1" (
+                kind = "group"
+            )
+            {
+                def Xform "P_101" (
+                    assetInfo = {
+                        dictionary sourceIds = {
+                            dictionary aif_location = {
+                                string id = "AIF-01/FWS/L1/P-101"
+                            }
+                            string role = "physical"
+                        }
+                    }
+                    customData = {
+                        dictionary aif = {
+                            string dutyRole = "duty"
+                            string tag = "P-101"
+                        }
+                    }
+                    prepend references = @./pump_type.usda@
+                )
+                {
+                    double3 xformOp:translate = (0, 0, 0.6)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Xform "P_102" (
+                    assetInfo = {
+                        dictionary sourceIds = {
+                            dictionary aif_location = {
+                                string id = "AIF-01/FWS/L1/P-102"
+                            }
+                            string role = "physical"
+                        }
+                    }
+                    customData = {
+                        dictionary aif = {
+                            string dutyRole = "standby"
+                            string tag = "P-102"
+                        }
+                    }
+                    prepend references = @./pump_type.usda@
+                )
+                {
+                    double3 xformOp:translate = (0, 1.5, 0.6)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+            }
+        }
+
+        def Xform "WhiteSpace" (
+            kind = "group"
+        )
+        {
+            def Xform "Pod1" (
+                kind = "group"
+            )
+            {
+                def Xform "Racks"
+                {
+                }
+
+                def Xform "CDU_01" (
+                    assetInfo = {
+                        dictionary sourceIds = {
+                            dictionary aif_location = {
+                                string id = "AIF-01/WS/POD1/CDU-01"
+                            }
+                        }
+                    }
+                )
+                {
+                    double3 xformOp:translate = (40.6, 0, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+
+                    def Cube "Body"
+                    {
+                        color3f[] primvars:displayColor = [(0.5, 0.5, 0.5)]
+                        float3[] extent = [(-0.6, -0.6, -0.6), (0.6, 0.6, 0.6)]
+                        double size = 1.2
+                    }
+                }
+            }
+        }
+    }
+
+    def Xform "Plant" (
+        kind = "group"
+    )
+    {
+        def Xform "Chiller_01" (
+            assetInfo = {
+                dictionary sourceIds = {
+                    dictionary aif_location = {
+                        string id = "AIF-01/CHW/CH-01"
+                    }
+                }
+            }
+        )
+        {
+            double3 xformOp:translate = (-7.5, 0, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+}

@@ -1,0 +1,127 @@
+#usda 1.0
+(
+    "SYNTHETIC passport of unit SN-A1002 (AAS kind Instance): only what differs from the type. derivedFrom = specializes </_StratosGIGA2_2204744>."
+    defaultPrim = "SN_A1002"
+)
+
+def Scope "SN_A1002" (
+    assetInfo = {
+        dictionary sourceIds = {
+            dictionary wilo_asset = {
+                string id = "https://id.example-wilo.com/asset/2204744/SN-A1002"
+                string kind = "instance"
+            }
+        }
+    }
+    customData = {
+        dictionary aas = {
+            string assetKind = "Instance"
+            string derivedFrom = "https://id.example-wilo.com/aas/type/2204744"
+            string globalAssetId = "https://id.example-wilo.com/asset/2204744/SN-A1002"
+            string id = "https://id.example-wilo.com/aas/asset/2204744/SN-A1002"
+            string modelType = "AssetAdministrationShell"
+        }
+    }
+    prepend specializes = </_StratosGIGA2_2204744>
+)
+{
+    def Scope "Nameplate" (
+        prepend specializes = </_IDTA_02006_Nameplate>
+    )
+    {
+        custom string aas:DateOfManufacture = "2027-05-19"
+        custom string aas:SerialNumber = "SN-A1002"
+        custom string aas:YearOfConstruction = "2027"
+
+        def Scope "Markings" (
+            prepend specializes = </_IDTA_02006_Markings>
+        )
+        {
+            def Scope "s0" (
+                prepend specializes = </_IDTA_02006_Marking>
+            )
+            {
+                custom string aas:MarkingAdditionalText = "https://id.example-wilo.com/asset/2204744/SN-A1002"
+                custom string aas:MarkingName = "IEC 61406 identification link"
+            }
+        }
+    }
+
+    def Scope "SimulationModels" (
+        prepend specializes = </_IDTA_02005_SimulationModels>
+    )
+    {
+        def Scope "SimulationModel01" (
+            prepend specializes = </_IDTA_02005_SimulationModel>
+        )
+        {
+            custom asset aas:ParamFile = @https://github.com/perfectproducts/two-pump-bindings/raw/a701d9317cf40a503757d74263d9a1e8eb2946c8/sim/params/SN-A1002.ssv@
+        }
+    }
+}
+
+class "_StratosGIGA2_2204744" (
+    prepend references = @../type/StratosGIGA2_2204744_type.usda@</StratosGIGA2_2204744>
+)
+{
+}
+
+over "_IDTA_02006_Nameplate" (
+    prepend references = @../templates/IDTA_02006-3-0_Nameplate.usda@</Nameplate>
+)
+{
+}
+
+over "_IDTA_02006_Markings" (
+    prepend references = @../templates/IDTA_02006-3-0_Nameplate.usda@</Markings>
+)
+{
+}
+
+over "_IDTA_02006_Marking" (
+    prepend references = @../templates/IDTA_02006-3-0_Nameplate.usda@</Marking>
+)
+{
+}
+
+over "_IDTA_02023_CarbonFootprint" (
+    prepend references = @../templates/IDTA_02023-1-0_CarbonFootprint.usda@</CarbonFootprint>
+)
+{
+}
+
+over "_IDTA_02023_ProductCarbonFootprints" (
+    prepend references = @../templates/IDTA_02023-1-0_CarbonFootprint.usda@</ProductCarbonFootprints>
+)
+{
+}
+
+over "_IDTA_02023_ProductCarbonFootprint" (
+    prepend references = @../templates/IDTA_02023-1-0_CarbonFootprint.usda@</ProductCarbonFootprint>
+)
+{
+}
+
+over "_IDTA_02005_SimulationModels" (
+    prepend references = @../templates/IDTA_02005-1-1_SimulationModels.usda@</SimulationModels>
+)
+{
+}
+
+over "_IDTA_02005_SimulationModel" (
+    prepend references = @../templates/IDTA_02005-1-1_SimulationModels.usda@</SimulationModel>
+)
+{
+}
+
+over "_IDTA_02005_ModelFile" (
+    prepend references = @../templates/IDTA_02005-1-1_SimulationModels.usda@</ModelFile>
+)
+{
+}
+
+over "_IDTA_02005_ModelFileVersion" (
+    prepend references = @../templates/IDTA_02005-1-1_SimulationModels.usda@</ModelFileVersion>
+)
+{
+}

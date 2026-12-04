@@ -1,0 +1,23 @@
+$ uv run scripts/passport.py fields checkpoints/13/passport/instances/StratosGIGA2_2204744_SN-A1002.usda
+StratosGIGA2_2204744_SN-A1002.usda: https://id.example-wilo.com/asset/2204744/SN-A1002
+
+field                                                                  value                                    value from                                   meaning from                                   provenance
+Nameplate/DateOfManufacture                                            2027-05-19                               instances/StratosGIGA2_2204744_SN-A1002.usda templates/IDTA_02006-3-0_Nameplate.usda        instance
+Nameplate/ManufacturerName:en                                          Example pump manufacturer (synthetic)    type/StratosGIGA2_2204744_type.usda          templates/IDTA_02006-3-0_Nameplate.usda        type (inferred)
+Nameplate/ManufacturerProductDesignation:en                            In-line circulator 65/1-37 (synthetic)   type/StratosGIGA2_2204744_type.usda          templates/IDTA_02006-3-0_Nameplate.usda        type (inferred)
+Nameplate/ProductArticleNumberOfManufacturer                           2204744                                  type/StratosGIGA2_2204744_type.usda          templates/IDTA_02006-3-0_Nameplate.usda        type (inferred)
+Nameplate/SerialNumber                                                 SN-A1002                                 instances/StratosGIGA2_2204744_SN-A1002.usda templates/IDTA_02006-3-0_Nameplate.usda        instance
+Nameplate/YearOfConstruction                                           2027                                     instances/StratosGIGA2_2204744_SN-A1002.usda templates/IDTA_02006-3-0_Nameplate.usda        instance
+Nameplate/Markings/t0/MarkingName                                      CE                                       type/StratosGIGA2_2204744_type.usda          templates/IDTA_02006-3-0_Nameplate.usda        type (inferred)
+Nameplate/Markings/s0/MarkingAdditionalText                            https://id.example-wilo.com/asset/2...   instances/StratosGIGA2_2204744_SN-A1002.usda templates/IDTA_02006-3-0_Nameplate.usda        instance
+Nameplate/Markings/s0/MarkingName                                      IEC 61406 identification link            instances/StratosGIGA2_2204744_SN-A1002.usda templates/IDTA_02006-3-0_Nameplate.usda        instance
+CarbonFootprint/ProductCarbonFootprints/t0/LifeCyclePhases             ['A1-A3']                                type/StratosGIGA2_2204744_type.usda          templates/IDTA_02023-1-0_CarbonFootprint.usda  type (inferred)
+CarbonFootprint/ProductCarbonFootprints/t0/PcfCalculationMethods       ['GHG Protocol']                         type/StratosGIGA2_2204744_type.usda          templates/IDTA_02023-1-0_CarbonFootprint.usda  type (inferred)
+CarbonFootprint/ProductCarbonFootprints/t0/PcfCO2eq                    312.0 kg CO2e                            type/StratosGIGA2_2204744_type.usda          templates/IDTA_02023-1-0_CarbonFootprint.usda  type (inferred)
+SimulationModels/SimulationModel01/ParamFile                           https://github.com/perfectproducts/...   instances/StratosGIGA2_2204744_SN-A1002.usda templates/IDTA_02005-1-1_SimulationModels.usda instance
+SimulationModels/SimulationModel01/ParamMethod                         by setting file                          type/StratosGIGA2_2204744_type.usda          templates/IDTA_02005-1-1_SimulationModels.usda type (inferred)
+SimulationModels/SimulationModel01/ScopeOfModel                        Dynamics                                 type/StratosGIGA2_2204744_type.usda          templates/IDTA_02005-1-1_SimulationModels.usda type (inferred)
+SimulationModels/SimulationModel01/TypeOfModel                         Lumped element model                     type/StratosGIGA2_2204744_type.usda          templates/IDTA_02005-1-1_SimulationModels.usda type (inferred)
+SimulationModels/SimulationModel01/ModelFile/ModelFileType             FMI 2.0 co-simulation                    type/StratosGIGA2_2204744_type.usda          templates/IDTA_02005-1-1_SimulationModels.usda type (inferred)
+SimulationModels/SimulationModel01/ModelFile/ModelFileVersion01/DigitalFile https://github.com/perfectproducts/...   type/StratosGIGA2_2204744_type.usda          templates/IDTA_02005-1-1_SimulationModels.usda type (inferred)
+SimulationModels/SimulationModel01/ModelFile/ModelFileVersion01/ModelVersionId 1.0                                      type/StratosGIGA2_2204744_type.usda          templates/IDTA_02005-1-1_SimulationModels.usda type (inferred)

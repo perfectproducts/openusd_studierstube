@@ -1,0 +1,6 @@
+[project]
+name = "two-pump-bindings-tutorial"
+version = "0.1.0"
+description = "OpenUSD study-group tutorial: composable bindings for a two-pump cooling loop"
+requires-python = ">=3.11,<3.14"
+dependencies = ["usd-core==26.11"]

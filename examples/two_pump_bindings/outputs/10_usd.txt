@@ -1,0 +1,22 @@
+$ uv run scripts/pipeline.py usd --t 150 --t 190 --t 300 --stage checkpoints/10/two_pump_bindings.usda --export out/ch10
+## t=150.02 s: 10 value writes
+#  bound bms/fws-bms:device/2101 -> /AIF/Hall1/FWS/Loop1/P_101 (physical), /AIF/Schematics/FWS_PID/P_101_sym (symbol)
+#  bound bms/fws-bms:device/2102 -> /AIF/Hall1/FWS/Loop1/P_102 (physical)
+#  bound bms/fws-bms:device/3001 -> /AIF/Hall1/WhiteSpace/Pod1/CDU_01 (physical)
+#  entities counted once: {'entities': 3, 'placements': 4, 'physical': 3, 'symbol_only': 0}
+   /AIF/Hall1/FWS/Loop1/P_101 (physical): {'aif:runtime:flow': 358.63, 'aif:runtime:head': 13.6, 'aif:runtime:powerP1': 1577.79, 'aif:runtime:speed': 3074.19}  color {'Body': (0.05, 0.55, 0.25)}
+   /AIF/Schematics/FWS_PID/P_101_sym (symbol): no values  color {'P_101_sym': (0.05, 0.55, 0.25)}
+   /AIF/Hall1/FWS/Loop1/P_102 (physical): {'aif:runtime:flow': 0.0, 'aif:runtime:head': 0.0, 'aif:runtime:powerP1': 0.0, 'aif:runtime:speed': 0.0}  color {'Body': (0.05, 0.55, 0.25)}
+   /AIF/Hall1/WhiteSpace/Pod1/CDU_01 (physical): {'aif:runtime:fwsValvePosition': 0.35, 'aif:runtime:tcsSupplyTemperature': 315.6}  color {'Body': (0.258, 0.163, 0.684)}
+## t=190.02 s: 8 value writes
+   /AIF/Hall1/FWS/Loop1/P_101 (physical): {'aif:runtime:flow': 33.32, 'aif:runtime:head': -0.02, 'aif:runtime:powerP1': 0.0, 'aif:runtime:speed': 0.13}  color {'Body': (0.9, 0.05, 0.02)}
+   /AIF/Schematics/FWS_PID/P_101_sym (symbol): no values  color {'P_101_sym': (0.9, 0.05, 0.02)}
+   /AIF/Hall1/FWS/Loop1/P_102 (physical): {'aif:runtime:flow': 33.04, 'aif:runtime:head': -0.02, 'aif:runtime:powerP1': 0.0, 'aif:runtime:speed': 0.0}  color {'Body': (0.05, 0.55, 0.25)}
+   /AIF/Hall1/WhiteSpace/Pod1/CDU_01 (physical): {'aif:runtime:fwsValvePosition': 1.0, 'aif:runtime:tcsSupplyTemperature': 325.05}  color {'Body': (0.9, 0.05, 0.02)}
+## t=300.02 s: 9 value writes
+   /AIF/Hall1/FWS/Loop1/P_101 (physical): {'aif:runtime:flow': 0.0, 'aif:runtime:head': 0.0, 'aif:runtime:powerP1': 0.0, 'aif:runtime:speed': 0.0}  color {'Body': (0.9, 0.05, 0.02)}
+   /AIF/Schematics/FWS_PID/P_101_sym (symbol): no values  color {'P_101_sym': (0.9, 0.05, 0.02)}
+   /AIF/Hall1/FWS/Loop1/P_102 (physical): {'aif:runtime:flow': 385.82, 'aif:runtime:head': 13.96, 'aif:runtime:powerP1': 1722.59, 'aif:runtime:speed': 3170.05}  color {'Body': (0.95, 0.6, 0.05)}
+   /AIF/Hall1/WhiteSpace/Pod1/CDU_01 (physical): {'aif:runtime:fwsValvePosition': 0.39, 'aif:runtime:tcsSupplyTemperature': 315.01}  color {'Body': (0.208, 0.172, 0.736)}
+# exported live_runtime.usda, live_colors.usda, live_view.usda to out/ch10
+# scene files untouched; session sublayers: aif-runtime-values.usda, composable-display-colors.usda

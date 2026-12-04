@@ -1,0 +1,32 @@
+$ uv run scripts/live_run.py --speed 30
+# the same, by hand: one terminal each, run with the repository's reference.py:
+#   python $TP/reference.py demo --no-console --speed 30 --port 9881 --state ./out/live/state
+#   python $TP/reference.py console --transitions --duration 26 --state ./out/live/state
+#   python $TP/reference.py usd --stage ./checkpoints/11/two_pump_bindings.usda --usd-out ./out/live/usd --duration 26 --state ./out/live/state
+# running 26 s (replay at 30x) ...
+===== service.log
+Service at http://127.0.0.1:9881; client credentials: ./out/live/state/client.json
+BMS replay: 1200 scans from $TP/sim/out/results.csv at 30x, devices: fws-bms:device/2101, fws-bms:device/2102, fws-bms:device/3001
+BMS replay finished ($TP/sim/out/results.csv); loop=False
+Producer finished; service keeps serving retained state
+===== console.log
+# Connecting
+# Live
+2026-11-30T15:19:51.723067Z bms/fws-bms:device/2101 F101 PUMP_TRIP [alarm] NORMAL -> ALARM (1) Pump tripped (BMS fault input); duty lost event=0be9b3a3:fws-bms:device/2101:t=180.52
+2026-11-30T15:19:51.756400Z bms/fws-bms:device/3001 A301 TCS_SUPPLY_HIGH [alarm] NORMAL -> ALARM (319.174 K) TCS supply temperature above the edge limit (rules.json) event=0be9b3a3:fws-bms:device/3001:t=181.52
+2026-11-30T15:19:52.223067Z bms/fws-bms:device/2102 W201 STANDBY_RUNNING [warning] NORMAL -> ALARM (1) Standby pump running; duty pump unavailable, no redundancy event=0be9b3a3:fws-bms:device/2102:t=195.52
+2026-11-30T15:19:52.373067Z bms/fws-bms:device/3001 A301 TCS_SUPPLY_HIGH [alarm] ALARM -> NORMAL (317.524 K) TCS supply temperature above the edge limit (rules.json) event=0be9b3a3:fws-bms:device/3001:t=200.02
+===== usd.log
+# USD stage ./checkpoints/11/two_pump_bindings.usda
+# bound bms/fws-bms:device/2101 -> /AIF/Hall1/FWS/Loop1/P_101 (physical), /AIF/Schematics/FWS_PID/P_101_sym (symbol)
+# bound bms/fws-bms:device/2102 -> /AIF/Hall1/FWS/Loop1/P_102 (physical)
+# bound bms/fws-bms:device/3001 -> /AIF/Hall1/WhiteSpace/Pod1/CDU_01 (physical)
+# entities counted once: {'entities': 3, 'placements': 4, 'physical': 3, 'symbol_only': 0}
+USD 2026-11-30T15:19:51.723067Z F101 NORMAL -> ALARM (1) event=0be9b3a3:fws-bms:device/2101:t=180.52 colors ['/AIF/Hall1/FWS/Loop1/P_101', '/AIF/Schematics/FWS_PID/P_101_sym']
+USD 2026-11-30T15:19:51.756400Z A301 NORMAL -> ALARM (319.174 K) event=0be9b3a3:fws-bms:device/3001:t=181.52 colors ['/AIF/Hall1/WhiteSpace/Pod1/CDU_01']
+USD 2026-11-30T15:19:52.223067Z W201 NORMAL -> ALARM (1) event=0be9b3a3:fws-bms:device/2102:t=195.52 colors ['/AIF/Hall1/FWS/Loop1/P_102']
+USD 2026-11-30T15:19:52.373067Z A301 ALARM -> NORMAL (317.524 K) event=0be9b3a3:fws-bms:device/3001:t=200.02 colors ['/AIF/Hall1/WhiteSpace/Pod1/CDU_01']
+# final fws-bms:device/2101 /AIF/Hall1/FWS/Loop1/P_101.aif:runtime:speed = 0.00
+# final fws-bms:device/2102 /AIF/Hall1/FWS/Loop1/P_102.aif:runtime:speed = 3149.58
+# final fws-bms:device/3001 /AIF/Hall1/WhiteSpace/Pod1/CDU_01.aif:runtime:tcsSupplyTemperature = 315.15
+# 1339 value writes; session layers exported to ./out/live/usd

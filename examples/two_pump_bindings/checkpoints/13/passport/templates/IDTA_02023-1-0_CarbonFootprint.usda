@@ -1,0 +1,64 @@
+#usda 1.0
+(
+    "IDTA 02023-1-0 Carbon Footprint: submodel template as an OpenUSD layer. Semantics only: declared attributes, no values. Passport prims specialize these prims (via local over prims)."
+)
+
+over "CarbonFootprint" (
+    customData = {
+        dictionary aas = {
+            string modelType = "Submodel"
+            string semanticId = "https://admin-shell.io/idta/CarbonFootprint/CarbonFootprint/1/0"
+            string template = "IDTA 02023-1-0 Carbon Footprint"
+        }
+    }
+)
+{
+}
+
+over "ProductCarbonFootprints" (
+    customData = {
+        dictionary aas = {
+            string modelType = "SubmodelElementList"
+            string semanticId = "https://admin-shell.io/idta/CarbonFootprint/ProductCarbonFootprints/1/0"
+        }
+    }
+)
+{
+}
+
+over "ProductCarbonFootprint" (
+    customData = {
+        dictionary aas = {
+            string modelType = "SubmodelElementCollection"
+            string semanticId = "https://admin-shell.io/idta/CarbonFootprint/ProductCarbonFootprint/1/0"
+        }
+    }
+)
+{
+    custom double aas:PcfCO2eq (
+        customData = {
+            dictionary aas = {
+                string modelType = "Property"
+                string semanticId = "0173-1#02-ABG855#003"
+                string unit = "kg CO2e"
+                string valueType = "xs:decimal"
+            }
+        }
+    )
+    custom string[] aas:PcfCalculationMethods (
+        customData = {
+            dictionary aas = {
+                string modelType = "SubmodelElementList"
+                string semanticId = "https://admin-shell.io/idta/CarbonFootprint/PcfCalculationMethods/1/0"
+            }
+        }
+    )
+    custom string[] aas:LifeCyclePhases (
+        customData = {
+            dictionary aas = {
+                string modelType = "SubmodelElementList"
+                string semanticId = "https://admin-shell.io/idta/CarbonFootprint/LifeCyclePhases/1/0"
+            }
+        }
+    )
+}

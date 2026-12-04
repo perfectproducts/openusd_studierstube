@@ -1,0 +1,255 @@
+$ uv run scripts/validate_examples.py -v
+PASS opens without composition errors: 01/pump_type.usda
+PASS all references resolve: 01/pump_type.usda
+PASS opens without composition errors: 02/AIF_Hall1.usda
+PASS all references resolve: 02/AIF_Hall1.usda
+PASS opens without composition errors: 02/as_planned.usda
+PASS all references resolve: 02/as_planned.usda
+PASS opens without composition errors: 02/pump_type.usda
+PASS all references resolve: 02/pump_type.usda
+PASS opens without composition errors: 03/AIF_Hall1.usda
+PASS all references resolve: 03/AIF_Hall1.usda
+PASS opens without composition errors: 03/as_planned.usda
+PASS all references resolve: 03/as_planned.usda
+PASS opens without composition errors: 03/pump_type.usda
+PASS all references resolve: 03/pump_type.usda
+PASS opens without composition errors: 03/schematics.usda
+PASS all references resolve: 03/schematics.usda
+PASS opens without composition errors: 04/AIF_Hall1.usda
+PASS all references resolve: 04/AIF_Hall1.usda
+PASS opens without composition errors: 04/as_built.usda
+PASS all references resolve: 04/as_built.usda
+PASS opens without composition errors: 04/as_planned.usda
+PASS all references resolve: 04/as_planned.usda
+PASS opens without composition errors: 04/pump_type.usda
+PASS all references resolve: 04/pump_type.usda
+PASS opens without composition errors: 04/schematics.usda
+PASS all references resolve: 04/schematics.usda
+PASS opens without composition errors: 05/AIF_Hall1.usda
+PASS all references resolve: 05/AIF_Hall1.usda
+PASS opens without composition errors: 05/as_built.usda
+PASS all references resolve: 05/as_built.usda
+PASS opens without composition errors: 05/as_planned.usda
+PASS all references resolve: 05/as_planned.usda
+PASS opens without composition errors: 05/bms_overlay.usda
+PASS all references resolve: 05/bms_overlay.usda
+PASS opens without composition errors: 05/pump_type.usda
+PASS all references resolve: 05/pump_type.usda
+PASS opens without composition errors: 05/schematics.usda
+PASS all references resolve: 05/schematics.usda
+PASS opens without composition errors: 05/two_pump_bindings.usda
+PASS all references resolve: 05/two_pump_bindings.usda
+PASS opens without composition errors: 06/AIF_Hall1.usda
+PASS all references resolve: 06/AIF_Hall1.usda
+PASS opens without composition errors: 06/as_built.usda
+PASS all references resolve: 06/as_built.usda
+PASS opens without composition errors: 06/as_planned.usda
+PASS all references resolve: 06/as_planned.usda
+PASS opens without composition errors: 06/bms_overlay.usda
+PASS all references resolve: 06/bms_overlay.usda
+PASS opens without composition errors: 06/pump_type.usda
+PASS all references resolve: 06/pump_type.usda
+PASS opens without composition errors: 06/schematics.usda
+PASS all references resolve: 06/schematics.usda
+PASS opens without composition errors: 06/two_pump_bindings.usda
+PASS all references resolve: 06/two_pump_bindings.usda
+PASS opens without composition errors: 07/AIF_Hall1.usda
+PASS all references resolve: 07/AIF_Hall1.usda
+PASS opens without composition errors: 07/as_built.usda
+PASS all references resolve: 07/as_built.usda
+PASS opens without composition errors: 07/as_planned.usda
+PASS all references resolve: 07/as_planned.usda
+PASS opens without composition errors: 07/bms_overlay.usda
+PASS all references resolve: 07/bms_overlay.usda
+PASS opens without composition errors: 07/pump_type.usda
+PASS all references resolve: 07/pump_type.usda
+PASS opens without composition errors: 07/schematics.usda
+PASS all references resolve: 07/schematics.usda
+PASS opens without composition errors: 07/two_pump_bindings.usda
+PASS all references resolve: 07/two_pump_bindings.usda
+PASS opens without composition errors: 08/AIF_Hall1.usda
+PASS all references resolve: 08/AIF_Hall1.usda
+PASS opens without composition errors: 08/as_built.usda
+PASS all references resolve: 08/as_built.usda
+PASS opens without composition errors: 08/as_planned.usda
+PASS all references resolve: 08/as_planned.usda
+PASS opens without composition errors: 08/bms_overlay.usda
+PASS all references resolve: 08/bms_overlay.usda
+PASS opens without composition errors: 08/pump_type.usda
+PASS all references resolve: 08/pump_type.usda
+PASS opens without composition errors: 08/schematics.usda
+PASS all references resolve: 08/schematics.usda
+PASS opens without composition errors: 08/two_pump_bindings.usda
+PASS all references resolve: 08/two_pump_bindings.usda
+PASS opens without composition errors: 09/AIF_Hall1.usda
+PASS all references resolve: 09/AIF_Hall1.usda
+PASS opens without composition errors: 09/as_built.usda
+PASS all references resolve: 09/as_built.usda
+PASS opens without composition errors: 09/as_planned.usda
+PASS all references resolve: 09/as_planned.usda
+PASS opens without composition errors: 09/bms_overlay.usda
+PASS all references resolve: 09/bms_overlay.usda
+PASS opens without composition errors: 09/pump_type.usda
+PASS all references resolve: 09/pump_type.usda
+PASS opens without composition errors: 09/schematics.usda
+PASS all references resolve: 09/schematics.usda
+PASS opens without composition errors: 09/two_pump_bindings.usda
+PASS all references resolve: 09/two_pump_bindings.usda
+PASS opens without composition errors: 10/AIF_Hall1.usda
+PASS all references resolve: 10/AIF_Hall1.usda
+PASS opens without composition errors: 10/as_built.usda
+PASS all references resolve: 10/as_built.usda
+PASS opens without composition errors: 10/as_planned.usda
+PASS all references resolve: 10/as_planned.usda
+PASS opens without composition errors: 10/bms_overlay.usda
+PASS all references resolve: 10/bms_overlay.usda
+PASS opens without composition errors: 10/pump_type.usda
+PASS all references resolve: 10/pump_type.usda
+PASS opens without composition errors: 10/schematics.usda
+PASS all references resolve: 10/schematics.usda
+PASS opens without composition errors: 10/two_pump_bindings.usda
+PASS all references resolve: 10/two_pump_bindings.usda
+PASS opens without composition errors: 11/AIF_Hall1.usda
+PASS all references resolve: 11/AIF_Hall1.usda
+PASS opens without composition errors: 11/as_built.usda
+PASS all references resolve: 11/as_built.usda
+PASS opens without composition errors: 11/as_planned.usda
+PASS all references resolve: 11/as_planned.usda
+PASS opens without composition errors: 11/bms_overlay.usda
+PASS all references resolve: 11/bms_overlay.usda
+PASS opens without composition errors: 11/pump_type.usda
+PASS all references resolve: 11/pump_type.usda
+PASS opens without composition errors: 11/schematics.usda
+PASS all references resolve: 11/schematics.usda
+PASS opens without composition errors: 11/two_pump_bindings.usda
+PASS all references resolve: 11/two_pump_bindings.usda
+PASS opens without composition errors: 12/AIF_Hall1.usda
+PASS all references resolve: 12/AIF_Hall1.usda
+PASS opens without composition errors: 12/as_built.usda
+PASS all references resolve: 12/as_built.usda
+PASS opens without composition errors: 12/as_planned.usda
+PASS all references resolve: 12/as_planned.usda
+PASS opens without composition errors: 12/as_serviced.usda
+PASS all references resolve: 12/as_serviced.usda
+PASS opens without composition errors: 12/bms_overlay.usda
+PASS all references resolve: 12/bms_overlay.usda
+PASS opens without composition errors: 12/pump_type.usda
+PASS all references resolve: 12/pump_type.usda
+PASS opens without composition errors: 12/schematics.usda
+PASS all references resolve: 12/schematics.usda
+PASS opens without composition errors: 12/two_pump_bindings.usda
+PASS all references resolve: 12/two_pump_bindings.usda
+PASS opens without composition errors: 12/two_pump_bindings_serviced.usda
+PASS all references resolve: 12/two_pump_bindings_serviced.usda
+PASS opens without composition errors: 13/AIF_Hall1.usda
+PASS all references resolve: 13/AIF_Hall1.usda
+PASS opens without composition errors: 13/as_built.usda
+PASS all references resolve: 13/as_built.usda
+PASS opens without composition errors: 13/as_planned.usda
+PASS all references resolve: 13/as_planned.usda
+PASS opens without composition errors: 13/as_serviced.usda
+PASS all references resolve: 13/as_serviced.usda
+PASS opens without composition errors: 13/bms_overlay.usda
+PASS all references resolve: 13/bms_overlay.usda
+PASS opens without composition errors: 13/passport/instances/StratosGIGA2_2204744_SN-A1001.usda
+PASS all references resolve: 13/passport/instances/StratosGIGA2_2204744_SN-A1001.usda
+PASS opens without composition errors: 13/passport/instances/StratosGIGA2_2204744_SN-A1002.usda
+PASS all references resolve: 13/passport/instances/StratosGIGA2_2204744_SN-A1002.usda
+PASS opens without composition errors: 13/passport/templates/IDTA_02005-1-1_SimulationModels.usda
+PASS all references resolve: 13/passport/templates/IDTA_02005-1-1_SimulationModels.usda
+PASS opens without composition errors: 13/passport/templates/IDTA_02006-3-0_Nameplate.usda
+PASS all references resolve: 13/passport/templates/IDTA_02006-3-0_Nameplate.usda
+PASS opens without composition errors: 13/passport/templates/IDTA_02023-1-0_CarbonFootprint.usda
+PASS all references resolve: 13/passport/templates/IDTA_02023-1-0_CarbonFootprint.usda
+PASS opens without composition errors: 13/passport/type/StratosGIGA2_2204744_type.usda
+PASS all references resolve: 13/passport/type/StratosGIGA2_2204744_type.usda
+PASS opens without composition errors: 13/pump_type.usda
+PASS all references resolve: 13/pump_type.usda
+PASS opens without composition errors: 13/schematics.usda
+PASS all references resolve: 13/schematics.usda
+PASS opens without composition errors: 13/two_pump_bindings.usda
+PASS all references resolve: 13/two_pump_bindings.usda
+PASS opens without composition errors: 13/two_pump_bindings_serviced.usda
+PASS all references resolve: 13/two_pump_bindings_serviced.usda
+PASS opens without composition errors: 14/AIF_Hall1.usda
+PASS all references resolve: 14/AIF_Hall1.usda
+PASS opens without composition errors: 14/as_built.usda
+PASS all references resolve: 14/as_built.usda
+PASS opens without composition errors: 14/as_planned.usda
+PASS all references resolve: 14/as_planned.usda
+PASS opens without composition errors: 14/as_serviced.usda
+PASS all references resolve: 14/as_serviced.usda
+PASS opens without composition errors: 14/bms_overlay.usda
+PASS all references resolve: 14/bms_overlay.usda
+PASS opens without composition errors: 14/passport/instances/StratosGIGA2_2204744_SN-A1001.usda
+PASS all references resolve: 14/passport/instances/StratosGIGA2_2204744_SN-A1001.usda
+PASS opens without composition errors: 14/passport/instances/StratosGIGA2_2204744_SN-A1002.usda
+PASS all references resolve: 14/passport/instances/StratosGIGA2_2204744_SN-A1002.usda
+PASS opens without composition errors: 14/passport/templates/IDTA_02005-1-1_SimulationModels.usda
+PASS all references resolve: 14/passport/templates/IDTA_02005-1-1_SimulationModels.usda
+PASS opens without composition errors: 14/passport/templates/IDTA_02006-3-0_Nameplate.usda
+PASS all references resolve: 14/passport/templates/IDTA_02006-3-0_Nameplate.usda
+PASS opens without composition errors: 14/passport/templates/IDTA_02023-1-0_CarbonFootprint.usda
+PASS all references resolve: 14/passport/templates/IDTA_02023-1-0_CarbonFootprint.usda
+PASS opens without composition errors: 14/passport/type/StratosGIGA2_2204744_type.usda
+PASS all references resolve: 14/passport/type/StratosGIGA2_2204744_type.usda
+PASS opens without composition errors: 14/pump_type.usda
+PASS all references resolve: 14/pump_type.usda
+PASS opens without composition errors: 14/schematics.usda
+PASS all references resolve: 14/schematics.usda
+PASS opens without composition errors: 14/two_pump_bindings.usda
+PASS all references resolve: 14/two_pump_bindings.usda
+PASS opens without composition errors: 14/two_pump_bindings_serviced.usda
+PASS all references resolve: 14/two_pump_bindings_serviced.usda
+PASS 01 the product type carries only a type identity
+PASS 02 the planned hall has location IDs and roles, no BMS IDs or serials
+PASS 02 both pumps reference the same type
+PASS 03 the symbol shares P-101's location ID, role symbol
+PASS 04 pumps and symbol get BMS device IDs and units; the CDU still has none
+PASS 04 P-101 is assembled from three owners' layers
+PASS 05 composed identities equal the public minimal scene
+PASS 06 composed identities equal the public minimal scene
+PASS 07 composed identities equal the public minimal scene
+PASS 08 composed identities equal the public minimal scene
+PASS 09 composed identities equal the public minimal scene
+PASS 10 composed identities equal the public minimal scene
+PASS 11 composed identities equal the public minimal scene
+PASS 12 composed identities equal the public minimal scene
+PASS 13 composed identities equal the public minimal scene
+PASS 14 composed identities equal the public minimal scene
+PASS 05 muting the overlay removes only the CDU's BMS ID
+PASS 05 muting as_built removes BMS IDs and units from pumps and symbol
+PASS 05 overlay strong, commissioning ID absent: CDU bms = fws-bms:device/3001
+PASS 05 overlay weak, commissioning ID absent: CDU bms = fws-bms:device/3001
+PASS 05 overlay strong, commissioning ID fws-bms:device/3101: CDU bms = fws-bms:device/3001
+PASS 05 overlay weak, commissioning ID fws-bms:device/3101: CDU bms = fws-bms:device/3101
+PASS 06-11 no layer changes while the live half is added
+PASS 12 as serviced: new unit SN-A1003, same BMS ID
+PASS 13 serial passports compose without errors
+PASS 13 SN-A1002: serial number is its own, meaning from the Nameplate template
+PASS 13 SN-A1002: PCF 312 inherited from the type through specializes, meaning from Carbon Footprint
+PASS 13 SN-A1001: own PCF 309 wins; SN-A1002 falls back to 312 (inferred)
+PASS 13 list items add up: the type's CE marking t0 plus the serial's ID-link marking s0
+PASS 13 identities merge: wilo_asset from the serial, wilo_product from the type
+PASS 13 template IDTA_02005-1-1_SimulationModels.usda holds no values and defines no prims
+PASS 13 template IDTA_02006-3-0_Nameplate.usda holds no values and defines no prims
+PASS 13 template IDTA_02023-1-0_CarbonFootprint.usda holds no values and defines no prims
+PASS 13 experiment: a template value overrides the type's value (why templates hold none)
+PASS 13 only the serial's root is traversed; class and template prims are not
+PASS 13 every filled field has a semantic ID
+PASS 13 the scene's P-101 and P-102 resolve to their passports
+PASS 13 as serviced: SN-A1003 has no passport (unresolved, not a missing value)
+PASS repo: the two_pump configuration loads
+PASS repo: replays the committed co-simulation
+PASS repo: four transitions at 180.52 / 181.52 / 195.52 / 200.02 s
+PASS repo: TCS supply peaks at 53.7 degC
+PASS 10 three identities, four placements, counted once
+PASS 10 speed on the physical pump, nothing on the symbol
+PASS 10 TCS supply in K on the CDU
+PASS 10 before the trip: both pumps green
+PASS 10 after the trip: P-101 and its symbol red
+PASS 10 at 190 s the CDU is clamped red (above 50 degC)
+PASS 10 P-102 running: amber
+PASS 10 values and colors live in session sublayers; files unchanged
+PASS 12 rename, double placement, layered-rename trap and replacement checks
+253 / 253 checks passed

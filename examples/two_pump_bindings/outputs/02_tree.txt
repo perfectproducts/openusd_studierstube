@@ -1,0 +1,16 @@
+$ uv run scripts/inspect_scene.py checkpoints/02/AIF_Hall1.usda --tree 6
+Xform  AIF  kind=group
+    Xform  Hall1  kind=group
+        Xform  FWS  kind=group
+            Xform  Loop1  kind=group
+                Xform  P_101  kind=component  tag=P-101  sourceIds: aif_location, role, wilo_product
+                    Cube  Body
+                Xform  P_102  kind=component  tag=P-102  sourceIds: aif_location, role, wilo_product
+                    Cube  Body
+        Xform  WhiteSpace  kind=group
+            Xform  Pod1  kind=group
+                Xform  Racks
+                Xform  CDU_01  sourceIds: aif_location
+                    Cube  Body
+    Xform  Plant  kind=group
+        Xform  Chiller_01  sourceIds: aif_location

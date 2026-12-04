@@ -1,0 +1,154 @@
+#usda 1.0
+(
+    "SYNTHETIC passport of the product TYPE (AAS kind Type): values common to every unit. Meaning comes from ../templates/."
+    defaultPrim = "StratosGIGA2_2204744"
+)
+
+def Scope "StratosGIGA2_2204744" (
+    assetInfo = {
+        dictionary sourceIds = {
+            dictionary wilo_product = {
+                string id = "https://id.example-wilo.com/type/2204744"
+                string kind = "type"
+            }
+        }
+    }
+    customData = {
+        dictionary aas = {
+            string assetKind = "Type"
+            string globalAssetId = "https://id.example-wilo.com/type/2204744"
+            string id = "https://id.example-wilo.com/aas/type/2204744"
+            string modelType = "AssetAdministrationShell"
+        }
+    }
+)
+{
+    def Scope "Nameplate" (
+        prepend specializes = </_IDTA_02006_Nameplate>
+    )
+    {
+        custom string aas:ManufacturerName:en = "Example pump manufacturer (synthetic)"
+        custom string aas:ManufacturerProductDesignation:en = "In-line circulator 65/1-37 (synthetic)"
+        custom string aas:ProductArticleNumberOfManufacturer = "2204744"
+
+        def Scope "Markings" (
+            prepend specializes = </_IDTA_02006_Markings>
+        )
+        {
+            def Scope "t0" (
+                prepend specializes = </_IDTA_02006_Marking>
+            )
+            {
+                custom string aas:MarkingName = "CE"
+            }
+        }
+    }
+
+    def Scope "CarbonFootprint" (
+        prepend specializes = </_IDTA_02023_CarbonFootprint>
+    )
+    {
+        def Scope "ProductCarbonFootprints" (
+            prepend specializes = </_IDTA_02023_ProductCarbonFootprints>
+        )
+        {
+            def Scope "t0" (
+                prepend specializes = </_IDTA_02023_ProductCarbonFootprint>
+            )
+            {
+                custom string[] aas:LifeCyclePhases = ["A1-A3"]
+                custom string[] aas:PcfCalculationMethods = ["GHG Protocol"]
+                custom double aas:PcfCO2eq = 312
+            }
+        }
+    }
+
+    def Scope "SimulationModels" (
+        prepend specializes = </_IDTA_02005_SimulationModels>
+    )
+    {
+        def Scope "SimulationModel01" (
+            prepend specializes = </_IDTA_02005_SimulationModel>
+        )
+        {
+            custom string aas:ParamMethod = "by setting file"
+            custom string aas:ScopeOfModel = "Dynamics"
+            custom string aas:TypeOfModel = "Lumped element model"
+
+            def Scope "ModelFile" (
+                prepend specializes = </_IDTA_02005_ModelFile>
+            )
+            {
+                custom string aas:ModelFileType = "FMI 2.0 co-simulation"
+
+                def Scope "ModelFileVersion01" (
+                    prepend specializes = </_IDTA_02005_ModelFileVersion>
+                )
+                {
+                    custom asset aas:DigitalFile = @https://github.com/perfectproducts/two-pump-bindings/raw/a701d9317cf40a503757d74263d9a1e8eb2946c8/sim/fmus/FWS_StratosGIGA2Pump.fmu@
+                    custom string aas:ModelVersionId = "1.0"
+                }
+            }
+        }
+    }
+}
+
+over "_IDTA_02006_Nameplate" (
+    prepend references = @../templates/IDTA_02006-3-0_Nameplate.usda@</Nameplate>
+)
+{
+}
+
+over "_IDTA_02006_Markings" (
+    prepend references = @../templates/IDTA_02006-3-0_Nameplate.usda@</Markings>
+)
+{
+}
+
+over "_IDTA_02006_Marking" (
+    prepend references = @../templates/IDTA_02006-3-0_Nameplate.usda@</Marking>
+)
+{
+}
+
+over "_IDTA_02023_CarbonFootprint" (
+    prepend references = @../templates/IDTA_02023-1-0_CarbonFootprint.usda@</CarbonFootprint>
+)
+{
+}
+
+over "_IDTA_02023_ProductCarbonFootprints" (
+    prepend references = @../templates/IDTA_02023-1-0_CarbonFootprint.usda@</ProductCarbonFootprints>
+)
+{
+}
+
+over "_IDTA_02023_ProductCarbonFootprint" (
+    prepend references = @../templates/IDTA_02023-1-0_CarbonFootprint.usda@</ProductCarbonFootprint>
+)
+{
+}
+
+over "_IDTA_02005_SimulationModels" (
+    prepend references = @../templates/IDTA_02005-1-1_SimulationModels.usda@</SimulationModels>
+)
+{
+}
+
+over "_IDTA_02005_SimulationModel" (
+    prepend references = @../templates/IDTA_02005-1-1_SimulationModels.usda@</SimulationModel>
+)
+{
+}
+
+over "_IDTA_02005_ModelFile" (
+    prepend references = @../templates/IDTA_02005-1-1_SimulationModels.usda@</ModelFile>
+)
+{
+}
+
+over "_IDTA_02005_ModelFileVersion" (
+    prepend references = @../templates/IDTA_02005-1-1_SimulationModels.usda@</ModelFileVersion>
+)
+{
+}

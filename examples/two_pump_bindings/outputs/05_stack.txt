@@ -1,0 +1,4 @@
+$ uv run scripts/inspect_scene.py checkpoints/05/two_pump_bindings.usda --stack /AIF/Hall1/WhiteSpace/Pod1/CDU_01
+/AIF/Hall1/WhiteSpace/Pod1/CDU_01: specs strongest first, and the sourceIds keys each one authors
+    bms_overlay.usda         Over   sourceIds: bms
+    as_planned.usda          Def    sourceIds: aif_location

@@ -1,0 +1,79 @@
+$ uv run scripts/pipeline.py event --t 190 --device fws-bms:device/2101   (alarm gauges only)
+[
+  {
+    "name": "pump.trip.alarm",
+    "unit": "1",
+    "gauge": {
+      "dataPoints": [
+        {
+          "timeUnixNano": "1795766590020000000",
+          "attributes": [
+            {
+              "key": "kind",
+              "value": {
+                "stringValue": "condition"
+              }
+            },
+            {
+              "key": "metric",
+              "value": {
+                "stringValue": "pump.trip"
+              }
+            },
+            {
+              "key": "rule",
+              "value": {
+                "stringValue": "source"
+              }
+            },
+            {
+              "key": "owner",
+              "value": {
+                "stringValue": "bms"
+              }
+            }
+          ],
+          "asDouble": 1.0
+        }
+      ]
+    }
+  },
+  {
+    "name": "pump.standbyRunning.alarm",
+    "unit": "1",
+    "gauge": {
+      "dataPoints": [
+        {
+          "timeUnixNano": "1795766590020000000",
+          "attributes": [
+            {
+              "key": "kind",
+              "value": {
+                "stringValue": "condition"
+              }
+            },
+            {
+              "key": "metric",
+              "value": {
+                "stringValue": "pump.standbyRunning"
+              }
+            },
+            {
+              "key": "rule",
+              "value": {
+                "stringValue": "source"
+              }
+            },
+            {
+              "key": "owner",
+              "value": {
+                "stringValue": "bms"
+              }
+            }
+          ],
+          "asDouble": 0.0
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,12 @@
+#usda 1.0
+(
+    "Composable-bindings view: the hall plus the CDU BMS-ID overlay. Values are never stored here. As serviced: P-101 replaced."
+    defaultPrim = "AIF"
+    metersPerUnit = 1
+    upAxis = "Z"
+    subLayers = [
+        @./bms_overlay.usda@,
+        @./as_serviced.usda@,
+        @./AIF_Hall1.usda@
+    ]
+)

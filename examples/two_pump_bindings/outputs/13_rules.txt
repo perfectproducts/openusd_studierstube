@@ -1,0 +1,6 @@
+$ uv run scripts/passport.py rules checkpoints/13/passport
+PASS template IDTA_02005-1-1_SimulationModels.usda: no values
+PASS template IDTA_02006-3-0_Nameplate.usda: no values
+PASS template IDTA_02023-1-0_CarbonFootprint.usda: no values
+PASS StratosGIGA2_2204744_SN-A1001.usda: every filled field has a semantic ID
+PASS StratosGIGA2_2204744_SN-A1002.usda: every filled field has a semantic ID

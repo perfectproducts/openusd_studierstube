@@ -1,0 +1,23 @@
+$ uv run scripts/inspect_scene.py checkpoints/05/two_pump_bindings.usda --ids
+/AIF/Hall1/FWS/Loop1/P_101
+    aif_location  AIF-01/FWS/L1/P-101
+    bms           fws-bms:device/2101
+    role          physical   <- a plain value, not a source system
+    wilo_asset    https://id.example-wilo.com/asset/2204744/SN-A1001  (instance)
+    wilo_product  https://id.example-wilo.com/type/2204744  (type)
+/AIF/Hall1/FWS/Loop1/P_102
+    aif_location  AIF-01/FWS/L1/P-102
+    bms           fws-bms:device/2102
+    role          physical   <- a plain value, not a source system
+    wilo_asset    https://id.example-wilo.com/asset/2204744/SN-A1002  (instance)
+    wilo_product  https://id.example-wilo.com/type/2204744  (type)
+/AIF/Hall1/WhiteSpace/Pod1/CDU_01
+    aif_location  AIF-01/WS/POD1/CDU-01
+    bms           fws-bms:device/3001
+/AIF/Plant/Chiller_01
+    aif_location  AIF-01/CHW/CH-01
+/AIF/Schematics/FWS_PID/P_101_sym
+    aif_location  AIF-01/FWS/L1/P-101
+    bms           fws-bms:device/2101
+    role          symbol   <- a plain value, not a source system
+    wilo_asset    https://id.example-wilo.com/asset/2204744/SN-A1001  (instance)
