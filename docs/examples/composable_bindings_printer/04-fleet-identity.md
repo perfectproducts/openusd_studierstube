@@ -1,3 +1,8 @@
+---
+hide:
+  - toc
+---
+
 # 04 · First external identity
 
 ![Chapter 04 illustration](img/04.svg)

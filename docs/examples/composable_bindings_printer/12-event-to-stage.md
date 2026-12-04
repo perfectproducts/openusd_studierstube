@@ -1,3 +1,8 @@
+---
+hide:
+  - toc
+---
+
 # 12 · Connect event to stage
 
 ![Chapter 12 illustration](img/12.svg)
@@ -34,8 +39,8 @@ Let's send two readings and watch the value change:
     # terminal A: the OpenUSD client subscribes to the SSE stream
     uv run scripts/live_state.py listen checkpoints/12/twin.usda --state .runtime/printer --duration 60
     # terminal B: two simulated readings
-    python $CB/reference.py adapt --mapping contracts/adapters/print_farm.json --input contracts/readings/ch12_54.jsonl --state .runtime/printer
-    python $CB/reference.py adapt --mapping contracts/adapters/print_farm.json --input contracts/readings/ch12_65.jsonl --state .runtime/printer
+    python reference_sample/reference.py adapt --mapping contracts/adapters/print_farm.json --input contracts/readings/ch12_54.jsonl --state .runtime/printer
+    python reference_sample/reference.py adapt --mapping contracts/adapters/print_farm.json --input contracts/readings/ch12_65.jsonl --state .runtime/printer
     ```
 
     The client reads `client.json` from the state folder, so it uses the sample's own reader credentials. Add `--snapshot out/ch12` to write the session state to files that usdview can open (`out/ch12/view.usda`).

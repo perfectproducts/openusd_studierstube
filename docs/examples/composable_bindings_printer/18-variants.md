@@ -1,3 +1,8 @@
+---
+hide:
+  - toc
+---
+
 # 18 · Same entity, alternative representations
 
 ![Chapter 18 illustration](img/18.svg)

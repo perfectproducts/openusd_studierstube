@@ -1,3 +1,8 @@
+---
+hide:
+  - toc
+---
+
 # 10 · Fleet adapter
 
 ![Chapter 10 illustration](img/10.svg)

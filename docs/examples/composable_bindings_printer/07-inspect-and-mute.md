@@ -1,3 +1,8 @@
+---
+hide:
+  - toc
+---
+
 # 07 · Inspect and mute layers
 
 ![Chapter 07 illustration](img/07.svg)

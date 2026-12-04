@@ -1,3 +1,8 @@
+---
+hide:
+  - toc
+---
+
 # 11 · Measurement contract
 
 ![Chapter 11 illustration](img/11.svg)
@@ -66,13 +71,13 @@ Now let's test the contract with a reading it should accept and one it should re
 
     ```powershell
     # terminal 1: service with this contract (no simulator needed: 'serve', not 'demo')
-    python $CB/reference.py validate --config contracts/base_11
-    python $CB/reference.py serve --config contracts/base_11 --state .runtime/printer
+    python reference_sample/reference.py validate --config contracts/base_11
+    python reference_sample/reference.py serve --config contracts/base_11 --state .runtime/printer
     # terminal 2: an independent console reader
-    python $CB/reference.py console --state .runtime/printer
+    python reference_sample/reference.py console --state .runtime/printer
     # terminal 3: accepted, then rejected (PRN-07 is not declared)
-    python $CB/reference.py adapt --mapping contracts/adapters/print_farm.json --input contracts/readings/ch10_print_farm.jsonl --state .runtime/printer
-    python $CB/reference.py adapt --mapping contracts/adapters/print_farm.json --input contracts/readings/ch11_rejected.jsonl --state .runtime/printer
+    python reference_sample/reference.py adapt --mapping contracts/adapters/print_farm.json --input contracts/readings/ch10_print_farm.jsonl --state .runtime/printer
+    python reference_sample/reference.py adapt --mapping contracts/adapters/print_farm.json --input contracts/readings/ch11_rejected.jsonl --state .runtime/printer
     ```
 
     **You should see** (from the sample's code; see the [validation report](validation.md) for what was run): `validate` prints `Valid event contract, rules, source IDs and view configurations`; the first `adapt` prints `{"accepted": true}` and the console shows the 54.0 Cel reading for `print_farm/PRN-01`; the second prints `Source record 1 rejected: HTTP Error 400: Bad Request`, followed by the command's usage text, and exits with code 2. That exit code is the rejection, not a mistake in the command.

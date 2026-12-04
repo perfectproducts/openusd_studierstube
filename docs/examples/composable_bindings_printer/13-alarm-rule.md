@@ -1,3 +1,8 @@
+---
+hide:
+  - toc
+---
+
 # 13 · Operational knowledge
 
 ![Chapter 13 illustration](img/13.svg)
@@ -57,9 +62,9 @@ In this chapter we **edit the base configuration**, because the rule applies to 
 * or switch the whole base explicitly, which we use here because it is reproducible:
 
 ```powershell
-python $CB/reference.py configure --set contracts/base_13 --state .runtime/printer
-python $CB/reference.py configure --status --state .runtime/printer
-python $CB/reference.py adapt --mapping contracts/adapters/print_farm.json --input contracts/readings/ch13_print_farm.jsonl --state .runtime/printer
+python reference_sample/reference.py configure --set contracts/base_13 --state .runtime/printer
+python reference_sample/reference.py configure --status --state .runtime/printer
+python reference_sample/reference.py adapt --mapping contracts/adapters/print_farm.json --input contracts/readings/ch13_print_farm.jsonl --state .runtime/printer
 ```
 
 Adding a nonconflicting **fragment** with `configure --add` is the other mechanism. It is for *new* events and displays (chapter 15), and it cannot change an existing rule.
@@ -75,7 +80,7 @@ Now let's see what happens when a rule is broken:
 ```
 
 ```powershell
-python $CB/reference.py configure --set contracts/invalid_13 --state .runtime/printer
+python reference_sample/reference.py configure --set contracts/invalid_13 --state .runtime/printer
 ```
 
 From the sample's code (`composition.configure`), the configuration is composed and validated **before** anything is switched. **You should see** the command fail with `Each alarm rule requires a metric and a finite numeric threshold`, and the service keeps running on the last valid revision (`configure --status` still shows `base_13`). An invalid edit made in place to a watched file is likewise reported as *Configuration rejected; keeping last valid state*. Both are confirmed offline by `validate_contracts.py`; see the [validation report](validation.md).

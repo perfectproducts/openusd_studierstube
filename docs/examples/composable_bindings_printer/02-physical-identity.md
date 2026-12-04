@@ -1,3 +1,8 @@
+---
+hide:
+  - toc
+---
+
 # 02 · Individual physical identity
 
 ![Chapter 02 illustration](img/02.svg)

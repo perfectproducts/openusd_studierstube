@@ -1,3 +1,8 @@
+---
+hide:
+  - toc
+---
+
 # 06 · Third external identity
 
 ![Chapter 06 illustration](img/06.svg)

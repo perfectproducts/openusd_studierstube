@@ -13,10 +13,11 @@ uv run scripts/validate_examples.py            # 294 OpenUSD checks
 uv run scripts/inspect_bindings.py checkpoints/18/twin.usda
 ```
 
-Optional:
+Optional, for the live part (chapters 10–17); the reference sample is bundled, no clone needed:
 
 ```powershell
-uv run scripts/validate_contracts.py --sample <path>/composable-bindings-reference-sample
+uv run scripts/validate_contracts.py                       # contracts against the sample's own code
+python reference_sample/reference.py validate --config contracts/base_11
 ```
 
 ## Layout
@@ -28,6 +29,7 @@ uv run scripts/validate_contracts.py --sample <path>/composable-bindings-referen
 | `contracts/` | reference-sample configurations (`base_*`, fragments), adapter mappings, simulated native records |
 | `scripts/` | inspection, offline edge stand-in, OpenUSD live client, validation, output capture, illustrations |
 | `outputs/` | real outputs of the commands shown in the tutorial (included by the pages) |
+| `reference_sample/` | NVIDIA's composable-bindings reference sample v0.3.0, unmodified partial copy (Apache-2.0); see `reference_sample/UPSTREAM.md` |
 
 ## Regenerating
 
@@ -40,6 +42,6 @@ uv run scripts/make_illustrations.py
 
 ## Credits
 
-* Live half: NVIDIA [composable-bindings reference sample v0.3.0](https://github.com/NVIDIA-Omniverse/omniverse-labs/tree/main/samples/composable-bindings-reference-sample) (Apache-2.0), implementing the Microsoft/NVIDIA white paper [Composable Bindings: Simplified System Integration](https://aka.ms/ComposableBindings).
+* Live half: NVIDIA [composable-bindings reference sample v0.3.0](https://github.com/NVIDIA-Omniverse/omniverse-labs/tree/main/samples/composable-bindings-reference-sample) (Apache-2.0), implementing the Microsoft/NVIDIA white paper [Composable Bindings: Simplified System Integration](https://aka.ms/ComposableBindings). The parts the tutorial runs are bundled, unmodified, in `reference_sample/` (commit `4d41d90`), with the sample's `LICENSE`.
 * Printer model (optional download): NVIDIA SimReady Assets, `equipment_3d_printer_a01`, CC-BY-4.0, [nvidia/simready-assets](https://huggingface.co/datasets/nvidia/simready-assets). Not redistributed here.
 * All identifiers (serials, fleet/ERP/maintenance IDs) are fictional; all readings are simulated.

@@ -1,3 +1,8 @@
+---
+hide:
+  - toc
+---
+
 # 03 · Spatial context
 
 ![Chapter 03 illustration](img/03.svg)

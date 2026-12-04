@@ -1,3 +1,8 @@
+---
+hide:
+  - toc
+---
+
 # 08 · Resolve identities generically
 
 ![Chapter 08 illustration](img/08.svg)

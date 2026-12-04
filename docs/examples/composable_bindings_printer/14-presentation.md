@@ -1,3 +1,8 @@
+---
+hide:
+  - toc
+---
+
 # 14 · Presentation knowledge
 
 ![Chapter 14 illustration](img/14.svg)
@@ -17,7 +22,7 @@ Let's extend the view configuration with a `scene` entry:
 `display_color` with `mode: gradient` is the sample's own presentation option. It maps 40 °C → blue and 60 °C → red, interpolates linear RGB in between, clamps outside the range, and uses grey for a missing value. Notice that the entry refers to the **source identity** `(print_farm, PRN-01)`, never to a prim path. We apply it just like the rule in chapter 13:
 
 ```powershell
-python $CB/reference.py configure --set contracts/base_14 --state .runtime/printer
+python reference_sample/reference.py configure --set contracts/base_14 --state .runtime/printer
 ```
 
 A view-only change keeps retained readings.
