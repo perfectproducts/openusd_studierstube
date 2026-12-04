@@ -1,6 +1,14 @@
+---
+hide:
+  - toc
+---
+
 # 12 · What the binding survives
 
 ![Chapter 12 illustration](img/12.svg)
+
+!!! abstract "In the project: Plant planner and service · phases 5 and 6"
+    After go-live, the planner re-plans and renames, and service replaces a unit. Neither of them knows the BMS or the twin. This chapter shows which of their changes the binding survives, and which needs a coordinated hand-off. See [who brings what](00-who-brings-what.md).
 
 In the last chapter the binding worked on a scene that stood still. Real scenes don't: prims get renamed, the same pump appears in a drawing, units get replaced. Let's put the binding through three changes and see what holds and what breaks.
 

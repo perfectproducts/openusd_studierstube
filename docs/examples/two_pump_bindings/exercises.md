@@ -1,3 +1,8 @@
+---
+hide:
+  - toc
+---
+
 # Hands-on recap
 
 A final exercise across the tutorial. Write down your prediction **before** running each step. Work in `examples/two_pump_bindings` with `TWO_PUMP_REPO` set.
@@ -34,6 +39,7 @@ A final exercise across the tutorial. Write down your prediction **before** runn
 
 ## Reflection
 
+* Pick one hand-off from [chapter 00](00-who-brings-what.md). What would a check in your pipeline look like that catches it going wrong? *(for example: compose the hall without the overlay; compare as_built's `over` paths with the prims as_planned defines)*
 * Point to the single place where "fws-bms:device/3001 is this CDU" is recorded. *(the overlay's `over CDU_01`)*
 * Which steps today needed new code in the integration core? *(none: the edge, bus and matching modules are the sample's, unchanged)*
 * What would you need for production? Authenticated transport, a durable outbox, a BMS history query and passport sources, none of which are in scope here.

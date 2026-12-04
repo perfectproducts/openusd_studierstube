@@ -1,6 +1,14 @@
+---
+hide:
+  - toc
+---
+
 # 11 · Watch a pump trip
 
 ![Chapter 11 illustration](img/11.svg)
+
+!!! abstract "In the project: Facility operations, with the BMS · phase 5, Operate"
+    Go-live is behind us. This is the plant in operation, and the incident every earlier hand-off was preparing for: each party's piece now has to work together, live. See [who brings what](00-who-brings-what.md).
 
 So far we've called the pieces in-process, one at a time. Now let's run them the way they're meant to run: as separate processes that share nothing but the service's address and a token. One replays the BMS, two consume, and we watch P-101 trip.
 

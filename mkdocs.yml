@@ -92,6 +92,7 @@ nav:
         - References: examples/composable_bindings_printer/references.md
     - "Two-Pump Composable Bindings":
       - Overview: examples/two_pump_bindings/index.md
+      - "00 Who brings what, when and why": examples/two_pump_bindings/00-who-brings-what.md
       - "Part 1 · The scene and its identities":
         - 01 The pump type: examples/two_pump_bindings/01-pump-type.md
         - 02 The planned hall: examples/two_pump_bindings/02-planned-hall.md

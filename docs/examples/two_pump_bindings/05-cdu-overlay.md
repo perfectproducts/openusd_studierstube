@@ -1,6 +1,14 @@
+---
+hide:
+  - toc
+---
+
 # 05 · The CDU's missing ID
 
 ![Chapter 05 illustration](img/05.svg)
+
+!!! abstract "In the project: Twin integrator · phase 4, Integrate"
+    Connecting live data, the integrator finds a gap: the CDU has no BMS ID. Commissioning has moved on, so the integrator fills it in an overlay of its own, and hands the finding back. This chapter's workflow section is about exactly that hand-back. See [who brings what](00-who-brings-what.md).
 
 In the last chapter commissioning gave the pumps their BMS IDs. The CDU has a location but no BMS ID, yet the BMS reports its supply temperature. This is the situation of the dryer in the sample's `line_gateway` example: a source sends data for an entity that the scene doesn't bind yet. Let's author that one identity ourselves, without touching anyone else's layer.
 

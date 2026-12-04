@@ -1,6 +1,14 @@
+---
+hide:
+  - toc
+---
+
 # 03 · A second placement: the P&ID symbol
 
 ![Chapter 03 illustration](img/03.svg)
+
+!!! abstract "In the project: P&ID drafter · phase 2, Design"
+    Process engineering draws the piping diagram in parallel with the 3D plan. Operators will read the plant through it, so it has its own owner and its own layer, even though it shows the same pump. See [who brings what](00-who-brings-what.md).
 
 In the last chapter the planner placed the pumps in 3D. Operators also read the plant as a piping and instrumentation diagram (P&ID), and in this scene the diagram lives in the same stage. Let's add P-101's symbol and see what that does to "one pump".
 

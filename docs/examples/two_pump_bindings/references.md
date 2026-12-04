@@ -1,3 +1,8 @@
+---
+hide:
+  - toc
+---
+
 # References
 
 ## Sources
@@ -8,11 +13,12 @@
 * **Source identity in OpenUSD:** [OpenUSD-proposals#105](https://github.com/PixarAnimationStudios/OpenUSD-proposals/pull/105). The `assetInfo.sourceIds.<system>.id` spelling is the sample's convention inspired by it, not an accepted OpenUSD schema. `kind` and `role` inside `sourceIds` are conventions of the two-pump repository.
 * **Scene:** rebuilt from the repository's public `usd/minimal/AIF_Hall1_minimal.usda` (same paths and synthetic identifiers), split into owner layers by this tutorial. The full Hall 1 scene with vendor assets is not public and is not used.
 * **Digital Product Passport:** the AAS-to-OpenUSD mapping of chapter 13 follows SyncTwin's "One Pump, One Passport" project (AAS and OpenUSD for the EU Digital Product Passport); its generator is not public. IDTA submodel templates: [admin-shell-io/submodel-templates](https://github.com/admin-shell-io/submodel-templates) (Digital Nameplate 02006, Carbon Footprint 02023, Provision of Simulation Models 02005). EU ESPR: [Regulation (EU) 2024/1781](https://eur-lex.europa.eu/eli/reg/2024/1781/oj).
+* **Pump photo** (overview page and chapter 01, `img/wilo_stratos_giga.jpg`): [*Wilo giga.jpg*](https://commons.wikimedia.org/wiki/File:Wilo_giga.jpg) by WILO SE, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), via Wikimedia Commons; resized to 720 × 997 px. The resized copy is shared under the same licence. It shows a Wilo-Stratos GIGA, the predecessor of the GIGA2.0 named in the scene.
 * **Companion tutorial:** [From a 3D Printer to a Composable Digital Twin](../composable_bindings_printer/index.md).
 
 ## Identifiers and data
 
-All identifiers are synthetic exercise values: `id.example-wilo.com` URLs, serial numbers `SN-A1001` to `SN-A1003`, BMS device IDs `fws-bms:device/2101`, `/2102`, `/3001`, and `AIF-01/…` locations. All plant data in `results.csv` is illustrative co-simulation output. "Wilo-Stratos GIGA2.0-I 65/1-37/4,0" is used as a product name; no manufacturer data or geometry is included.
+All identifiers are synthetic exercise values: `id.example-wilo.com` URLs, serial numbers `SN-A1001` to `SN-A1003`, BMS device IDs `fws-bms:device/2101`, `/2102`, `/3001`, and `AIF-01/…` locations. All plant data in `results.csv` is illustrative co-simulation output. "Wilo-Stratos GIGA2.0-I 65/1-37/4,0" is used as a product name; no manufacturer data or geometry is included. The only manufacturer material is the pump photo listed above.
 
 ## Versions
 

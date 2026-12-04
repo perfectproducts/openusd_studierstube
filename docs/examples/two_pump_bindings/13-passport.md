@@ -1,6 +1,14 @@
+---
+hide:
+  - toc
+---
+
 # 13 · The digital product passport
 
 ![Chapter 13 illustration](img/13.svg)
+
+!!! abstract "In the project: Pump manufacturer, for service and operations · phases 1, 3 and 6"
+    The manufacturer creates the type passport with the product and a serial passport with each delivered unit. Operations reads them, for example for a carbon report. When service installs a new unit, the manufacturer has to supply its passport, and until then, the twin can only say "unresolved". See [who brings what](00-who-brings-what.md).
 
 In chapter 12 a pump was replaced, and only one key changed: `sourceIds.wilo_asset`, the physical unit. That key leads somewhere: to the unit's **Digital Product Passport (DPP)**, the record the EU's Ecodesign for Sustainable Products Regulation (ESPR) makes mandatory, product group by product group. Let's follow it. We'll build a small passport in OpenUSD from the industry's submodel templates, and join it to the pumps in our scene.
 

@@ -1,3 +1,8 @@
+---
+hide:
+  - toc
+---
+
 # Two-Pump Composable Bindings
 
 In the [3D printer tutorial](../composable_bindings_printer/index.md) we built a digital twin from scratch, one printer and one layer at a time. Now let's take the same pattern into a plant that already exists and has many owners: the cooling loop of an AI factory.
@@ -7,6 +12,14 @@ In the [3D printer tutorial](../composable_bindings_printer/index.md) we built a
 In Hall 1, the facility water (FWS) loop feeds a coolant distribution unit, **CDU-01**, which cools four GB300 NVL72 racks. Two pumps serve the loop: **P-101** runs (duty), **P-102** waits (standby). At 60 s the IT load steps from 40 % to 100 %. At 180 s P-101 trips. After a 15 s standby delay P-102 takes over, and in between the rack supply temperature overshoots its 45 °C limit, peaking at 53.7 °C.
 
 The live data comes from a **building management system (BMS)**. Here it is replayed from a co-simulation of the loop. In fourteen chapters we'll follow one question: how does a BMS reading for device `fws-bms:device/2101` find its way to the pump prim, in a scene that half a dozen parties have authored? And at the end, where does the pump's other ID, its physical unit, lead: to its Digital Product Passport.
+
+<figure markdown>
+  <div style="display:flex; gap:1rem; align-items:center; justify-content:center; flex-wrap:wrap">
+    <img src="img/wilo_stratos_giga.jpg" alt="A Wilo-Stratos GIGA inline pump: green cast pump housing with two flanges, silver motor and electronics module with a display and a red button" style="width:260px">
+    <img src="img/render_10_t190_pumps.png" alt="The two pumps of the tutorial as boxes at t = 190 s: P-101 red (tripped), P-102 green (running)" style="width:420px">
+  </div>
+  <figcaption>The physical world and its counterpart. <strong>Left:</strong> a Wilo-Stratos GIGA inline pump, the predecessor of the Stratos GIGA2.0 in our loop (photo: WILO SE, <a href="https://commons.wikimedia.org/wiki/File:Wilo_giga.jpg">Wilo giga.jpg</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, via Wikimedia Commons, resized). <strong>Right:</strong> the same two pumps in this tutorial: boxes, because the manufacturer's geometry is not public. P-101 has tripped (red), P-102 has taken over (green). All identifiers in this tutorial are synthetic.</figcaption>
+</figure>
 
 ## What we build on
 
@@ -42,10 +55,17 @@ Everything runs on public material:
 | Product type | `…/type/2204744` | `…/type/2204744` | – |
 | Stage path | `/AIF/Hall1/FWS/Loop1/P_101` | `/AIF/Hall1/FWS/Loop1/P_102` | `/AIF/Hall1/WhiteSpace/Pod1/CDU_01` |
 
+## Who brings what
+
+The scene, the data and the passport come from eight different parties across six project phases: the pump manufacturer, the plant planner, the P&ID drafter, the simulation engineer, commissioning with the BMS integrator, the twin integrator, facility operations and service. [Chapter 00](00-who-brings-what.md) introduces them, and every chapter opens with a box that says whose piece it is, when it arrives, and why.
+
+![Swimlanes: who brings which layer or file in which project phase](img/workflow.svg)
+
 ## Where we're going
 
 | Part | Chapters | We add |
 |---|---|---|
+| 0 · The project | [00](00-who-brings-what.md) | the roles, the phases and the hand-offs |
 | 1 · The scene and its identities | [01](01-pump-type.md)–[05](05-cdu-overlay.md) | a pump type, the planned hall, a P&ID symbol, the as-built IDs, the one ID that was missing |
 | 2 · The live half | [06](06-contract.md)–[10](10-values-and-colors.md) | the contract, the BMS adapter, alarm owners, fault codes, live values and colors on the prims |
 | 3 · The trip, what survives, the passport | [11](11-pump-trip.md)–[14](14-outlook.md) | a live four-process run, rename and replacement tests, a Digital Product Passport from IDTA submodel templates, an outlook |
@@ -82,4 +102,4 @@ Run every `uv run scripts/...` command from `examples/two_pump_bindings`. Run ev
 
 **Diagram conventions.** In the composition diagrams, solid arrows are **sublayers**, dashed arrows are **references**, and blue outlines mark what's new in a chapter. The illustration at the top of each chapter is conceptual.
 
-Let's start with [chapter 01](01-pump-type.md).
+Let's start with [who brings what](00-who-brings-what.md), then [chapter 01](01-pump-type.md).

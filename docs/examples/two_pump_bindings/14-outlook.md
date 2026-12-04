@@ -1,6 +1,14 @@
+---
+hide:
+  - toc
+---
+
 # 14 · Outlook: co-simulation and passport sources
 
 ![Chapter 14 illustration](img/14.svg)
+
+!!! abstract "In the project: Simulation engineer and pump manufacturer · phases 1 and 2"
+    The co-simulation was the design team's answer to "is the standby concept fast enough?", built from the manufacturer's model and per-unit parameters. The passport services are where the manufacturer publishes what the passport chapter read locally. See [who brings what](00-who-brings-what.md).
 
 We've followed one reading from a BMS point to a prim, and in chapter 13 one pump from its prim to its passport. Two questions are still open: where does `results.csv` come from, and where would a real passport be served from? The repository answers both, each in a branch of its own. Here is a short tour, so you know where to look.
 

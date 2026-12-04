@@ -1,3 +1,8 @@
+---
+hide:
+  - toc
+---
+
 # Architecture: the whole picture
 
 ![Architecture](img/architecture.svg)
@@ -33,6 +38,8 @@ flowchart TB
   HALL -- sublayer --> AP["as_planned.usda<br/>placement · aif_location · role (planner)"]
   AP -. reference .-> PT["pump_type.usda<br/>wilo_product (manufacturer)"]
 ```
+
+The owners and the phases in which they deliver are introduced in [chapter 00](00-who-brings-what.md).
 
 | Concern | Owner | Layer | Key |
 |---|---|---|---|

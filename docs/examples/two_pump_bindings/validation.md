@@ -1,3 +1,8 @@
+---
+hide:
+  - toc
+---
+
 # Validation report
 
 What was run for this tutorial, what passed, and what was not tested. Date: 2026-11-30, Windows 11, Python 3.12.13, usd-core 26.11, two-pump-bindings `a701d93`.

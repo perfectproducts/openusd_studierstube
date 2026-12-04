@@ -1,6 +1,14 @@
+---
+hide:
+  - toc
+---
+
 # 04 · As built: BMS IDs and units
 
 ![Chapter 04 illustration](img/04.svg)
+
+!!! abstract "In the project: Commissioning with the BMS integrator · phase 3, Build & commission"
+    Only on site does it become known which unit went into which slot, and which BMS device watches it. Commissioning records exactly that, as `over`s on the planner's prims. That dependency on the planner's paths is the hand-off chapter 12 tests. See [who brings what](00-who-brings-what.md).
 
 In the last chapter we gave P-101 a second placement. Now the plant is built and commissioned. Commissioning knows two things the planner couldn't: which **BMS device** monitors each pump, and which **physical unit**, by serial number, was installed in each slot.
 

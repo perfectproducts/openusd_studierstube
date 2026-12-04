@@ -1,6 +1,14 @@
+---
+hide:
+  - toc
+---
+
 # 10 · Values and colors on the prims
 
 ![Chapter 10 illustration](img/10.svg)
+
+!!! abstract "In the project: Twin integrator, with facility operations · phase 4, Integrate"
+    The integrator decides how values land on the prims; operations decides what a colour should mean to them. Both write only to session layers, so no plant owner's file changes. See [who brings what](00-who-brings-what.md).
 
 In the last chapter we gave every alarm a meaning. Now let's bring the data into the scene: values onto the pump prims, colors onto everything that represents a pump, and none of it into any file.
 

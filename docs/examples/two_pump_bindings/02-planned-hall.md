@@ -1,6 +1,14 @@
+---
+hide:
+  - toc
+---
+
 # 02 · The planned hall
 
 ![Chapter 02 illustration](img/02.svg)
+
+!!! abstract "In the project: Plant planner · phase 2, Design"
+    The planner decides where things go and names the slots, before any unit is ordered. That's why this layer knows locations and roles, but no serial numbers and no BMS IDs: nobody knows them yet. See [who brings what](00-who-brings-what.md).
 
 In the last chapter the manufacturer described the pump model. Now the plant planner lays out Hall 1: where the pumps stand, where the CDU and the chiller go, and what each place is called.
 

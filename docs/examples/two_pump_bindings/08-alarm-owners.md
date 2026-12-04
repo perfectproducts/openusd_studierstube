@@ -1,6 +1,14 @@
+---
+hide:
+  - toc
+---
+
 # 08 · Who decides an alarm
 
 ![Chapter 08 illustration](img/08.svg)
+
+!!! abstract "In the project: BMS integrator and facility operations · phases 3 and 4"
+    The BMS integrator built the trip and standby logic during commissioning. Operations sets the 45 °C supply limit because it is accountable for the racks. Each alarm has one owner, agreed before go-live. See [who brings what](00-who-brings-what.md).
 
 In the last chapter the adapter turned BMS points into requests, some of them with alarm decisions attached. The edge also has a rule of its own. Let's make sure every alarm has exactly one owner, and that every consumer can see who it was.
 

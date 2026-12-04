@@ -1,6 +1,14 @@
+---
+hide:
+  - toc
+---
+
 # 09 · Fault codes: one meaning everywhere
 
 ![Chapter 09 illustration](img/09.svg)
+
+!!! abstract "In the project: Facility operations · phase 4, Integrate"
+    The people who answer the alarms write the catalogue that names them. They keep it in one place, so every screen they use says the same thing. See [who brings what](00-who-brings-what.md).
 
 In the last chapter we saw who *decides* each alarm. An operator also needs to know what it *means*: a stable code, a severity, a sentence. If every client invented its own wording, the console, the dashboard and the 3D view would disagree. Let's give each alarm one meaning, delivered to every client.
 

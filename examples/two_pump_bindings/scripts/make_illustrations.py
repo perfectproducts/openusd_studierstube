@@ -148,11 +148,72 @@ ARCH = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" role="i
 '''
 
 
+# ---- workflow swimlane: who brings what, in which phase (chapter numbers in brackets) ----
+PHASES = ["Product", "Design", "Build & commission", "Integrate", "Operate", "Service"]
+LANES = [  # (role, colour, [(phase index, label, chapters)])
+    ("Pump manufacturer", "#6b5bb5", [(0, "pump type asset", "01"), (0, "type passport", "13"),
+                                      (2, "serial passports", "13"), (5, "new unit passport?", "13")]),
+    ("Plant planner", "#2f6fb3", [(1, "as_planned: slots", "02"), (4, "re-plan, rename", "12")]),
+    ("P&ID drafter", "#2f6fb3", [(1, "schematics", "03")]),
+    ("Simulation engineer", "#b0731c", [(1, "co-simulation", "14")]),
+    ("Commissioning + BMS", "#3c8a4f", [(2, "as_built", "04"), (2, "points, trip logic", "07 08")]),
+    ("Twin integrator", "#0a6f6a", [(3, "CDU overlay", "05"), (3, "contract, adapter", "06 07"),
+                                    (3, "values, colours", "10")]),
+    ("Facility operations", "#c0271b", [(3, "limit, fault codes", "08 09"), (4, "runs the trip", "11")]),
+    ("Service", "#566672", [(5, "as_serviced", "12")]),
+]
+
+
+def workflow():
+    left, top, col = 196, 62, 166
+    heights = [max(50, 14 + 26 * max(sum(1 for i in items if i[0] == ph) for ph in range(len(PHASES))))
+               for _, _, items in LANES]
+    width = left + col * len(PHASES) + 16
+    height = top + sum(heights) + 44
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img" '
+           f'aria-label="Swimlanes: who brings which layer or file in which project phase">',
+           f'<rect width="{width}" height="{height}" rx="14" fill="{PANEL}"/>',
+           f'<g font-family="Arial,Helvetica,sans-serif" fill="{INK}">',
+           f'<text x="20" y="30" font-size="16" font-weight="bold">Who brings what, and when</text>']
+    for i, phase in enumerate(PHASES):
+        x = left + i * col
+        out.append(f'<rect x="{x + 2}" y="{top - 22}" width="{col - 4}" height="{sum(heights) + 22}" rx="6" '
+                   f'fill="{"#ffffff" if i % 2 == 0 else "#e8eef5"}"/>'
+                   f'<text x="{x + col / 2}" y="{top - 7}" text-anchor="middle" font-size="12.5" font-weight="bold">'
+                   f'{i + 1} · {escape(phase)}</text>')
+    y = top
+    for (role, colour, items), row in zip(LANES, heights):
+        out.append(f'<rect x="14" y="{y + 8}" width="6" height="{row - 16}" rx="3" fill="{colour}"/>'
+                   f'<text x="28" y="{y + row / 2 + 5}" font-size="13.5" font-weight="bold">{escape(role)}</text>'
+                   f'<line x1="14" x2="{width - 14}" y1="{y + row}" y2="{y + row}" stroke="#d4dce6"/>')
+        slots = {}
+        for phase, label, chapters in items:
+            n = sum(1 for p, _, _ in items if p == phase)
+            k = slots.get(phase, 0)
+            slots[phase] = k + 1
+            h = 22
+            yy = y + (row - n * 26 + 4) / 2 + k * 26
+            x = left + phase * col + 7
+            badge = 12 + 7 * len(chapters)
+            out.append(f'<rect x="{x}" y="{yy}" width="{col - 14}" height="{h}" rx="5" fill="white" '
+                       f'stroke="{colour}" stroke-width="1.4"/>'
+                       f'<rect x="{x}" y="{yy}" width="{badge}" height="{h}" rx="5" fill="{colour}"/>'
+                       f'<text x="{x + badge / 2}" y="{yy + 15}" text-anchor="middle" font-size="10.5" '
+                       f'font-weight="bold" fill="white">{escape(chapters)}</text>'
+                       f'<text x="{x + badge + 6}" y="{yy + 15}" font-size="11">{escape(label)}</text>')
+        y += row
+    out.append(f'<text x="{width / 2}" y="{height - 14}" text-anchor="middle" font-size="12" fill="#62748a">'
+               f'badges = chapters of this tutorial · the tutorial follows dependencies, the project follows phases</text>')
+    out.append('</g></svg>\n')
+    return "".join(out)
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     for number, svg in FIGURES.items():
         (OUT / f"{number:02d}.svg").write_text(svg, encoding="utf-8", newline="\n")
     (OUT / "architecture.svg").write_text(ARCH, encoding="utf-8", newline="\n")
+    (OUT / "workflow.svg").write_text(workflow(), encoding="utf-8", newline="\n")
     print(f"wrote {len(FIGURES) + 1} SVGs to {OUT}")
 
 

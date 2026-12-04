@@ -1,6 +1,14 @@
+---
+hide:
+  - toc
+---
+
 # 07 · The BMS adapter
 
 ![Chapter 07 illustration](img/07.svg)
+
+!!! abstract "In the project: BMS integrator's point list, read by the twin integrator's adapter · phases 3 and 4"
+    Commissioning engineered the BMS points; the integrator only reads them. The adapter converts units at that boundary, so nobody downstream needs to know what the BMS sends. See [who brings what](00-who-brings-what.md).
 
 In the last chapter we wrote down what the edge accepts. A real BMS doesn't speak that contract: it scans devices and reports **points**, BACnet-style objects such as `analog-input,1`, in its own units. Let's see how one BMS scan becomes three ingestion requests.
 

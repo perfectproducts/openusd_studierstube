@@ -1,6 +1,14 @@
+---
+hide:
+  - toc
+---
+
 # 06 · The contract
 
 ![Chapter 06 illustration](img/06.svg)
+
+!!! abstract "In the project: Twin integrator with the BMS integrator · phase 4, Integrate"
+    Before any reading flows, both sides agree what may be sent: which devices, which metrics, in which units. The contract is that agreement, written down and validated on every reading. See [who brings what](00-who-brings-what.md).
 
 In Part 1 the scene learned the BMS device IDs. Now let's look at the other side: the edge service, which accepts only readings that a contract declares. If you followed the printer tutorial, the file names are familiar. What's new is what goes in them.
 

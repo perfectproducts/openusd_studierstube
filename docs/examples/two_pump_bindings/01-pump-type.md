@@ -1,6 +1,14 @@
+---
+hide:
+  - toc
+---
+
 # 01 · The pump type
 
 ![Chapter 01 illustration](img/01.svg)
+
+!!! abstract "In the project: Pump manufacturer · phase 1, Product"
+    Long before Hall 1 exists, the manufacturer describes the model once and publishes it for every customer's project. It owns this layer for the product's whole life; no plant project edits it. See [who brings what](00-who-brings-what.md).
 
 Both pumps in our loop are the same model. Before anyone plans a hall, the manufacturer describes that model once. Let's start there, with the one layer that knows nothing about our plant.
 
@@ -19,6 +27,11 @@ Three things to notice:
 * The only identity is the **product type**, `sourceIds.wilo_product`, with `kind = "type"`. It says which *model* this is, never which *unit*.
 
 That last point is the same rule as the printer's [chapter 02](../composable_bindings_printer/02-physical-identity.md): a type carries no individual identity, because every pump of this model will reference it.
+
+<figure markdown>
+  ![A Wilo-Stratos GIGA inline pump: green cast pump housing with two flanges, silver motor and electronics module](img/wilo_stratos_giga.jpg){ width="240" }
+  <figcaption>What the box stands for: an inline pump of the Wilo-Stratos GIGA family (this photo shows the predecessor of the GIGA2.0). Photo: WILO SE, <a href="https://commons.wikimedia.org/wiki/File:Wilo_giga.jpg">Wilo giga.jpg</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, via Wikimedia Commons, resized.</figcaption>
+</figure>
 
 ```text
 --8<-- "two_pump_bindings/outputs/01_type.txt"
