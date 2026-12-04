@@ -1,3 +1,8 @@
+---
+hide:
+  - toc
+---
+
 # 09 · Temporary state in a session layer
 
 ![Chapter 09 illustration](img/09.svg)

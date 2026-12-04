@@ -1,11 +1,13 @@
 """Validate the tutorial's JSON contracts with the reference sample's own code.
 
-Requires a checkout of NVIDIA's composable-bindings reference sample v0.3.0
-(https://github.com/NVIDIA-Omniverse/omniverse-labs/tree/main/samples/composable-bindings-reference-sample).
+Uses NVIDIA's composable-bindings reference sample v0.3.0
+(https://github.com/NVIDIA-Omniverse/omniverse-labs/tree/main/samples/composable-bindings-reference-sample),
+bundled in reference_sample/; --sample points at another checkout.
 No service is started: the script imports the sample's configuration,
 composition, adapter and edge modules and calls them directly.
 
-    uv run scripts/validate_contracts.py --sample ../../../omniverse-labs/samples/composable-bindings-reference-sample
+    uv run scripts/validate_contracts.py
+    uv run scripts/validate_contracts.py --sample <path>/composable-bindings-reference-sample
 
 Checks:
   * every base contract loads (config.load_configuration - what `reference.py validate` runs);
@@ -36,7 +38,8 @@ def check(name, ok, detail=""):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--sample", required=True, type=Path)
+    p.add_argument("--sample", type=Path, default=HERE / "reference_sample",
+                   help="reference sample folder (default: the bundled reference_sample/)")
     a = p.parse_args()
     sys.path.insert(0, str(a.sample.resolve() / "source"))
     from composable_bindings.reference import __name__ as _  # noqa: F401

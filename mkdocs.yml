@@ -64,6 +64,7 @@ nav:
     - Agentic ABENE Modelling: examples/abene_agentic.md
     - "3D Printer: Composable Digital Twin":
       - Overview: examples/composable_bindings_printer/index.md
+      - "00 Who brings what, when and why": examples/composable_bindings_printer/00-who-brings-what.md
       - "Part 1 · OpenUSD first":
         - 01 Reusable product asset: examples/composable_bindings_printer/01-product-asset.md
         - 02 Individual physical identity: examples/composable_bindings_printer/02-physical-identity.md

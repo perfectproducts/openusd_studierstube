@@ -1,3 +1,8 @@
+---
+hide:
+  - toc
+---
+
 # 05 · Second external identity
 
 ![Chapter 05 illustration](img/05.svg)

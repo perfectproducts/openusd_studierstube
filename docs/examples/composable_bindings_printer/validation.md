@@ -1,3 +1,8 @@
+---
+hide:
+  - toc
+---
+
 # Validation report
 
 What was run for this tutorial, what passed, and what was **not** tested. Date: 2026-11-29, Windows 11, Python 3.12.13, usd-core 26.11.
@@ -39,18 +44,18 @@ Chapters 12–17 on the OpenUSD side were exercised with events from `scripts/of
 
 ## Contracts with the reference sample's code
 
-`scripts/validate_contracts.py --sample $CB` imports the sample's `config`, `composition`, `json_source` and `service` modules (v0.3.0) and checks every base contract, the invalid contract, every base + fragment composition, a duplicate fragment, every adapter mapping, and every fixture against the sample's `Edge`, comparing it with the offline stand-in.
+`scripts/validate_contracts.py` imports the sample's `config`, `composition`, `json_source` and `service` modules (v0.3.0) and checks every base contract, the invalid contract, every base + fragment composition, a duplicate fragment, every adapter mapping, and every fixture against the sample's `Edge`, comparing it with the offline stand-in.
 
 **Status: run, 48 / 48 passed** (2026-11-30, in a fresh folder from the site's zip, sample commit `4d41d90`, Python 3.13.13, usd-core 26.11). To repeat it:
 
 ```powershell
-uv run scripts/validate_contracts.py --sample $CB
-python $CB/reference.py validate --config contracts/base_11
+uv run scripts/validate_contracts.py          # uses the bundled reference_sample/ by default
+uv run python reference_sample/reference.py validate --config contracts/base_11
 ```
 
 ## End-to-end with the running service: run
 
-On 2026-11-30 a reader-style trial followed the published pages in a fresh folder (zip from the site, sample commit `4d41d90`, Windows 11, Python 3.13.13). The `validate` / `serve` / `console` / `configure` / `adapt` sequences of chapters 11–17 and `live_state.py listen` ran against the real service, and the results matched the pages: accepted and rejected readings (chapter 11), alarm gauges and the invalid contract keeping the last valid revision (chapter 13), the gradient (chapter 14), the nozzle and ERP fragments (chapters 15–16) and two printers (chapter 17). The sample was called as `uv run python $CB/reference.py`.
+On 2026-11-30 a reader-style trial followed the published pages in a fresh folder (zip from the site, sample commit `4d41d90`, Windows 11, Python 3.13.13). The `validate` / `serve` / `console` / `configure` / `adapt` sequences of chapters 11–17 and `live_state.py listen` ran against the real service, and the results matched the pages: accepted and rejected readings (chapter 11), alarm gauges and the invalid contract keeping the last valid revision (chapter 13), the gradient (chapter 14), the nozzle and ERP fragments (chapters 15–16) and two printers (chapter 17). The sample, then a separate sparse checkout of `omniverse-labs`, was called as `uv run python $CB/reference.py`. Since then the example bundles the same commit's files, unmodified, in `reference_sample/`.
 
 The same trial found gaps in the pages (missing commands for the offline event files, a Git Bash path issue, unrendered tabs). They are fixed in the current version.
 

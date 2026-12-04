@@ -1,3 +1,8 @@
+---
+hide:
+  - toc
+---
+
 # Hands-on recap
 
 We've built the whole twin step by step. Now let's put it to the test with one final exercise across all four parts. We'll work in `checkpoints/18/`. For each step, let's write down a prediction **before** running it, then check. All values are simulated.
@@ -18,8 +23,8 @@ Let's start with plain OpenUSD and switch layers on and off:
 Now let's bring the live side back. We start a service, a console and the OpenUSD client:
 
 ```powershell
-python $CB/reference.py serve --config contracts/base_17 --bindings contracts/base_17/bindings.json --state .runtime/recap
-python $CB/reference.py console --state .runtime/recap
+uv run python reference_sample/reference.py serve --config contracts/base_17 --bindings contracts/base_17/bindings.json --state .runtime/recap
+uv run python reference_sample/reference.py console --state .runtime/recap
 uv run scripts/live_state.py listen checkpoints/18/twin.usda --state .runtime/recap --duration 120 --snapshot out/recap
 ```
 

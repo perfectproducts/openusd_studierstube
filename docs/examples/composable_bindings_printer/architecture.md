@@ -1,3 +1,8 @@
+---
+hide:
+  - toc
+---
+
 # Architecture: the whole picture
 
 ![Architecture](img/architecture.svg)

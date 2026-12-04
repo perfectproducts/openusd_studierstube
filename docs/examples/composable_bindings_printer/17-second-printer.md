@@ -1,3 +1,8 @@
+---
+hide:
+  - toc
+---
+
 # 17 · Second physical printer
 
 ![Chapter 17 illustration](img/17.svg)
@@ -45,11 +50,11 @@ It references **the same** `printer_type.usda`, which is why we kept the type id
 Now let's tell the edge about it. `PRN-02` must be added to the **existing** chamber event's asset list. A fragment cannot extend an existing event, so this is a base change (`contracts/base_17`), and the ERP fragment gets `EQ-4712` (`contracts/erp_17`). `--set` clears additions, so we re-add them. Because the catalog changes, we pass the new `bindings.json` explicitly: otherwise `configure --set` keeps the catalog path it used before.
 
 ```powershell
-python $CB/reference.py configure --set contracts/base_17 --bindings contracts/base_17/bindings.json --state .runtime/printer
-python $CB/reference.py configure --add contracts/nozzle_15 --state .runtime/printer
-python $CB/reference.py configure --add contracts/erp_17 --state .runtime/printer
-python $CB/reference.py adapt --mapping contracts/adapters/print_farm.json --input contracts/readings/ch17_print_farm.jsonl --state .runtime/printer
-python $CB/reference.py adapt --mapping contracts/adapters/erp.json --input contracts/readings/ch17_erp.jsonl --state .runtime/printer
+uv run python reference_sample/reference.py configure --set contracts/base_17 --bindings contracts/base_17/bindings.json --state .runtime/printer
+uv run python reference_sample/reference.py configure --add contracts/nozzle_15 --state .runtime/printer
+uv run python reference_sample/reference.py configure --add contracts/erp_17 --state .runtime/printer
+uv run python reference_sample/reference.py adapt --mapping contracts/adapters/print_farm.json --input contracts/readings/ch17_print_farm.jsonl --state .runtime/printer
+uv run python reference_sample/reference.py adapt --mapping contracts/adapters/erp.json --input contracts/readings/ch17_erp.jsonl --state .runtime/printer
 ```
 
 The last command sends the ERP record of the new printer: `EQ-4712` resolves to `Printer_02`, just as `EQ-4711` resolves to `Printer_01`.

@@ -1,3 +1,8 @@
+---
+hide:
+  - toc
+---
+
 # 01 · Reusable product asset
 
 ![Chapter 01 illustration](img/01.svg)

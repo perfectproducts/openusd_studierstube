@@ -1,9 +1,14 @@
+---
+hide:
+  - toc
+---
+
 # References
 
 ## Sources
 
 * **White paper:** Christoph Berlin, Aaron Luk, *Composable Bindings: Simplified System Integration*, Microsoft and NVIDIA, November 2025. Link used by the reference sample: <https://aka.ms/ComposableBindings>. The tutorial follows the sample's interpretation; the paper itself was not re-quoted here.
-* **Reference sample:** NVIDIA, *Composable Bindings Reference Sample*, version 0.3.0, Apache-2.0, in [NVIDIA-Omniverse/omniverse-labs `samples/composable-bindings-reference-sample`](https://github.com/NVIDIA-Omniverse/omniverse-labs/tree/main/samples/composable-bindings-reference-sample). Inspected at commit `4d41d90fe308c127242b2549731a800396cd80f1` (2026-11-18): `README.md`, `docs/reference/{ARCHITECTURE,CONFIGURATION,SOURCES,USD_BINDINGS,SCENE_COLORS,KIT}.md`, `source/composable_bindings/reference/{cli,config,composition,json_source,model,service,simulation,transport}.py`.
+* **Reference sample:** NVIDIA, *Composable Bindings Reference Sample*, version 0.3.0, Apache-2.0, in [NVIDIA-Omniverse/omniverse-labs `samples/composable-bindings-reference-sample`](https://github.com/NVIDIA-Omniverse/omniverse-labs/tree/main/samples/composable-bindings-reference-sample). Inspected at commit `4d41d90fe308c127242b2549731a800396cd80f1` (2026-11-18): `README.md`, `docs/reference/{ARCHITECTURE,CONFIGURATION,SOURCES,USD_BINDINGS,SCENE_COLORS,KIT}.md`, `source/composable_bindings/reference/{cli,config,composition,json_source,model,service,simulation,transport}.py`. The parts the tutorial runs are bundled, unmodified, in `examples/composable_bindings_printer/reference_sample/` (same commit, Apache-2.0 `LICENSE` included; `UPSTREAM.md` lists what was left out).
 * **Source identity in OpenUSD:** [OpenUSD-proposals#105](https://github.com/PixarAnimationStudios/OpenUSD-proposals/pull/105), *Separation of Concerns for Identifiers in USD*. The `assetInfo.sourceIds.<system>.id` spelling is the sample's convention inspired by it, **not** an accepted OpenUSD schema. The sample states this explicitly. Its status was not re-verified beyond that statement for this tutorial.
 * **3D printer asset:** NVIDIA SimReady Assets, `equipment_3d_printer_a01`, CC-BY-4.0, from the Hugging Face dataset [nvidia/simready-assets](https://huggingface.co/datasets/nvidia/simready-assets) (package `simready.hf.nvidia.simready-assets.equipment_3d_printer_a01.2026.10.09_020806419601`). Not redistributed; fetched by `scripts/fetch_assets.py`.
 * **Photo of a real printer** (overview page, `img/real_vs_twin.jpg`, left half): [*BMES Make-A-Thon 2025*](https://commons.wikimedia.org/wiki/File:BMES_Make-A-Thon_2025_-_54278645492.jpg) by UC Davis College of Engineering, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0), via Wikimedia Commons (original on [Flickr](https://www.flickr.com/photos/52030408@N05/54278645492/)). Cropped and placed next to an ovrtx render.
