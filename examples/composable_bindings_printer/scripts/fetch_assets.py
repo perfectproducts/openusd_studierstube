@@ -9,6 +9,12 @@ so that the "detailed" geometry references it.
     uv run scripts/fetch_assets.py                 # USD layers only (~30 MB)
     uv run scripts/fetch_assets.py --textures      # plus textures (~0.9 GB)
     uv run scripts/fetch_assets.py --use procedural  # switch back, no download
+    uv run scripts/fetch_assets.py --shopfloor     # plus the furniture of the shop-floor scene
+
+``--shopfloor`` also downloads the four SimReady furniture packages that the
+shop-floor scene in ``assets/shopfloor/`` references (tables, rack, tool cart,
+bin), pinned to the dataset commit the scene was built with. Add
+``--textures`` for their textures (~0.6 GB more).
 
 Without textures the asset composes and renders untextured; usdview reports the
 missing image files, which is expected.
@@ -22,8 +28,14 @@ from pathlib import Path
 DATASET = "nvidia/simready-assets"
 ASSET = "equipment_3d_printer_a01"
 ROOT_USD = "simready_usd/sm_equipment_3d_printer_a01_01.usd"
-API = f"https://huggingface.co/api/datasets/{DATASET}/tree/main/{ASSET}?recursive=true"
-RESOLVE = f"https://huggingface.co/datasets/{DATASET}/resolve/main/{ASSET}/"
+# Furniture of assets/shopfloor/, at the dataset commit the scene was built with.
+SHOPFLOOR_ASSETS = [
+    "table_metal_stainless_a03",
+    "storage_shelf_basic_a01",
+    "equipment_mechanic_tool_cart_g01",
+    "wasteManagement_trashBin_wheeled_a01",
+]
+SHOPFLOOR_REVISION = "653d91e182011f357cf1644013cc94ddf194d349"
 
 HERE = Path(__file__).resolve().parent.parent
 ASSETS = HERE / "assets"
@@ -77,27 +89,37 @@ def wanted(path, textures):
     return True
 
 
-def download(textures):
-    with urllib.request.urlopen(API, timeout=60) as response:
+def download(textures, asset=ASSET, revision="main"):
+    api = f"https://huggingface.co/api/datasets/{DATASET}/tree/{revision}/{asset}?recursive=true"
+    resolve = f"https://huggingface.co/datasets/{DATASET}/resolve/{revision}/{asset}/"
+    vendor = ASSETS / "vendor" / asset
+    with urllib.request.urlopen(api, timeout=60) as response:
         listing = json.load(response)
     files = [f for f in listing if f["type"] == "file" and wanted(f["path"], textures)]
     total = sum(f.get("size", 0) for f in files)
-    print(f"Downloading {len(files)} files ({total / 1e6:.0f} MB) into {VENDOR}")
+    print(f"Downloading {len(files)} files ({total / 1e6:.0f} MB) into {vendor}")
     for f in files:
-        relative = f["path"][len(ASSET) + 1:]
-        target = VENDOR / relative
+        relative = f["path"][len(asset) + 1:]
+        target = vendor / relative
         if target.exists() and target.stat().st_size == f.get("size"):
             continue
         target.parent.mkdir(parents=True, exist_ok=True)
         print("  ", relative)
-        urllib.request.urlretrieve(RESOLVE + relative, target)
+        urllib.request.urlretrieve(resolve + relative, target)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--use", choices=["simready", "procedural"], default="simready")
     parser.add_argument("--textures", action="store_true", help="also download texture images")
+    parser.add_argument("--shopfloor", action="store_true",
+                        help="also download the furniture of the shop-floor scene (assets/shopfloor/)")
     args = parser.parse_args()
+    if args.shopfloor:
+        for asset in SHOPFLOOR_ASSETS:
+            download(args.textures, asset, SHOPFLOOR_REVISION)
+        print("Attribution: NVIDIA SimReady Assets (" + ", ".join(SHOPFLOOR_ASSETS) + "), CC-BY-4.0, "
+              "https://huggingface.co/datasets/nvidia/simready-assets")
     if args.use == "simready":
         download(args.textures)
         if not (VENDOR / ROOT_USD).exists():

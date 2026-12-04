@@ -22,6 +22,16 @@ The tutorial follows the pattern described in the Microsoft/NVIDIA white paper [
 
 Throughout this tutorial, **we are the people running a print shop**. Customers send us 3D print jobs; we print them on our own machines and deliver the parts. We buy the printers, set them up on our shop floor, run them and keep them running.
 
+<figure markdown>
+  ![Our shop floor from above: preparation tables at the windows, two printers against the back wall, an inspection station, a rack and a tool cart](img/shopfloor_overview.png)
+  <figcaption>Our shop floor, rendered with ovrtx: two printers in the additive-manufacturing area, preparation tables at the windows, the inspection station at the back right.</figcaption>
+</figure>
+
+<figure markdown>
+  ![The two printers at eye level, with the inspection station's screen on the right](img/shopfloor_eye_level.png)
+  <figcaption>The same room at eye level. The scene is in <code>assets/shopfloor/</code>; the printers in it are a layout study, not yet the twin we build in this tutorial.</figcaption>
+</figure>
+
 Like any business of our size, we already run several information systems, and each of them knows our printers in its own way:
 
 | Our system | What we use it for | Printer 1 is called | What it sends in this tutorial |
@@ -119,6 +129,19 @@ The script downloads `equipment_3d_printer_a01` from the Hugging Face dataset [n
     3D printer model: **NVIDIA SimReady Assets, `equipment_3d_printer_a01`**, licensed under [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/) (license file and `com.nvidia.simready.packaging.json` in the downloaded package, package id `…equipment_3d_printer_a01.2026.10.09…`). The asset is not redistributed in this repository.
 
 Captured outputs on these pages were produced with the SimReady asset (textures not downloaded). With the procedural fallback, prim counts and names under `Geometry` differ; everything else is the same.
+
+### The shop floor (optional)
+
+The room in the pictures above is in `assets/shopfloor/`. The tutorial doesn't need it; it is there to look at and to build on. Its furniture is SimReady too, and `--shopfloor` fetches it together with the printer:
+
+```powershell
+uv run scripts/fetch_assets.py --shopfloor              # printer and furniture, ~120 MB without textures
+uv run scripts/fetch_assets.py --shopfloor --textures   # with all textures, ~1.5 GB
+```
+
+Then open `assets/shopfloor/Shopfloor_printer_fit.usda` in `usdview` or an Omniverse Kit app.
+
+Furniture: NVIDIA SimReady Assets `table_metal_stainless_a03`, `storage_shelf_basic_a01`, `equipment_mechanic_tool_cart_g01` and `wasteManagement_trashBin_wheeled_a01`, [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/), not redistributed here. The room, props and filament spools were modelled for this tutorial. See `assets/shopfloor/README.md` for the files and what is changed.
 
 ### The reference sample (Part 2 onwards)
 

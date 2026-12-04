@@ -1,0 +1,1576 @@
+#usda 1.0
+(
+    defaultPrim = "Shopfloor"
+    subLayers = [
+        @Shopfloor_simready.usda@
+    ]
+)
+
+over "Shopfloor"
+{
+    def "TutorialPrinters"
+    {
+        def Xform "Printer_01"
+        {
+            float xformOp:rotateZ = -90
+            double3 xformOp:translate = (-1.45, 2.4, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+            def Xform "Geometry" (
+                prepend references = @../vendor/equipment_3d_printer_a01/simready_usd/sm_equipment_3d_printer_a01_01.usd@
+            )
+            {
+                over "Geometry"
+                {
+                    over "body_01_obj_00" (
+                        instanceable = false
+                    )
+                    {
+                        over "VisualMaterials"
+                        {
+                            over "m_opaque__plastic__rough_black_dark_a01" (
+                                instanceable = false
+                            )
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                                token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_01/Geometry/Geometry/body_01_obj_00/VisualMaterials/m_opaque__plastic__rough_black_dark_a01/FitPreviewPBR.outputs:surface>
+
+                                def Shader "FitPreviewPBR"
+                                {
+                                    uniform token info:id = "UsdPreviewSurface"
+                                    color3f inputs:diffuseColor = (0.22, 0.25, 0.26)
+                                    float inputs:metallic = 0
+                                    float inputs:opacity = 1
+                                    float inputs:roughness = 0.48
+                                    token outputs:surface
+                                }
+                            }
+
+                            over "m_opaque__metal__aluminium_brushed_d01" (
+                                instanceable = false
+                            )
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                                token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_01/Geometry/Geometry/body_01_obj_00/VisualMaterials/m_opaque__metal__aluminium_brushed_d01/FitPreviewPBR.outputs:surface>
+
+                                def Shader "FitPreviewPBR"
+                                {
+                                    uniform token info:id = "UsdPreviewSurface"
+                                    color3f inputs:diffuseColor = (0.52, 0.56, 0.58)
+                                    float inputs:metallic = 0.55
+                                    float inputs:opacity = 1
+                                    float inputs:roughness = 0.32
+                                    token outputs:surface
+                                }
+                            }
+
+                            over "m_opaque__plastic__rough_black_a01" (
+                                instanceable = false
+                            )
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                                token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_01/Geometry/Geometry/body_01_obj_00/VisualMaterials/m_opaque__plastic__rough_black_a01/FitPreviewPBR.outputs:surface>
+
+                                def Shader "FitPreviewPBR"
+                                {
+                                    uniform token info:id = "UsdPreviewSurface"
+                                    color3f inputs:diffuseColor = (0.22, 0.25, 0.26)
+                                    float inputs:metallic = 0
+                                    float inputs:opacity = 1
+                                    float inputs:roughness = 0.48
+                                    token outputs:surface
+                                }
+                            }
+
+                            over "m_opaque__metal__aluminium_brushed_e01" (
+                                instanceable = false
+                            )
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                                token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_01/Geometry/Geometry/body_01_obj_00/VisualMaterials/m_opaque__metal__aluminium_brushed_e01/FitPreviewPBR.outputs:surface>
+
+                                def Shader "FitPreviewPBR"
+                                {
+                                    uniform token info:id = "UsdPreviewSurface"
+                                    color3f inputs:diffuseColor = (0.52, 0.56, 0.58)
+                                    float inputs:metallic = 0.55
+                                    float inputs:opacity = 1
+                                    float inputs:roughness = 0.32
+                                    token outputs:surface
+                                }
+                            }
+
+                            over "m_opaque__metal__stainlesssteel_clean_a01" (
+                                instanceable = false
+                            )
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                                token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_01/Geometry/Geometry/body_01_obj_00/VisualMaterials/m_opaque__metal__stainlesssteel_clean_a01/FitPreviewPBR.outputs:surface>
+
+                                def Shader "FitPreviewPBR"
+                                {
+                                    uniform token info:id = "UsdPreviewSurface"
+                                    color3f inputs:diffuseColor = (0.52, 0.56, 0.58)
+                                    float inputs:metallic = 0.55
+                                    float inputs:opacity = 1
+                                    float inputs:roughness = 0.32
+                                    token outputs:surface
+                                }
+                            }
+
+                            over "m_opaque__metal__aluminium_brushed_d02" (
+                                instanceable = false
+                            )
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                                token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_01/Geometry/Geometry/body_01_obj_00/VisualMaterials/m_opaque__metal__aluminium_brushed_d02/FitPreviewPBR.outputs:surface>
+
+                                def Shader "FitPreviewPBR"
+                                {
+                                    uniform token info:id = "UsdPreviewSurface"
+                                    color3f inputs:diffuseColor = (0.52, 0.56, 0.58)
+                                    float inputs:metallic = 0.55
+                                    float inputs:opacity = 1
+                                    float inputs:roughness = 0.32
+                                    token outputs:surface
+                                }
+                            }
+
+                            over "m_opaque__metal__stainlesssteel_clean_a02" (
+                                instanceable = false
+                            )
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                                token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_01/Geometry/Geometry/body_01_obj_00/VisualMaterials/m_opaque__metal__stainlesssteel_clean_a02/FitPreviewPBR.outputs:surface>
+
+                                def Shader "FitPreviewPBR"
+                                {
+                                    uniform token info:id = "UsdPreviewSurface"
+                                    color3f inputs:diffuseColor = (0.52, 0.56, 0.58)
+                                    float inputs:metallic = 0.55
+                                    float inputs:opacity = 1
+                                    float inputs:roughness = 0.32
+                                    token outputs:surface
+                                }
+                            }
+
+                            over "m_opaque__rubber__3dPrinter_a01" (
+                                instanceable = false
+                            )
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                                token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_01/Geometry/Geometry/body_01_obj_00/VisualMaterials/m_opaque__rubber__3dPrinter_a01/FitPreviewPBR.outputs:surface>
+
+                                def Shader "FitPreviewPBR"
+                                {
+                                    uniform token info:id = "UsdPreviewSurface"
+                                    color3f inputs:diffuseColor = (0.025, 0.03, 0.035)
+                                    float inputs:metallic = 0
+                                    float inputs:opacity = 1
+                                    float inputs:roughness = 0.48
+                                    token outputs:surface
+                                }
+                            }
+
+                            over "m_opaque__rubber__green_glossy_a01" (
+                                instanceable = false
+                            )
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                                token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_01/Geometry/Geometry/body_01_obj_00/VisualMaterials/m_opaque__rubber__green_glossy_a01/FitPreviewPBR.outputs:surface>
+
+                                def Shader "FitPreviewPBR"
+                                {
+                                    uniform token info:id = "UsdPreviewSurface"
+                                    color3f inputs:diffuseColor = (0.025, 0.03, 0.035)
+                                    float inputs:metallic = 0
+                                    float inputs:opacity = 1
+                                    float inputs:roughness = 0.48
+                                    token outputs:surface
+                                }
+                            }
+
+                            over "m_opaque__plastic__glossy_black_a01" (
+                                instanceable = false
+                            )
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                                token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_01/Geometry/Geometry/body_01_obj_00/VisualMaterials/m_opaque__plastic__glossy_black_a01/FitPreviewPBR.outputs:surface>
+
+                                def Shader "FitPreviewPBR"
+                                {
+                                    uniform token info:id = "UsdPreviewSurface"
+                                    color3f inputs:diffuseColor = (0.22, 0.25, 0.26)
+                                    float inputs:metallic = 0
+                                    float inputs:opacity = 1
+                                    float inputs:roughness = 0.48
+                                    token outputs:surface
+                                }
+                            }
+
+                            over "m_opaque__rubber__black_rough_a01" (
+                                instanceable = false
+                            )
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                                token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_01/Geometry/Geometry/body_01_obj_00/VisualMaterials/m_opaque__rubber__black_rough_a01/FitPreviewPBR.outputs:surface>
+
+                                def Shader "FitPreviewPBR"
+                                {
+                                    uniform token info:id = "UsdPreviewSurface"
+                                    color3f inputs:diffuseColor = (0.025, 0.03, 0.035)
+                                    float inputs:metallic = 0
+                                    float inputs:opacity = 1
+                                    float inputs:roughness = 0.48
+                                    token outputs:surface
+                                }
+                            }
+
+                            over "m_opaque__metal__brass_3dPrinter_a01" (
+                                instanceable = false
+                            )
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                                token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_01/Geometry/Geometry/body_01_obj_00/VisualMaterials/m_opaque__metal__brass_3dPrinter_a01/FitPreviewPBR.outputs:surface>
+
+                                def Shader "FitPreviewPBR"
+                                {
+                                    uniform token info:id = "UsdPreviewSurface"
+                                    color3f inputs:diffuseColor = (0.52, 0.56, 0.58)
+                                    float inputs:metallic = 0.55
+                                    float inputs:opacity = 1
+                                    float inputs:roughness = 0.32
+                                    token outputs:surface
+                                }
+                            }
+
+                            over "m_opaque__plastic__3dPrinter_a01" (
+                                instanceable = false
+                            )
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                                token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_01/Geometry/Geometry/body_01_obj_00/VisualMaterials/m_opaque__plastic__3dPrinter_a01/FitPreviewPBR.outputs:surface>
+
+                                def Shader "FitPreviewPBR"
+                                {
+                                    uniform token info:id = "UsdPreviewSurface"
+                                    color3f inputs:diffuseColor = (0.22, 0.25, 0.26)
+                                    float inputs:metallic = 0
+                                    float inputs:opacity = 1
+                                    float inputs:roughness = 0.32
+                                    token outputs:surface
+                                }
+                            }
+
+                            over "m_opaque__metal__painted_gray_dark_midgloss_a01" (
+                                instanceable = false
+                            )
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                                token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_01/Geometry/Geometry/body_01_obj_00/VisualMaterials/m_opaque__metal__painted_gray_dark_midgloss_a01/FitPreviewPBR.outputs:surface>
+
+                                def Shader "FitPreviewPBR"
+                                {
+                                    uniform token info:id = "UsdPreviewSurface"
+                                    color3f inputs:diffuseColor = (0.14, 0.17, 0.18)
+                                    float inputs:metallic = 0.55
+                                    float inputs:opacity = 1
+                                    float inputs:roughness = 0.32
+                                    token outputs:surface
+                                }
+                            }
+
+                            over "m_opaque__metal__bronze_polished_a01" (
+                                instanceable = false
+                            )
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                                token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_01/Geometry/Geometry/body_01_obj_00/VisualMaterials/m_opaque__metal__bronze_polished_a01/FitPreviewPBR.outputs:surface>
+
+                                def Shader "FitPreviewPBR"
+                                {
+                                    uniform token info:id = "UsdPreviewSurface"
+                                    color3f inputs:diffuseColor = (0.52, 0.56, 0.58)
+                                    float inputs:metallic = 0.55
+                                    float inputs:opacity = 1
+                                    float inputs:roughness = 0.32
+                                    token outputs:surface
+                                }
+                            }
+
+                            over "m_opaque__metal__painted_gray_midgloss_a01" (
+                                instanceable = false
+                            )
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                                token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_01/Geometry/Geometry/body_01_obj_00/VisualMaterials/m_opaque__metal__painted_gray_midgloss_a01/FitPreviewPBR.outputs:surface>
+
+                                def Shader "FitPreviewPBR"
+                                {
+                                    uniform token info:id = "UsdPreviewSurface"
+                                    color3f inputs:diffuseColor = (0.52, 0.56, 0.58)
+                                    float inputs:metallic = 0.55
+                                    float inputs:opacity = 1
+                                    float inputs:roughness = 0.32
+                                    token outputs:surface
+                                }
+                            }
+
+                            over "m_opaque__metal__steel_midgray_matte_a01" (
+                                instanceable = false
+                            )
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                                token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_01/Geometry/Geometry/body_01_obj_00/VisualMaterials/m_opaque__metal__steel_midgray_matte_a01/FitPreviewPBR.outputs:surface>
+
+                                def Shader "FitPreviewPBR"
+                                {
+                                    uniform token info:id = "UsdPreviewSurface"
+                                    color3f inputs:diffuseColor = (0.52, 0.56, 0.58)
+                                    float inputs:metallic = 0.55
+                                    float inputs:opacity = 1
+                                    float inputs:roughness = 0.32
+                                    token outputs:surface
+                                }
+                            }
+
+                            over "m_opaque__plastic__emissive_light_a01" (
+                                instanceable = false
+                            )
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                                token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_01/Geometry/Geometry/body_01_obj_00/VisualMaterials/m_opaque__plastic__emissive_light_a01/FitPreviewPBR.outputs:surface>
+
+                                def Shader "FitPreviewPBR"
+                                {
+                                    uniform token info:id = "UsdPreviewSurface"
+                                    color3f inputs:diffuseColor = (0.22, 0.25, 0.26)
+                                    float inputs:metallic = 0
+                                    float inputs:opacity = 1
+                                    float inputs:roughness = 0.32
+                                    token outputs:surface
+                                }
+                            }
+                        }
+                    }
+
+                    over "lid_01_obj_00" (
+                        instanceable = false
+                    )
+                    {
+                        over "VisualMaterials"
+                        {
+                            over "m_trans__glass__fingerprints_a01" (
+                                instanceable = false
+                            )
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                                token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_01/Geometry/Geometry/lid_01_obj_00/VisualMaterials/m_trans__glass__fingerprints_a01/FitPreviewPBR.outputs:surface>
+
+                                def Shader "FitPreviewPBR"
+                                {
+                                    uniform token info:id = "UsdPreviewSurface"
+                                    color3f inputs:diffuseColor = (0.32, 0.095, 0.012)
+                                    float inputs:metallic = 0
+                                    float inputs:opacity = 0.34
+                                    float inputs:roughness = 0.16
+                                    token outputs:surface
+                                }
+                            }
+                        }
+                    }
+
+                    over "screen_01_obj_00" (
+                        instanceable = false
+                    )
+                    {
+                        over "VisualMaterials"
+                        {
+                            over "m_trans__glass__clear_a01" (
+                                instanceable = false
+                            )
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                                token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_01/Geometry/Geometry/screen_01_obj_00/VisualMaterials/m_trans__glass__clear_a01/FitPreviewPBR.outputs:surface>
+
+                                def Shader "FitPreviewPBR"
+                                {
+                                    uniform token info:id = "UsdPreviewSurface"
+                                    color3f inputs:diffuseColor = (0.32, 0.095, 0.012)
+                                    float inputs:metallic = 0
+                                    float inputs:opacity = 0.34
+                                    float inputs:roughness = 0.16
+                                    token outputs:surface
+                                }
+                            }
+                        }
+                    }
+
+                    over "button_01_obj_00" (
+                        instanceable = false
+                    )
+                    {
+                        over "VisualMaterials"
+                        {
+                            over "m_opaque__plastic__rough_black_a01" (
+                                instanceable = false
+                            )
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                                token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_01/Geometry/Geometry/button_01_obj_00/VisualMaterials/m_opaque__plastic__rough_black_a01/FitPreviewPBR.outputs:surface>
+
+                                def Shader "FitPreviewPBR"
+                                {
+                                    uniform token info:id = "UsdPreviewSurface"
+                                    color3f inputs:diffuseColor = (0.22, 0.25, 0.26)
+                                    float inputs:metallic = 0
+                                    float inputs:opacity = 1
+                                    float inputs:roughness = 0.48
+                                    token outputs:surface
+                                }
+                            }
+                        }
+                    }
+                }
+
+                over "PhysicsMaterials"
+                {
+                    over "physics_mat_m_opaque__plastic__rough_black_dark_a01"
+                    {
+                        token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_01/Geometry/PhysicsMaterials/physics_mat_m_opaque__plastic__rough_black_dark_a01/FitPreviewPBR.outputs:surface>
+
+                        def Shader "FitPreviewPBR"
+                        {
+                            uniform token info:id = "UsdPreviewSurface"
+                            color3f inputs:diffuseColor = (0.22, 0.25, 0.26)
+                            float inputs:metallic = 0
+                            float inputs:opacity = 1
+                            float inputs:roughness = 0.48
+                            token outputs:surface
+                        }
+                    }
+
+                    over "physics_mat_m_opaque__metal__aluminium_brushed_d01"
+                    {
+                        token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_01/Geometry/PhysicsMaterials/physics_mat_m_opaque__metal__aluminium_brushed_d01/FitPreviewPBR.outputs:surface>
+
+                        def Shader "FitPreviewPBR"
+                        {
+                            uniform token info:id = "UsdPreviewSurface"
+                            color3f inputs:diffuseColor = (0.52, 0.56, 0.58)
+                            float inputs:metallic = 0.55
+                            float inputs:opacity = 1
+                            float inputs:roughness = 0.32
+                            token outputs:surface
+                        }
+                    }
+
+                    over "physics_mat_m_opaque__plastic__rough_black_a01"
+                    {
+                        token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_01/Geometry/PhysicsMaterials/physics_mat_m_opaque__plastic__rough_black_a01/FitPreviewPBR.outputs:surface>
+
+                        def Shader "FitPreviewPBR"
+                        {
+                            uniform token info:id = "UsdPreviewSurface"
+                            color3f inputs:diffuseColor = (0.22, 0.25, 0.26)
+                            float inputs:metallic = 0
+                            float inputs:opacity = 1
+                            float inputs:roughness = 0.48
+                            token outputs:surface
+                        }
+                    }
+
+                    over "physics_mat_m_opaque__metal__aluminium_brushed_e01"
+                    {
+                        token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_01/Geometry/PhysicsMaterials/physics_mat_m_opaque__metal__aluminium_brushed_e01/FitPreviewPBR.outputs:surface>
+
+                        def Shader "FitPreviewPBR"
+                        {
+                            uniform token info:id = "UsdPreviewSurface"
+                            color3f inputs:diffuseColor = (0.52, 0.56, 0.58)
+                            float inputs:metallic = 0.55
+                            float inputs:opacity = 1
+                            float inputs:roughness = 0.32
+                            token outputs:surface
+                        }
+                    }
+
+                    over "physics_mat_m_opaque__metal__stainlesssteel_clean_a01"
+                    {
+                        token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_01/Geometry/PhysicsMaterials/physics_mat_m_opaque__metal__stainlesssteel_clean_a01/FitPreviewPBR.outputs:surface>
+
+                        def Shader "FitPreviewPBR"
+                        {
+                            uniform token info:id = "UsdPreviewSurface"
+                            color3f inputs:diffuseColor = (0.52, 0.56, 0.58)
+                            float inputs:metallic = 0.55
+                            float inputs:opacity = 1
+                            float inputs:roughness = 0.32
+                            token outputs:surface
+                        }
+                    }
+
+                    over "physics_mat_m_opaque__metal__aluminium_brushed_d02"
+                    {
+                        token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_01/Geometry/PhysicsMaterials/physics_mat_m_opaque__metal__aluminium_brushed_d02/FitPreviewPBR.outputs:surface>
+
+                        def Shader "FitPreviewPBR"
+                        {
+                            uniform token info:id = "UsdPreviewSurface"
+                            color3f inputs:diffuseColor = (0.52, 0.56, 0.58)
+                            float inputs:metallic = 0.55
+                            float inputs:opacity = 1
+                            float inputs:roughness = 0.32
+                            token outputs:surface
+                        }
+                    }
+
+                    over "physics_mat_m_opaque__metal__stainlesssteel_clean_a02"
+                    {
+                        token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_01/Geometry/PhysicsMaterials/physics_mat_m_opaque__metal__stainlesssteel_clean_a02/FitPreviewPBR.outputs:surface>
+
+                        def Shader "FitPreviewPBR"
+                        {
+                            uniform token info:id = "UsdPreviewSurface"
+                            color3f inputs:diffuseColor = (0.52, 0.56, 0.58)
+                            float inputs:metallic = 0.55
+                            float inputs:opacity = 1
+                            float inputs:roughness = 0.32
+                            token outputs:surface
+                        }
+                    }
+
+                    over "physics_mat_m_opaque__rubber__3dPrinter_a01"
+                    {
+                        token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_01/Geometry/PhysicsMaterials/physics_mat_m_opaque__rubber__3dPrinter_a01/FitPreviewPBR.outputs:surface>
+
+                        def Shader "FitPreviewPBR"
+                        {
+                            uniform token info:id = "UsdPreviewSurface"
+                            color3f inputs:diffuseColor = (0.025, 0.03, 0.035)
+                            float inputs:metallic = 0
+                            float inputs:opacity = 1
+                            float inputs:roughness = 0.48
+                            token outputs:surface
+                        }
+                    }
+
+                    over "physics_mat_m_opaque__rubber__green_glossy_a01"
+                    {
+                        token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_01/Geometry/PhysicsMaterials/physics_mat_m_opaque__rubber__green_glossy_a01/FitPreviewPBR.outputs:surface>
+
+                        def Shader "FitPreviewPBR"
+                        {
+                            uniform token info:id = "UsdPreviewSurface"
+                            color3f inputs:diffuseColor = (0.025, 0.03, 0.035)
+                            float inputs:metallic = 0
+                            float inputs:opacity = 1
+                            float inputs:roughness = 0.48
+                            token outputs:surface
+                        }
+                    }
+
+                    over "physics_mat_m_opaque__plastic__glossy_black_a01"
+                    {
+                        token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_01/Geometry/PhysicsMaterials/physics_mat_m_opaque__plastic__glossy_black_a01/FitPreviewPBR.outputs:surface>
+
+                        def Shader "FitPreviewPBR"
+                        {
+                            uniform token info:id = "UsdPreviewSurface"
+                            color3f inputs:diffuseColor = (0.22, 0.25, 0.26)
+                            float inputs:metallic = 0
+                            float inputs:opacity = 1
+                            float inputs:roughness = 0.48
+                            token outputs:surface
+                        }
+                    }
+
+                    over "physics_mat_m_opaque__rubber__black_rough_a01"
+                    {
+                        token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_01/Geometry/PhysicsMaterials/physics_mat_m_opaque__rubber__black_rough_a01/FitPreviewPBR.outputs:surface>
+
+                        def Shader "FitPreviewPBR"
+                        {
+                            uniform token info:id = "UsdPreviewSurface"
+                            color3f inputs:diffuseColor = (0.025, 0.03, 0.035)
+                            float inputs:metallic = 0
+                            float inputs:opacity = 1
+                            float inputs:roughness = 0.48
+                            token outputs:surface
+                        }
+                    }
+
+                    over "physics_mat_m_opaque__metal__brass_3dPrinter_a01"
+                    {
+                        token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_01/Geometry/PhysicsMaterials/physics_mat_m_opaque__metal__brass_3dPrinter_a01/FitPreviewPBR.outputs:surface>
+
+                        def Shader "FitPreviewPBR"
+                        {
+                            uniform token info:id = "UsdPreviewSurface"
+                            color3f inputs:diffuseColor = (0.52, 0.56, 0.58)
+                            float inputs:metallic = 0.55
+                            float inputs:opacity = 1
+                            float inputs:roughness = 0.32
+                            token outputs:surface
+                        }
+                    }
+
+                    over "physics_mat_m_opaque__plastic__3dPrinter_a01"
+                    {
+                        token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_01/Geometry/PhysicsMaterials/physics_mat_m_opaque__plastic__3dPrinter_a01/FitPreviewPBR.outputs:surface>
+
+                        def Shader "FitPreviewPBR"
+                        {
+                            uniform token info:id = "UsdPreviewSurface"
+                            color3f inputs:diffuseColor = (0.22, 0.25, 0.26)
+                            float inputs:metallic = 0
+                            float inputs:opacity = 1
+                            float inputs:roughness = 0.32
+                            token outputs:surface
+                        }
+                    }
+
+                    over "physics_mat_m_opaque__metal__painted_gray_dark_midgloss_a01"
+                    {
+                        token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_01/Geometry/PhysicsMaterials/physics_mat_m_opaque__metal__painted_gray_dark_midgloss_a01/FitPreviewPBR.outputs:surface>
+
+                        def Shader "FitPreviewPBR"
+                        {
+                            uniform token info:id = "UsdPreviewSurface"
+                            color3f inputs:diffuseColor = (0.14, 0.17, 0.18)
+                            float inputs:metallic = 0.55
+                            float inputs:opacity = 1
+                            float inputs:roughness = 0.32
+                            token outputs:surface
+                        }
+                    }
+
+                    over "physics_mat_m_opaque__metal__bronze_polished_a01"
+                    {
+                        token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_01/Geometry/PhysicsMaterials/physics_mat_m_opaque__metal__bronze_polished_a01/FitPreviewPBR.outputs:surface>
+
+                        def Shader "FitPreviewPBR"
+                        {
+                            uniform token info:id = "UsdPreviewSurface"
+                            color3f inputs:diffuseColor = (0.52, 0.56, 0.58)
+                            float inputs:metallic = 0.55
+                            float inputs:opacity = 1
+                            float inputs:roughness = 0.32
+                            token outputs:surface
+                        }
+                    }
+
+                    over "physics_mat_m_opaque__metal__painted_gray_midgloss_a01"
+                    {
+                        token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_01/Geometry/PhysicsMaterials/physics_mat_m_opaque__metal__painted_gray_midgloss_a01/FitPreviewPBR.outputs:surface>
+
+                        def Shader "FitPreviewPBR"
+                        {
+                            uniform token info:id = "UsdPreviewSurface"
+                            color3f inputs:diffuseColor = (0.52, 0.56, 0.58)
+                            float inputs:metallic = 0.55
+                            float inputs:opacity = 1
+                            float inputs:roughness = 0.32
+                            token outputs:surface
+                        }
+                    }
+
+                    over "physics_mat_m_opaque__metal__steel_midgray_matte_a01"
+                    {
+                        token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_01/Geometry/PhysicsMaterials/physics_mat_m_opaque__metal__steel_midgray_matte_a01/FitPreviewPBR.outputs:surface>
+
+                        def Shader "FitPreviewPBR"
+                        {
+                            uniform token info:id = "UsdPreviewSurface"
+                            color3f inputs:diffuseColor = (0.52, 0.56, 0.58)
+                            float inputs:metallic = 0.55
+                            float inputs:opacity = 1
+                            float inputs:roughness = 0.32
+                            token outputs:surface
+                        }
+                    }
+
+                    over "physics_mat_m_opaque__plastic__emissive_light_a01"
+                    {
+                        token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_01/Geometry/PhysicsMaterials/physics_mat_m_opaque__plastic__emissive_light_a01/FitPreviewPBR.outputs:surface>
+
+                        def Shader "FitPreviewPBR"
+                        {
+                            uniform token info:id = "UsdPreviewSurface"
+                            color3f inputs:diffuseColor = (0.22, 0.25, 0.26)
+                            float inputs:metallic = 0
+                            float inputs:opacity = 1
+                            float inputs:roughness = 0.32
+                            token outputs:surface
+                        }
+                    }
+
+                    over "physics_mat_m_trans__glass__fingerprints_a01"
+                    {
+                        token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_01/Geometry/PhysicsMaterials/physics_mat_m_trans__glass__fingerprints_a01/FitPreviewPBR.outputs:surface>
+
+                        def Shader "FitPreviewPBR"
+                        {
+                            uniform token info:id = "UsdPreviewSurface"
+                            color3f inputs:diffuseColor = (0.32, 0.095, 0.012)
+                            float inputs:metallic = 0
+                            float inputs:opacity = 0.34
+                            float inputs:roughness = 0.16
+                            token outputs:surface
+                        }
+                    }
+
+                    over "physics_mat_m_trans__glass__clear_a01"
+                    {
+                        token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_01/Geometry/PhysicsMaterials/physics_mat_m_trans__glass__clear_a01/FitPreviewPBR.outputs:surface>
+
+                        def Shader "FitPreviewPBR"
+                        {
+                            uniform token info:id = "UsdPreviewSurface"
+                            color3f inputs:diffuseColor = (0.32, 0.095, 0.012)
+                            float inputs:metallic = 0
+                            float inputs:opacity = 0.34
+                            float inputs:roughness = 0.16
+                            token outputs:surface
+                        }
+                    }
+                }
+            }
+
+            def Sphere "StatusLight"
+            {
+                color3f[] primvars:displayColor = [(0.95, 0.18, 0.025)]
+                double radius = 0.05
+                double3 xformOp:translate = (0.42, -0.42, 1.72)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+
+        def Xform "Printer_02"
+        {
+            float xformOp:rotateZ = -90
+            double3 xformOp:translate = (0.55, 2.4, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+
+            def Xform "Geometry" (
+                prepend references = @../vendor/equipment_3d_printer_a01/simready_usd/sm_equipment_3d_printer_a01_01.usd@
+            )
+            {
+                over "Geometry"
+                {
+                    over "body_01_obj_00" (
+                        instanceable = false
+                    )
+                    {
+                        over "VisualMaterials"
+                        {
+                            over "m_opaque__plastic__rough_black_dark_a01" (
+                                instanceable = false
+                            )
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                                token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_02/Geometry/Geometry/body_01_obj_00/VisualMaterials/m_opaque__plastic__rough_black_dark_a01/FitPreviewPBR.outputs:surface>
+
+                                def Shader "FitPreviewPBR"
+                                {
+                                    uniform token info:id = "UsdPreviewSurface"
+                                    color3f inputs:diffuseColor = (0.22, 0.25, 0.26)
+                                    float inputs:metallic = 0
+                                    float inputs:opacity = 1
+                                    float inputs:roughness = 0.48
+                                    token outputs:surface
+                                }
+                            }
+
+                            over "m_opaque__metal__aluminium_brushed_d01" (
+                                instanceable = false
+                            )
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                                token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_02/Geometry/Geometry/body_01_obj_00/VisualMaterials/m_opaque__metal__aluminium_brushed_d01/FitPreviewPBR.outputs:surface>
+
+                                def Shader "FitPreviewPBR"
+                                {
+                                    uniform token info:id = "UsdPreviewSurface"
+                                    color3f inputs:diffuseColor = (0.52, 0.56, 0.58)
+                                    float inputs:metallic = 0.55
+                                    float inputs:opacity = 1
+                                    float inputs:roughness = 0.32
+                                    token outputs:surface
+                                }
+                            }
+
+                            over "m_opaque__plastic__rough_black_a01" (
+                                instanceable = false
+                            )
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                                token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_02/Geometry/Geometry/body_01_obj_00/VisualMaterials/m_opaque__plastic__rough_black_a01/FitPreviewPBR.outputs:surface>
+
+                                def Shader "FitPreviewPBR"
+                                {
+                                    uniform token info:id = "UsdPreviewSurface"
+                                    color3f inputs:diffuseColor = (0.22, 0.25, 0.26)
+                                    float inputs:metallic = 0
+                                    float inputs:opacity = 1
+                                    float inputs:roughness = 0.48
+                                    token outputs:surface
+                                }
+                            }
+
+                            over "m_opaque__metal__aluminium_brushed_e01" (
+                                instanceable = false
+                            )
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                                token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_02/Geometry/Geometry/body_01_obj_00/VisualMaterials/m_opaque__metal__aluminium_brushed_e01/FitPreviewPBR.outputs:surface>
+
+                                def Shader "FitPreviewPBR"
+                                {
+                                    uniform token info:id = "UsdPreviewSurface"
+                                    color3f inputs:diffuseColor = (0.52, 0.56, 0.58)
+                                    float inputs:metallic = 0.55
+                                    float inputs:opacity = 1
+                                    float inputs:roughness = 0.32
+                                    token outputs:surface
+                                }
+                            }
+
+                            over "m_opaque__metal__stainlesssteel_clean_a01" (
+                                instanceable = false
+                            )
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                                token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_02/Geometry/Geometry/body_01_obj_00/VisualMaterials/m_opaque__metal__stainlesssteel_clean_a01/FitPreviewPBR.outputs:surface>
+
+                                def Shader "FitPreviewPBR"
+                                {
+                                    uniform token info:id = "UsdPreviewSurface"
+                                    color3f inputs:diffuseColor = (0.52, 0.56, 0.58)
+                                    float inputs:metallic = 0.55
+                                    float inputs:opacity = 1
+                                    float inputs:roughness = 0.32
+                                    token outputs:surface
+                                }
+                            }
+
+                            over "m_opaque__metal__aluminium_brushed_d02" (
+                                instanceable = false
+                            )
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                                token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_02/Geometry/Geometry/body_01_obj_00/VisualMaterials/m_opaque__metal__aluminium_brushed_d02/FitPreviewPBR.outputs:surface>
+
+                                def Shader "FitPreviewPBR"
+                                {
+                                    uniform token info:id = "UsdPreviewSurface"
+                                    color3f inputs:diffuseColor = (0.52, 0.56, 0.58)
+                                    float inputs:metallic = 0.55
+                                    float inputs:opacity = 1
+                                    float inputs:roughness = 0.32
+                                    token outputs:surface
+                                }
+                            }
+
+                            over "m_opaque__metal__stainlesssteel_clean_a02" (
+                                instanceable = false
+                            )
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                                token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_02/Geometry/Geometry/body_01_obj_00/VisualMaterials/m_opaque__metal__stainlesssteel_clean_a02/FitPreviewPBR.outputs:surface>
+
+                                def Shader "FitPreviewPBR"
+                                {
+                                    uniform token info:id = "UsdPreviewSurface"
+                                    color3f inputs:diffuseColor = (0.52, 0.56, 0.58)
+                                    float inputs:metallic = 0.55
+                                    float inputs:opacity = 1
+                                    float inputs:roughness = 0.32
+                                    token outputs:surface
+                                }
+                            }
+
+                            over "m_opaque__rubber__3dPrinter_a01" (
+                                instanceable = false
+                            )
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                                token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_02/Geometry/Geometry/body_01_obj_00/VisualMaterials/m_opaque__rubber__3dPrinter_a01/FitPreviewPBR.outputs:surface>
+
+                                def Shader "FitPreviewPBR"
+                                {
+                                    uniform token info:id = "UsdPreviewSurface"
+                                    color3f inputs:diffuseColor = (0.025, 0.03, 0.035)
+                                    float inputs:metallic = 0
+                                    float inputs:opacity = 1
+                                    float inputs:roughness = 0.48
+                                    token outputs:surface
+                                }
+                            }
+
+                            over "m_opaque__rubber__green_glossy_a01" (
+                                instanceable = false
+                            )
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                                token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_02/Geometry/Geometry/body_01_obj_00/VisualMaterials/m_opaque__rubber__green_glossy_a01/FitPreviewPBR.outputs:surface>
+
+                                def Shader "FitPreviewPBR"
+                                {
+                                    uniform token info:id = "UsdPreviewSurface"
+                                    color3f inputs:diffuseColor = (0.025, 0.03, 0.035)
+                                    float inputs:metallic = 0
+                                    float inputs:opacity = 1
+                                    float inputs:roughness = 0.48
+                                    token outputs:surface
+                                }
+                            }
+
+                            over "m_opaque__plastic__glossy_black_a01" (
+                                instanceable = false
+                            )
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                                token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_02/Geometry/Geometry/body_01_obj_00/VisualMaterials/m_opaque__plastic__glossy_black_a01/FitPreviewPBR.outputs:surface>
+
+                                def Shader "FitPreviewPBR"
+                                {
+                                    uniform token info:id = "UsdPreviewSurface"
+                                    color3f inputs:diffuseColor = (0.22, 0.25, 0.26)
+                                    float inputs:metallic = 0
+                                    float inputs:opacity = 1
+                                    float inputs:roughness = 0.48
+                                    token outputs:surface
+                                }
+                            }
+
+                            over "m_opaque__rubber__black_rough_a01" (
+                                instanceable = false
+                            )
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                                token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_02/Geometry/Geometry/body_01_obj_00/VisualMaterials/m_opaque__rubber__black_rough_a01/FitPreviewPBR.outputs:surface>
+
+                                def Shader "FitPreviewPBR"
+                                {
+                                    uniform token info:id = "UsdPreviewSurface"
+                                    color3f inputs:diffuseColor = (0.025, 0.03, 0.035)
+                                    float inputs:metallic = 0
+                                    float inputs:opacity = 1
+                                    float inputs:roughness = 0.48
+                                    token outputs:surface
+                                }
+                            }
+
+                            over "m_opaque__metal__brass_3dPrinter_a01" (
+                                instanceable = false
+                            )
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                                token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_02/Geometry/Geometry/body_01_obj_00/VisualMaterials/m_opaque__metal__brass_3dPrinter_a01/FitPreviewPBR.outputs:surface>
+
+                                def Shader "FitPreviewPBR"
+                                {
+                                    uniform token info:id = "UsdPreviewSurface"
+                                    color3f inputs:diffuseColor = (0.52, 0.56, 0.58)
+                                    float inputs:metallic = 0.55
+                                    float inputs:opacity = 1
+                                    float inputs:roughness = 0.32
+                                    token outputs:surface
+                                }
+                            }
+
+                            over "m_opaque__plastic__3dPrinter_a01" (
+                                instanceable = false
+                            )
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                                token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_02/Geometry/Geometry/body_01_obj_00/VisualMaterials/m_opaque__plastic__3dPrinter_a01/FitPreviewPBR.outputs:surface>
+
+                                def Shader "FitPreviewPBR"
+                                {
+                                    uniform token info:id = "UsdPreviewSurface"
+                                    color3f inputs:diffuseColor = (0.22, 0.25, 0.26)
+                                    float inputs:metallic = 0
+                                    float inputs:opacity = 1
+                                    float inputs:roughness = 0.32
+                                    token outputs:surface
+                                }
+                            }
+
+                            over "m_opaque__metal__painted_gray_dark_midgloss_a01" (
+                                instanceable = false
+                            )
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                                token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_02/Geometry/Geometry/body_01_obj_00/VisualMaterials/m_opaque__metal__painted_gray_dark_midgloss_a01/FitPreviewPBR.outputs:surface>
+
+                                def Shader "FitPreviewPBR"
+                                {
+                                    uniform token info:id = "UsdPreviewSurface"
+                                    color3f inputs:diffuseColor = (0.14, 0.17, 0.18)
+                                    float inputs:metallic = 0.55
+                                    float inputs:opacity = 1
+                                    float inputs:roughness = 0.32
+                                    token outputs:surface
+                                }
+                            }
+
+                            over "m_opaque__metal__bronze_polished_a01" (
+                                instanceable = false
+                            )
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                                token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_02/Geometry/Geometry/body_01_obj_00/VisualMaterials/m_opaque__metal__bronze_polished_a01/FitPreviewPBR.outputs:surface>
+
+                                def Shader "FitPreviewPBR"
+                                {
+                                    uniform token info:id = "UsdPreviewSurface"
+                                    color3f inputs:diffuseColor = (0.52, 0.56, 0.58)
+                                    float inputs:metallic = 0.55
+                                    float inputs:opacity = 1
+                                    float inputs:roughness = 0.32
+                                    token outputs:surface
+                                }
+                            }
+
+                            over "m_opaque__metal__painted_gray_midgloss_a01" (
+                                instanceable = false
+                            )
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                                token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_02/Geometry/Geometry/body_01_obj_00/VisualMaterials/m_opaque__metal__painted_gray_midgloss_a01/FitPreviewPBR.outputs:surface>
+
+                                def Shader "FitPreviewPBR"
+                                {
+                                    uniform token info:id = "UsdPreviewSurface"
+                                    color3f inputs:diffuseColor = (0.52, 0.56, 0.58)
+                                    float inputs:metallic = 0.55
+                                    float inputs:opacity = 1
+                                    float inputs:roughness = 0.32
+                                    token outputs:surface
+                                }
+                            }
+
+                            over "m_opaque__metal__steel_midgray_matte_a01" (
+                                instanceable = false
+                            )
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                                token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_02/Geometry/Geometry/body_01_obj_00/VisualMaterials/m_opaque__metal__steel_midgray_matte_a01/FitPreviewPBR.outputs:surface>
+
+                                def Shader "FitPreviewPBR"
+                                {
+                                    uniform token info:id = "UsdPreviewSurface"
+                                    color3f inputs:diffuseColor = (0.52, 0.56, 0.58)
+                                    float inputs:metallic = 0.55
+                                    float inputs:opacity = 1
+                                    float inputs:roughness = 0.32
+                                    token outputs:surface
+                                }
+                            }
+
+                            over "m_opaque__plastic__emissive_light_a01" (
+                                instanceable = false
+                            )
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                                token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_02/Geometry/Geometry/body_01_obj_00/VisualMaterials/m_opaque__plastic__emissive_light_a01/FitPreviewPBR.outputs:surface>
+
+                                def Shader "FitPreviewPBR"
+                                {
+                                    uniform token info:id = "UsdPreviewSurface"
+                                    color3f inputs:diffuseColor = (0.22, 0.25, 0.26)
+                                    float inputs:metallic = 0
+                                    float inputs:opacity = 1
+                                    float inputs:roughness = 0.32
+                                    token outputs:surface
+                                }
+                            }
+                        }
+                    }
+
+                    over "lid_01_obj_00" (
+                        instanceable = false
+                    )
+                    {
+                        over "VisualMaterials"
+                        {
+                            over "m_trans__glass__fingerprints_a01" (
+                                instanceable = false
+                            )
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                                token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_02/Geometry/Geometry/lid_01_obj_00/VisualMaterials/m_trans__glass__fingerprints_a01/FitPreviewPBR.outputs:surface>
+
+                                def Shader "FitPreviewPBR"
+                                {
+                                    uniform token info:id = "UsdPreviewSurface"
+                                    color3f inputs:diffuseColor = (0.32, 0.095, 0.012)
+                                    float inputs:metallic = 0
+                                    float inputs:opacity = 0.34
+                                    float inputs:roughness = 0.16
+                                    token outputs:surface
+                                }
+                            }
+                        }
+                    }
+
+                    over "screen_01_obj_00" (
+                        instanceable = false
+                    )
+                    {
+                        over "VisualMaterials"
+                        {
+                            over "m_trans__glass__clear_a01" (
+                                instanceable = false
+                            )
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                                token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_02/Geometry/Geometry/screen_01_obj_00/VisualMaterials/m_trans__glass__clear_a01/FitPreviewPBR.outputs:surface>
+
+                                def Shader "FitPreviewPBR"
+                                {
+                                    uniform token info:id = "UsdPreviewSurface"
+                                    color3f inputs:diffuseColor = (0.32, 0.095, 0.012)
+                                    float inputs:metallic = 0
+                                    float inputs:opacity = 0.34
+                                    float inputs:roughness = 0.16
+                                    token outputs:surface
+                                }
+                            }
+                        }
+                    }
+
+                    over "button_01_obj_00" (
+                        instanceable = false
+                    )
+                    {
+                        over "VisualMaterials"
+                        {
+                            over "m_opaque__plastic__rough_black_a01" (
+                                instanceable = false
+                            )
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                                token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_02/Geometry/Geometry/button_01_obj_00/VisualMaterials/m_opaque__plastic__rough_black_a01/FitPreviewPBR.outputs:surface>
+
+                                def Shader "FitPreviewPBR"
+                                {
+                                    uniform token info:id = "UsdPreviewSurface"
+                                    color3f inputs:diffuseColor = (0.22, 0.25, 0.26)
+                                    float inputs:metallic = 0
+                                    float inputs:opacity = 1
+                                    float inputs:roughness = 0.48
+                                    token outputs:surface
+                                }
+                            }
+                        }
+                    }
+                }
+
+                over "PhysicsMaterials"
+                {
+                    over "physics_mat_m_opaque__plastic__rough_black_dark_a01"
+                    {
+                        token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_02/Geometry/PhysicsMaterials/physics_mat_m_opaque__plastic__rough_black_dark_a01/FitPreviewPBR.outputs:surface>
+
+                        def Shader "FitPreviewPBR"
+                        {
+                            uniform token info:id = "UsdPreviewSurface"
+                            color3f inputs:diffuseColor = (0.22, 0.25, 0.26)
+                            float inputs:metallic = 0
+                            float inputs:opacity = 1
+                            float inputs:roughness = 0.48
+                            token outputs:surface
+                        }
+                    }
+
+                    over "physics_mat_m_opaque__metal__aluminium_brushed_d01"
+                    {
+                        token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_02/Geometry/PhysicsMaterials/physics_mat_m_opaque__metal__aluminium_brushed_d01/FitPreviewPBR.outputs:surface>
+
+                        def Shader "FitPreviewPBR"
+                        {
+                            uniform token info:id = "UsdPreviewSurface"
+                            color3f inputs:diffuseColor = (0.52, 0.56, 0.58)
+                            float inputs:metallic = 0.55
+                            float inputs:opacity = 1
+                            float inputs:roughness = 0.32
+                            token outputs:surface
+                        }
+                    }
+
+                    over "physics_mat_m_opaque__plastic__rough_black_a01"
+                    {
+                        token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_02/Geometry/PhysicsMaterials/physics_mat_m_opaque__plastic__rough_black_a01/FitPreviewPBR.outputs:surface>
+
+                        def Shader "FitPreviewPBR"
+                        {
+                            uniform token info:id = "UsdPreviewSurface"
+                            color3f inputs:diffuseColor = (0.22, 0.25, 0.26)
+                            float inputs:metallic = 0
+                            float inputs:opacity = 1
+                            float inputs:roughness = 0.48
+                            token outputs:surface
+                        }
+                    }
+
+                    over "physics_mat_m_opaque__metal__aluminium_brushed_e01"
+                    {
+                        token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_02/Geometry/PhysicsMaterials/physics_mat_m_opaque__metal__aluminium_brushed_e01/FitPreviewPBR.outputs:surface>
+
+                        def Shader "FitPreviewPBR"
+                        {
+                            uniform token info:id = "UsdPreviewSurface"
+                            color3f inputs:diffuseColor = (0.52, 0.56, 0.58)
+                            float inputs:metallic = 0.55
+                            float inputs:opacity = 1
+                            float inputs:roughness = 0.32
+                            token outputs:surface
+                        }
+                    }
+
+                    over "physics_mat_m_opaque__metal__stainlesssteel_clean_a01"
+                    {
+                        token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_02/Geometry/PhysicsMaterials/physics_mat_m_opaque__metal__stainlesssteel_clean_a01/FitPreviewPBR.outputs:surface>
+
+                        def Shader "FitPreviewPBR"
+                        {
+                            uniform token info:id = "UsdPreviewSurface"
+                            color3f inputs:diffuseColor = (0.52, 0.56, 0.58)
+                            float inputs:metallic = 0.55
+                            float inputs:opacity = 1
+                            float inputs:roughness = 0.32
+                            token outputs:surface
+                        }
+                    }
+
+                    over "physics_mat_m_opaque__metal__aluminium_brushed_d02"
+                    {
+                        token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_02/Geometry/PhysicsMaterials/physics_mat_m_opaque__metal__aluminium_brushed_d02/FitPreviewPBR.outputs:surface>
+
+                        def Shader "FitPreviewPBR"
+                        {
+                            uniform token info:id = "UsdPreviewSurface"
+                            color3f inputs:diffuseColor = (0.52, 0.56, 0.58)
+                            float inputs:metallic = 0.55
+                            float inputs:opacity = 1
+                            float inputs:roughness = 0.32
+                            token outputs:surface
+                        }
+                    }
+
+                    over "physics_mat_m_opaque__metal__stainlesssteel_clean_a02"
+                    {
+                        token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_02/Geometry/PhysicsMaterials/physics_mat_m_opaque__metal__stainlesssteel_clean_a02/FitPreviewPBR.outputs:surface>
+
+                        def Shader "FitPreviewPBR"
+                        {
+                            uniform token info:id = "UsdPreviewSurface"
+                            color3f inputs:diffuseColor = (0.52, 0.56, 0.58)
+                            float inputs:metallic = 0.55
+                            float inputs:opacity = 1
+                            float inputs:roughness = 0.32
+                            token outputs:surface
+                        }
+                    }
+
+                    over "physics_mat_m_opaque__rubber__3dPrinter_a01"
+                    {
+                        token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_02/Geometry/PhysicsMaterials/physics_mat_m_opaque__rubber__3dPrinter_a01/FitPreviewPBR.outputs:surface>
+
+                        def Shader "FitPreviewPBR"
+                        {
+                            uniform token info:id = "UsdPreviewSurface"
+                            color3f inputs:diffuseColor = (0.025, 0.03, 0.035)
+                            float inputs:metallic = 0
+                            float inputs:opacity = 1
+                            float inputs:roughness = 0.48
+                            token outputs:surface
+                        }
+                    }
+
+                    over "physics_mat_m_opaque__rubber__green_glossy_a01"
+                    {
+                        token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_02/Geometry/PhysicsMaterials/physics_mat_m_opaque__rubber__green_glossy_a01/FitPreviewPBR.outputs:surface>
+
+                        def Shader "FitPreviewPBR"
+                        {
+                            uniform token info:id = "UsdPreviewSurface"
+                            color3f inputs:diffuseColor = (0.025, 0.03, 0.035)
+                            float inputs:metallic = 0
+                            float inputs:opacity = 1
+                            float inputs:roughness = 0.48
+                            token outputs:surface
+                        }
+                    }
+
+                    over "physics_mat_m_opaque__plastic__glossy_black_a01"
+                    {
+                        token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_02/Geometry/PhysicsMaterials/physics_mat_m_opaque__plastic__glossy_black_a01/FitPreviewPBR.outputs:surface>
+
+                        def Shader "FitPreviewPBR"
+                        {
+                            uniform token info:id = "UsdPreviewSurface"
+                            color3f inputs:diffuseColor = (0.22, 0.25, 0.26)
+                            float inputs:metallic = 0
+                            float inputs:opacity = 1
+                            float inputs:roughness = 0.48
+                            token outputs:surface
+                        }
+                    }
+
+                    over "physics_mat_m_opaque__rubber__black_rough_a01"
+                    {
+                        token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_02/Geometry/PhysicsMaterials/physics_mat_m_opaque__rubber__black_rough_a01/FitPreviewPBR.outputs:surface>
+
+                        def Shader "FitPreviewPBR"
+                        {
+                            uniform token info:id = "UsdPreviewSurface"
+                            color3f inputs:diffuseColor = (0.025, 0.03, 0.035)
+                            float inputs:metallic = 0
+                            float inputs:opacity = 1
+                            float inputs:roughness = 0.48
+                            token outputs:surface
+                        }
+                    }
+
+                    over "physics_mat_m_opaque__metal__brass_3dPrinter_a01"
+                    {
+                        token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_02/Geometry/PhysicsMaterials/physics_mat_m_opaque__metal__brass_3dPrinter_a01/FitPreviewPBR.outputs:surface>
+
+                        def Shader "FitPreviewPBR"
+                        {
+                            uniform token info:id = "UsdPreviewSurface"
+                            color3f inputs:diffuseColor = (0.52, 0.56, 0.58)
+                            float inputs:metallic = 0.55
+                            float inputs:opacity = 1
+                            float inputs:roughness = 0.32
+                            token outputs:surface
+                        }
+                    }
+
+                    over "physics_mat_m_opaque__plastic__3dPrinter_a01"
+                    {
+                        token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_02/Geometry/PhysicsMaterials/physics_mat_m_opaque__plastic__3dPrinter_a01/FitPreviewPBR.outputs:surface>
+
+                        def Shader "FitPreviewPBR"
+                        {
+                            uniform token info:id = "UsdPreviewSurface"
+                            color3f inputs:diffuseColor = (0.22, 0.25, 0.26)
+                            float inputs:metallic = 0
+                            float inputs:opacity = 1
+                            float inputs:roughness = 0.32
+                            token outputs:surface
+                        }
+                    }
+
+                    over "physics_mat_m_opaque__metal__painted_gray_dark_midgloss_a01"
+                    {
+                        token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_02/Geometry/PhysicsMaterials/physics_mat_m_opaque__metal__painted_gray_dark_midgloss_a01/FitPreviewPBR.outputs:surface>
+
+                        def Shader "FitPreviewPBR"
+                        {
+                            uniform token info:id = "UsdPreviewSurface"
+                            color3f inputs:diffuseColor = (0.14, 0.17, 0.18)
+                            float inputs:metallic = 0.55
+                            float inputs:opacity = 1
+                            float inputs:roughness = 0.32
+                            token outputs:surface
+                        }
+                    }
+
+                    over "physics_mat_m_opaque__metal__bronze_polished_a01"
+                    {
+                        token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_02/Geometry/PhysicsMaterials/physics_mat_m_opaque__metal__bronze_polished_a01/FitPreviewPBR.outputs:surface>
+
+                        def Shader "FitPreviewPBR"
+                        {
+                            uniform token info:id = "UsdPreviewSurface"
+                            color3f inputs:diffuseColor = (0.52, 0.56, 0.58)
+                            float inputs:metallic = 0.55
+                            float inputs:opacity = 1
+                            float inputs:roughness = 0.32
+                            token outputs:surface
+                        }
+                    }
+
+                    over "physics_mat_m_opaque__metal__painted_gray_midgloss_a01"
+                    {
+                        token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_02/Geometry/PhysicsMaterials/physics_mat_m_opaque__metal__painted_gray_midgloss_a01/FitPreviewPBR.outputs:surface>
+
+                        def Shader "FitPreviewPBR"
+                        {
+                            uniform token info:id = "UsdPreviewSurface"
+                            color3f inputs:diffuseColor = (0.52, 0.56, 0.58)
+                            float inputs:metallic = 0.55
+                            float inputs:opacity = 1
+                            float inputs:roughness = 0.32
+                            token outputs:surface
+                        }
+                    }
+
+                    over "physics_mat_m_opaque__metal__steel_midgray_matte_a01"
+                    {
+                        token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_02/Geometry/PhysicsMaterials/physics_mat_m_opaque__metal__steel_midgray_matte_a01/FitPreviewPBR.outputs:surface>
+
+                        def Shader "FitPreviewPBR"
+                        {
+                            uniform token info:id = "UsdPreviewSurface"
+                            color3f inputs:diffuseColor = (0.52, 0.56, 0.58)
+                            float inputs:metallic = 0.55
+                            float inputs:opacity = 1
+                            float inputs:roughness = 0.32
+                            token outputs:surface
+                        }
+                    }
+
+                    over "physics_mat_m_opaque__plastic__emissive_light_a01"
+                    {
+                        token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_02/Geometry/PhysicsMaterials/physics_mat_m_opaque__plastic__emissive_light_a01/FitPreviewPBR.outputs:surface>
+
+                        def Shader "FitPreviewPBR"
+                        {
+                            uniform token info:id = "UsdPreviewSurface"
+                            color3f inputs:diffuseColor = (0.22, 0.25, 0.26)
+                            float inputs:metallic = 0
+                            float inputs:opacity = 1
+                            float inputs:roughness = 0.32
+                            token outputs:surface
+                        }
+                    }
+
+                    over "physics_mat_m_trans__glass__fingerprints_a01"
+                    {
+                        token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_02/Geometry/PhysicsMaterials/physics_mat_m_trans__glass__fingerprints_a01/FitPreviewPBR.outputs:surface>
+
+                        def Shader "FitPreviewPBR"
+                        {
+                            uniform token info:id = "UsdPreviewSurface"
+                            color3f inputs:diffuseColor = (0.32, 0.095, 0.012)
+                            float inputs:metallic = 0
+                            float inputs:opacity = 0.34
+                            float inputs:roughness = 0.16
+                            token outputs:surface
+                        }
+                    }
+
+                    over "physics_mat_m_trans__glass__clear_a01"
+                    {
+                        token outputs:surface.connect = </Shopfloor/TutorialPrinters/Printer_02/Geometry/PhysicsMaterials/physics_mat_m_trans__glass__clear_a01/FitPreviewPBR.outputs:surface>
+
+                        def Shader "FitPreviewPBR"
+                        {
+                            uniform token info:id = "UsdPreviewSurface"
+                            color3f inputs:diffuseColor = (0.32, 0.095, 0.012)
+                            float inputs:metallic = 0
+                            float inputs:opacity = 0.34
+                            float inputs:roughness = 0.16
+                            token outputs:surface
+                        }
+                    }
+                }
+            }
+
+            def Sphere "StatusLight"
+            {
+                color3f[] primvars:displayColor = [(0.04, 0.25, 0.95)]
+                double radius = 0.05
+                double3 xformOp:translate = (0.42, -0.42, 1.72)
+                uniform token[] xformOpOrder = ["xformOp:translate"]
+            }
+        }
+    }
+
+    over "Extraction_duct"
+    {
+        float3 xformOp:scale = (1, 1, 1.3966101)
+        double3 xformOp:translate = (-1.45, 2.7, 2.476)
+    }
+
+    over "Duct_branch"
+    {
+        float3 xformOp:scale = (1, 1, 2.4444444)
+        double3 xformOp:translate = (-1.45, 3.25, 3.3)
+    }
+
+    def Cylinder "Extraction_duct_collar" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        uniform token axis = "Z"
+        double height = 0.06
+        rel material:binding = </Shopfloor/_materials/Brushed_aluminium>
+        double radius = 0.11
+        double3 xformOp:translate = (-1.45, 2.7, 1.682)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    over "Extraction_duct_001"
+    {
+        float3 xformOp:scale = (1, 1, 1.3966101)
+        double3 xformOp:translate = (0.55, 2.7, 2.476)
+    }
+
+    over "Duct_branch_001"
+    {
+        float3 xformOp:scale = (1, 1, 2.4444444)
+        double3 xformOp:translate = (0.55, 3.25, 3.3)
+    }
+
+    def Cylinder "Extraction_duct_001_collar" (
+        prepend apiSchemas = ["MaterialBindingAPI"]
+    )
+    {
+        uniform token axis = "Z"
+        double height = 0.06
+        rel material:binding = </Shopfloor/_materials/Brushed_aluminium>
+        double radius = 0.11
+        double3 xformOp:translate = (0.55, 2.7, 1.682)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+}
+
