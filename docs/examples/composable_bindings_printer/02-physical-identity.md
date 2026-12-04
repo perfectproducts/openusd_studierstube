@@ -21,6 +21,11 @@ Let's write `printer_01.usda`, the **physical asset**. It references the product
 
 We use `assetInfo`, the standard OpenUSD metadata dictionary for asset information. `serialNumber` is a **custom key** in it, a convention of this tutorial, not a standard serial-number schema.
 
+!!! note "A simplification: in practice the serial comes from the manufacturer"
+    A printer's serial number is normally assigned by the **manufacturer**, and delivered with the unit in its **digital product passport**: the record of that one physical unit, which the manufacturer is responsible for. For simplicity, and to keep this tutorial on composition, our print shop authors the serial number itself, here in its own layer.
+
+    To see how a passport fits into the composition, look at the [two-pump tutorial's chapter 13](../two_pump_bindings/13-passport.md). There, the manufacturer's serial passport is a layer of its own, and the scene reaches it through the physical unit's ID.
+
 ## See how it composes
 
 Our new file sits on top of the chain we built in chapter 01:
