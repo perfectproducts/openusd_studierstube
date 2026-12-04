@@ -10,7 +10,7 @@ from pxr import Usd, UsdGeom
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import twinlib  # noqa: E402
 
-P1, P2 = "/World/Factory/Printer_01", "/World/Factory/Printer_02"
+P1, P2 = "/World/Shopfloor/Printer_01", "/World/Shopfloor/Printer_02"
 
 
 def geometry(prim):
@@ -20,7 +20,7 @@ def geometry(prim):
     return names, tuple(round(v, 2) for v in size.ComputeAlignedRange().GetSize())
 
 
-stage = Usd.Stage.Open(sys.argv[1] if len(sys.argv) > 1 else "checkpoints/18/twin.usda")
+stage = twinlib.open_stage(sys.argv[1] if len(sys.argv) > 1 else "checkpoints/18/twin.usda")
 printer = stage.GetPrimAtPath(P1)
 variant = printer.GetVariantSet("representation")
 twinlib.set_live_value(stage, P1, "printer.chamberTemperature", 65.0)  # SIMULATED reading

@@ -2,7 +2,8 @@
 import sys
 from pxr import Usd
 
-stage = Usd.Stage.Open(sys.argv[1] if len(sys.argv) > 1 else "checkpoints/08/twin.usda")
+stage = Usd.Stage.Open(sys.argv[1] if len(sys.argv) > 1 else "checkpoints/08/twin.usda",
+                       Usd.Stage.LoadNone)  # identities need no payload: room and geometry stay unloaded
 index = {}
 for prim in stage.Traverse():
     for system, entry in prim.GetAssetInfo().get("sourceIds", {}).items():

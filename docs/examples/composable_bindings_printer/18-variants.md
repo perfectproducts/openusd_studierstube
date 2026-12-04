@@ -22,7 +22,7 @@ Let's put the representations where all printers can share them, on the product 
 A few rules we followed here:
 
 * The original `Geometry` reference moved **into** the `detailed` variant. No `Geometry` spec is left outside the variant set (`validate_examples.py` checks the layer). A local opinion outside the variants would be stronger than any variant and would quietly win.
-* `StatusLight` stays **outside** the variant set, with the same transform as in chapter 01. Identity and bindings live on the physical asset and the binding layers, placement lives in the factory. None of them is affected by the switch.
+* `StatusLight` stays **outside** the variant set, with the same transform as in chapter 01. Identity and bindings live on the physical asset and the binding layers, placement lives in the shop-floor layer. None of them is affected by the switch.
 * All three representations share one frame: Z-up, meters, origin on the floor, 1.0 × 1.0 × 1.65 m.
 * `simulation` is labeled honestly: [`printer_simulation.usda`](#the-representation-assets) is a **collision proxy**, two boxes with `PhysicsCollisionAPI`, no rigid body, mass or joints, and not run in a physics engine. (The SimReady asset itself also ships physics variants, which are a separate matter.)
 * One set with mutually exclusive choices is deliberate here. If level of detail and physics became independent, use two variant sets instead.
@@ -35,7 +35,7 @@ So the line between inside and outside the variant set is the line between *how 
 | representation-specific materials | source-system bindings |
 | collision shapes | `StatusLight` and its path |
 | physics authoring | live telemetry in the session layer |
-| | placement in the factory |
+| | placement on the shop floor |
 
 Let's switch between the three representations of `Printer_01`. The images are real ovrtx renders; notice that the `StatusLight` stays in the same spot and nothing on the identity side changes:
 
@@ -51,7 +51,7 @@ Let's switch between the three representations of `Printer_01`. The images are r
 
 ## Select a representation per application
 
-Now let's play the planning application. It authors only a selection, in its own layer, `planning_view.usda`, composed above the factory:
+Now let's play the planning application. It authors only a selection, in its own layer, `planning_view.usda`, composed above the shop floor:
 
 ```usda title="checkpoints/18/planning_view.usda"
 --8<-- "checkpoints/18/planning_view.usda"
@@ -76,7 +76,7 @@ If we mute `planning_view.usda`, the type's default `detailed` returns:
 An application can also switch at runtime. Let's author the selection in the session layer and check that the identity didn't move:
 
 ```python
-printer = stage.GetPrimAtPath("/World/Factory/Printer_01")
+printer = stage.GetPrimAtPath("/World/Shopfloor/Printer_01")
 variant = printer.GetVariantSet("representation")
 before = printer.GetAssetInfo()
 with Usd.EditContext(stage, stage.GetSessionLayer()):
@@ -99,7 +99,7 @@ The selection can come from three places, and the diagram shows all of them:
 ```mermaid
 flowchart TB
   R["twin.usda"] -- sublayer --> PV["planning_view.usda<br/>representation = simplified"]:::new
-  R -- sublayer --> F["factory.usda"]
+  R -- sublayer --> F["shopfloor.usda"]
   S["session layer<br/>runtime selection"] --> R
   F -. reference .-> P["printer_01.usda"] -. reference .-> T["printer_type.usda<br/>{representation}"]:::new
   T -- detailed --> D["printer_detailed.usda"]
@@ -159,7 +159,7 @@ For reference, here are the two new representation assets:
 | Situation | same **type**, different **entities** | same **entity**, different **representations** |
 | Mechanism | two physical assets referencing one type | one variant set on the type |
 | Identity | different per printer | unchanged by the switch |
-| Who chooses | the factory layout | each application (layer or session) |
+| Who chooses | the shop-floor layout | each application (layer or session) |
 
 ## Where we are
 

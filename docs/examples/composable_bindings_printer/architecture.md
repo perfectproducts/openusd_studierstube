@@ -40,7 +40,7 @@ flowchart TB
   ROOT -- sublayer --> EB["erp_binding.usda"]
   ROOT -- sublayer --> FB["fleet_binding.usda"]
   ROOT -- sublayer --> PV["planning_view.usda"]
-  ROOT -- sublayer --> FA["factory.usda"]
+  ROOT -- sublayer --> FA["shopfloor.usda"]
   FA -. reference .-> P1["printer_01.usda<br/>serial"]
   P1 -. reference .-> PT["printer_type.usda"]
   PT -- "{representation}" --> REP["detailed · simplified · simulation"]
@@ -51,7 +51,7 @@ flowchart TB
 |---|---|---|
 | What a printer of this model looks like | product publisher | `printer_type.usda` + representation assets |
 | Which printer this is | asset owner | `printer_01.usda` (`serialNumber`) |
-| Where it stands | scene integrator | `factory.usda` |
+| Where it stands | scene integrator | `shopfloor.usda` |
 | How each system names it | each integration | one binding layer per system |
 | How an application wants to see it | the application | `planning_view.usda` or session |
 | What it measures right now | runtime | session layer, never saved |
@@ -74,7 +74,7 @@ They meet through **shared identities**: the pair `(source system, source ID)` a
 Looking back over the 18 chapters, the printer was composed on six levels:
 
 1. **Asset composition**: one product type, referenced by every physical printer (chapters 01, 17).
-2. **Spatial composition**: the factory places the asset (chapter 03).
+2. **Spatial composition**: the shop floor places the asset (chapter 03).
 3. **Identity composition**: each system contributes its own ID in its own layer (chapters 04–06).
 4. **Semantic composition**: contracts add metrics, rules and views without touching OpenUSD (chapters 11–16).
 5. **State composition**: live values and colors arrive in the session layer (chapters 09, 12–14).

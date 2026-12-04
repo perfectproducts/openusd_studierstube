@@ -1,12 +1,12 @@
 $ uv run scripts/live_state.py session checkpoints/09/twin.usda
 simulated value in this stage : 65.0
-authored in                   : ['anon:00000278F4432BE0:twin-session.usda']
+authored in                   : ['anon:0000019AB41FFB60:twin-session.usda']
 session layer contents:
 #usda 1.0
 
 over "World"
 {
-    over "Factory"
+    over "Shopfloor"
     {
         over "Printer_01"
         {

@@ -7,7 +7,7 @@ hide:
 
 ![Chapter 12 illustration](img/12.svg)
 
-In the last chapter we got validated events flowing out of the edge. Now let's bring them onto the stage. When an event for `(print_farm, PRN-01)` arrives, it should reach `/World/Factory/Printer_01`, and we also want to know what happens when the binding is gone.
+In the last chapter we got validated events flowing out of the edge. Now let's bring them onto the stage. When an event for `(print_farm, PRN-01)` arrives, it should reach `/World/Shopfloor/Printer_01`, and we also want to know what happens when the binding is gone.
 
 **You start with:** `checkpoints/12/` (layers of 06) and `contracts/base_11`. **New:** `scripts/live_state.py`, a small OpenUSD client.
 
@@ -59,7 +59,7 @@ Let's send two readings and watch the value change:
     --8<-- "outputs/12_apply.txt"
     ```
 
-**You should see** the value go from 54 to 65 on `/World/Factory/Printer_01`, while the persistent layers stay unchanged (asserted in `validate_examples.py`). The status light is still neutral grey: we'll add color in chapter 14.
+**You should see** the value go from 54 to 65 on `/World/Shopfloor/Printer_01`, while the persistent layers stay unchanged (asserted in `validate_examples.py`). The status light is still neutral grey: we'll add color in chapter 14.
 
 ## Remove the binding mid-stream
 
@@ -89,7 +89,7 @@ The event travels through the key and the index into the session layer. Muting t
 flowchart LR
   B["SSE event<br/>urn:example:source:print_farm · PRN-01"] --> K["key (print_farm, PRN-01)"]
   K --> I["index from composed sourceIds"]
-  I --> P["/World/Factory/Printer_01"]
+  I --> P["/World/Shopfloor/Printer_01"]
   P --> S["session layer<br/>live:chamberTemperature"]:::new
   M["fleet_binding.usda muted"] -. removes key .-> I
   classDef new stroke:#d97706,stroke-width:3px

@@ -13,7 +13,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from pxr import Sdf, Usd, UsdGeom, UsdUtils
+from pxr import Gf, Sdf, Usd, UsdGeom, UsdUtils
 
 HERE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(HERE / "scripts"))
@@ -21,7 +21,7 @@ import twinlib  # noqa: E402
 from live_state import LiveClient  # noqa: E402
 
 CP = HERE / "checkpoints"
-P1, P2 = "/World/Factory/Printer_01", "/World/Factory/Printer_02"
+P1, P2 = "/World/Shopfloor/Printer_01", "/World/Shopfloor/Printer_02"
 results = []
 
 
@@ -30,7 +30,7 @@ def check(name, condition, detail=""):
 
 
 def stage(step, name="twin.usda"):
-    return Usd.Stage.Open(str(CP / f"{step:02d}" / name))
+    return twinlib.open_stage(CP / f"{step:02d}" / name)
 
 
 def serial(s, path=P1):
@@ -91,15 +91,30 @@ def quiet_stderr():
 
 
 # ---- every checkpoint opens and resolves ------------------------------------------
+VENDOR = HERE / "assets" / "vendor"
+
+
+def optional_download(path):
+    """Textures and the room's SimReady furniture are optional downloads (fetch_assets.py)."""
+    path = path.replace("\\", "/")
+    if "/vendor/" not in path:
+        return False
+    package = path.split("/vendor/", 1)[1].split("/", 1)[0]
+    return path.endswith(".png") or not (VENDOR / package).exists()
+
+
 vendor_textures_missing = 0
+furniture_missing = set()
 for folder in sorted(CP.iterdir()):
     for layer_file in sorted(folder.rglob("*.usda")):
-        s = Usd.Stage.Open(str(layer_file))
+        s = twinlib.open_stage(layer_file)  # as the tools open it: without the room
         errors = s.GetCompositionErrors()
-        with quiet_stderr():  # missing optional vendor textures would print one warning each
+        with quiet_stderr():  # missing optional vendor files would print one warning each
             _, _, unresolved = UsdUtils.ComputeAllDependencies(str(layer_file))
-        textures = [u for u in unresolved if "/vendor/" in u.replace("\\", "/") and u.endswith(".png")]
-        vendor_textures_missing = max(vendor_textures_missing, len(textures))
+        textures = [u for u in unresolved if optional_download(u)]
+        vendor_textures_missing = max(vendor_textures_missing, len([u for u in textures if u.endswith(".png")]))
+        furniture_missing |= {u.replace("\\", "/").split("/vendor/", 1)[1].split("/", 1)[0]
+                              for u in textures if not u.endswith(".png")}
         other = [u for u in unresolved if u not in textures]
         rel = layer_file.relative_to(CP).as_posix()
         check(f"opens without composition errors: {rel}", not errors, "; ".join(map(str, errors)))
@@ -123,12 +138,23 @@ check("01 model hierarchy valid (Geometry is not a nested component)",
 # ---- 02 / 03 identity and placement ----------------------------------------------
 s = stage(2, "printer_01.usda")
 check("02 serial on the physical asset", s.GetDefaultPrim().GetAssetInfo()["serialNumber"] == "SN-2026-001")
-s = stage(3, "factory.usda")
+s = stage(3, "shopfloor.usda")
 p = s.GetPrimAtPath(P1)
-check("03 Printer_01 placed at (2, 1, 0)",
-      UsdGeom.Xformable(p).ComputeLocalToWorldTransform(0).ExtractTranslation() == (2, 1, 0))
-check("03 serial reaches the factory through nested references", p.GetAssetInfo()["serialNumber"] == "SN-2026-001")
+m = UsdGeom.Xformable(p).ComputeLocalToWorldTransform(0)
+check("03 Printer_01 placed at (-1.45, 2.4, 0)", Gf.IsClose(m.ExtractTranslation(), Gf.Vec3d(-1.45, 2.4, 0), 1e-6))
+check("03 door (+x of the asset) turned to face the aisle (-y)",
+      Gf.IsClose(m.TransformDir(Gf.Vec3d(1, 0, 0)), Gf.Vec3d(0, -1, 0), 1e-6))
+check("03 serial reaches the shop floor through nested references", p.GetAssetInfo()["serialNumber"] == "SN-2026-001")
 check("03 model hierarchy: Printer_01 is a model", Usd.ModelAPI(p).IsModel())
+env = s.GetPrimAtPath("/World/Shopfloor/Environment")
+check("03 the room is a payload, left unloaded by the tutorial's tools",
+      env.HasAuthoredPayloads() and not env.IsLoaded() and not env.GetChildren())
+with quiet_stderr():  # without the optional furniture, OpenUSD warns once per missing package
+    full = Usd.Stage.Open(str(CP / "03" / "shopfloor.usda"))  # as a viewer opens it: everything loaded
+room_errors = [e for e in full.GetCompositionErrors() if not optional_download(str(e))]
+check("03 loaded, the room composes around the printer",
+      full.GetPrimAtPath("/World/Shopfloor/Environment/Camera_human_eye").IsValid() and not room_errors,
+      "; ".join(map(str, room_errors)))
 
 # ---- 04-06 identities by sublayer --------------------------------------------------
 check("04 fleet identity + serial", ids(stage(4)) == {"print_farm": "PRN-01"}
@@ -138,8 +164,8 @@ check("05 recursive dictionary composition keeps both sourceIds and the serial",
       and serial(stage(5)) == "SN-2026-001")
 check("06 three identities", ids(stage(6)) == {"print_farm": "PRN-01", "erp": "EQ-4711", "maintenance": "M-0815"})
 same = all((CP / "03" / f).read_text(encoding="utf-8") == (CP / "06" / f).read_text(encoding="utf-8")
-           for f in ("printer_type.usda", "printer_01.usda", "factory.usda"))
-check("06 product type, physical asset and factory files untouched since 03", same)
+           for f in ("printer_type.usda", "printer_01.usda", "shopfloor.usda"))
+check("06 product type, physical asset and shop-floor files untouched since 03", same)
 
 # ---- 07 muting, conflict, path dependence -----------------------------------------
 for layer, system in (("fleet_binding.usda", "print_farm"), ("erp_binding.usda", "erp"),
@@ -157,16 +183,16 @@ for layer, system in (("fleet_binding.usda", "print_farm"), ("erp_binding.usda",
 s = stage(7, "twin_conflict.usda")
 check("07 conflict: stronger layer wins the same leaf, other leaves survive",
       ids(s) == {"print_farm": "PRN-99", "erp": "EQ-4711", "maintenance": "M-0815"})
-renamed = Sdf.Layer.CreateAnonymous("renamed_factory.usda")
-renamed.ImportFromString((CP / "07" / "factory.usda").read_text(encoding="utf-8")
+renamed = Sdf.Layer.CreateAnonymous("renamed_shopfloor.usda")
+renamed.ImportFromString((CP / "07" / "shopfloor.usda").read_text(encoding="utf-8")
                          .replace('"Printer_01"', '"Printer_A"')
                          .replace("@./printer_01.usda@", "@" + (CP / "07" / "printer_01.usda").as_posix() + "@"))
 root = Sdf.Layer.CreateAnonymous("moved_twin.usda")
 root.subLayerPaths = [str(CP / "07" / n) for n in
                       ("maintenance_binding.usda", "erp_binding.usda", "fleet_binding.usda")] + [renamed.identifier]
-s = Usd.Stage.Open(root)
+s = twinlib.open_stage(root)
 check("07 scene-level overs are path-dependent: renamed prim loses its identities",
-      not s.GetPrimAtPath("/World/Factory/Printer_A").GetAssetInfo().get("sourceIds")
+      not s.GetPrimAtPath("/World/Shopfloor/Printer_A").GetAssetInfo().get("sourceIds")
       and not s.GetPrimAtPath(P1).IsDefined())
 
 # ---- 08 index ---------------------------------------------------------------------
@@ -176,10 +202,10 @@ check("08 resolve (print_farm, PRN-01)", twinlib.resolve(index, "print_farm", "P
 check("08 unknown ID is unmatched, not guessed", twinlib.resolve(index, "print_farm", "PRN-1") == [] and not problems)
 with Usd.EditContext(s, s.GetSessionLayer()):
     s.OverridePrim(P1 + "/Geometry").SetAssetInfoByKey("sourceIds:print_farm:id", "PRN-01")
-    s.OverridePrim("/World/Factory").SetAssetInfoByKey("sourceIds:print_farm", "PRN-01")  # malformed
+    s.OverridePrim("/World/Shopfloor").SetAssetInfoByKey("sourceIds:print_farm", "PRN-01")  # malformed
 index, problems = twinlib.build_index(s)
 check("08 multiple prims per key", len(twinlib.resolve(index, "print_farm", "PRN-01")) == 2)
-check("08 malformed entry reported", any("/World/Factory:" in p for p in problems), "; ".join(problems))
+check("08 malformed entry reported", any("/World/Shopfloor:" in p for p in problems), "; ".join(problems))
 
 # ---- 09 session layer -------------------------------------------------------------
 s = stage(9)
@@ -319,5 +345,8 @@ for ok, name, detail in results:
 detailed = Sdf.Layer.FindOrOpen(str(HERE / "assets/printer_detailed.usda")).ExportToString()
 print(f"detailed geometry: {'SimReady asset' if 'vendor' in detailed else 'procedural fallback'}"
       + (f" ({vendor_textures_missing} optional vendor textures not downloaded)" if vendor_textures_missing else ""))
+if furniture_missing:
+    print(f"room furniture not downloaded ({len(furniture_missing)} SimReady packages); "
+          "uv run scripts/fetch_assets.py fetches it")
 print(f"{len(results) - len(failed)} / {len(results)} checks passed")
 sys.exit(1 if failed else 0)

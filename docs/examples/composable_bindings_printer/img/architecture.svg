@@ -33,12 +33,12 @@
 <rect x="40" y="350" width="388" height="26" rx="4" fill="#f8fafc" stroke="#b8c6d5"/><text x="52" y="368">erp_binding.usda</text>
 <rect x="40" y="380" width="388" height="26" rx="4" fill="#f8fafc" stroke="#b8c6d5"/><text x="52" y="398">fleet_binding.usda</text>
 <rect x="40" y="410" width="388" height="26" rx="4" fill="#f8fafc" stroke="#b8c6d5"/><text x="52" y="428">planning_view.usda (variant selection)</text>
-<rect x="40" y="440" width="388" height="26" rx="4" fill="#f8fafc" stroke="#64748b"/><text x="52" y="458">factory.usda (placement)</text>
+<rect x="40" y="440" width="388" height="26" rx="4" fill="#f8fafc" stroke="#64748b"/><text x="52" y="458">shopfloor.usda (placement)</text>
 <text x="40" y="488" font-size="11" fill="#62748a">solid boxes = sublayers of one layer stack</text>
 <g stroke="#475569" stroke-width="1.6" fill="none" stroke-dasharray="6 4" marker-end="url(#a)">
 <path d="M640 330 V354"/>
 </g>
-<rect x="502" y="440" width="260" height="30" rx="6" fill="white" stroke="#64748b"/><text x="632" y="460" text-anchor="middle">/World/Factory/Printer_01</text>
+<rect x="502" y="440" width="260" height="30" rx="6" fill="white" stroke="#64748b"/><text x="632" y="460" text-anchor="middle">/World/Shopfloor/Printer_01</text>
 <rect x="520" y="296" width="240" height="32" rx="6" fill="white" stroke="#64748b"/><text x="640" y="317" text-anchor="middle">printer_01.usda · serial</text>
 <rect x="520" y="356" width="240" height="42" rx="6" fill="white" stroke="#64748b"/><text x="640" y="374" text-anchor="middle">printer_type.usda</text><text x="640" y="391" text-anchor="middle" font-size="11">Geometry · StatusLight</text>
 <rect x="790" y="356" width="150" height="42" rx="6" fill="white" stroke="#64748b"/><text x="865" y="374" text-anchor="middle">{representation}</text><text x="865" y="391" text-anchor="middle" font-size="11">detailed · simplified · sim</text>

@@ -1,3 +1,3 @@
 $ uv run scripts/ch08_index.py checkpoints/08/twin.usda
-[Sdf.Path('/World/Factory/Printer_01')]
+[Sdf.Path('/World/Shopfloor/Printer_01')]
 unmatched - no guessing

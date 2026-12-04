@@ -19,12 +19,12 @@ On the OpenUSD side, let's start with the new printer's own file:
 --8<-- "checkpoints/17/printer_02.usda"
 ```
 
-It references **the same** `printer_type.usda`, which is why we kept the type identity-free back in chapter 02. Next, we place it in the factory 2 m further along x, and give each binding layer one more `over`:
+It references **the same** `printer_type.usda`, which is why we kept the type identity-free back in chapter 02. Next, we place it at the second station on the shop floor, 2 m further along x and turned the same way, and give each binding layer one more `over`:
 
-=== "factory.usda"
+=== "shopfloor.usda"
 
     ```usda
-    --8<-- "checkpoints/17/factory.usda"
+    --8<-- "checkpoints/17/shopfloor.usda"
     ```
 
 === "fleet_binding.usda"
@@ -82,7 +82,7 @@ uv run scripts/live_state.py apply checkpoints/17/twin.usda out/ch17_events.json
 | Fleet / ERP | PRN-01 / EQ-4711 | PRN-02 / EQ-4712 |
 | Chamber (simulated) | 65 °C → red, alarm | 42 °C → mostly blue, no alarm |
 
-Let's render the chapter 17 snapshot to see it. Two identical printers, two identities, two lights: `Printer_01` at the back is red (65 °C), `Printer_02` in front is blue (42 °C):
+Let's render the chapter 17 snapshot to see it. Two identical printers, two identities, two lights: `Printer_01` on the left is red (65 °C), `Printer_02` on the right is blue (42 °C):
 
 ![Two identical printers with a red and a blue StatusLight, rendered from the chapter 17 snapshot](img/render_17_two_printers.png)
 
@@ -100,11 +100,11 @@ Same geometry, different entities. `validate_examples.py` asserts identical geom
 
 ## See how it composes
 
-The factory now references two physical assets, and both reference one type:
+The shop floor now references two physical assets, and both reference one type:
 
 ```mermaid
 flowchart TB
-  F["factory.usda"] -. reference .-> P1["printer_01.usda · SN-2026-001"]
+  F["shopfloor.usda"] -. reference .-> P1["printer_01.usda · SN-2026-001"]
   F -. reference .-> P2["printer_02.usda · SN-2026-002"]:::new
   P1 -. reference .-> T["printer_type.usda (one type)"]
   P2 -. reference .-> T

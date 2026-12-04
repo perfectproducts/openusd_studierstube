@@ -97,25 +97,42 @@ def Xform "Printer" (
 '''
 
 
+# Printer stations in the shop-floor scene (assets/shopfloor/): against the back
+# wall, under the extraction ducts. The asset's door faces +x, so -90 deg about z
+# turns it towards the aisle (-y).
+STATION_1 = (-1.45, 2.4)
+STATION_2 = (0.55, 2.4)
+
+
 def placed(name, asset, x, y):
     return f'''        def Xform "{name}" (
             prepend references = @./{asset}@
         )
         {{
             double3 xformOp:translate = ({x}, {y}, 0)
-            uniform token[] xformOpOrder = ["xformOp:translate"]
+            float xformOp:rotateZ = -90
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
         }}
 '''
 
 
-def factory(*printers):
-    body = "\n".join(placed(*p) for p in printers)
+ENVIRONMENT = '''        # The room: a payload, so a stage can be opened without it.
+        def Xform "Environment" (
+            prepend payload = @../../assets/shopfloor/Shopfloor_environment.usda@
+        )
+        {
+        }
+'''
+
+
+def shopfloor(*printers):
+    body = "\n".join([ENVIRONMENT] + [placed(*p) for p in printers])
     return HEADER.format(prim="World") + f'''
 def Xform "World" (
     kind = "assembly"
 )
 {{
-    def Xform "Factory" (
+    def Xform "Shopfloor" (
         kind = "group"
     )
     {{
@@ -145,7 +162,7 @@ def binding_layer(owner, system, entries):
 
 over "World"
 {{
-    over "Factory"
+    over "Shopfloor"
     {{
 {overs}    }}
 }}
@@ -171,7 +188,7 @@ PLANNING_VIEW = '''#usda 1.0
 
 over "World"
 {
-    over "Factory"
+    over "Shopfloor"
     {
         over "Printer_01" (
             variants = {
@@ -244,7 +261,7 @@ def Xform "Printer" (
 }
 '''
 
-LOCAL_FACTORY = HEADER.format(prim="World") + '''
+LOCAL_LAB = HEADER.format(prim="World") + '''
 def Xform "World" (
     kind = "assembly"
 )
@@ -275,22 +292,22 @@ def checkpoints():
     files["printer_01.usda"] = physical_printer("SN-2026-001")
     steps[2] = dict(files)
 
-    files["factory.usda"] = factory(("Printer_01", "printer_01.usda", 2, 1))
+    files["shopfloor.usda"] = shopfloor(("Printer_01", "printer_01.usda", *STATION_1))
     steps[3] = dict(files)
 
     files["fleet_binding.usda"] = binding_layer("the print-farm fleet manager", "print_farm",
                                                 [("Printer_01", "PRN-01")])
-    files["twin.usda"] = twin("fleet_binding.usda", "factory.usda")
+    files["twin.usda"] = twin("fleet_binding.usda", "shopfloor.usda")
     steps[4] = dict(files)
 
     files["erp_binding.usda"] = binding_layer("the ERP system", "erp", [("Printer_01", "EQ-4711")])
-    files["twin.usda"] = twin("erp_binding.usda", "fleet_binding.usda", "factory.usda")
+    files["twin.usda"] = twin("erp_binding.usda", "fleet_binding.usda", "shopfloor.usda")
     steps[5] = dict(files)
 
     files["maintenance_binding.usda"] = binding_layer("the maintenance system", "maintenance",
                                                       [("Printer_01", "M-0815")])
     files["twin.usda"] = twin("maintenance_binding.usda", "erp_binding.usda", "fleet_binding.usda",
-                              "factory.usda")
+                              "shopfloor.usda")
     steps[6] = dict(files)
 
     steps[7] = dict(files, **{"conflict_experiment.usda": CONFLICT, "twin_conflict.usda": TWIN_CONFLICT})
@@ -299,8 +316,8 @@ def checkpoints():
         steps[step] = dict(files)
 
     files["printer_02.usda"] = physical_printer("SN-2026-002")
-    files["factory.usda"] = factory(("Printer_01", "printer_01.usda", 2, 1),
-                                    ("Printer_02", "printer_02.usda", 4, 1))
+    files["shopfloor.usda"] = shopfloor(("Printer_01", "printer_01.usda", *STATION_1),
+                                    ("Printer_02", "printer_02.usda", *STATION_2))
     files["fleet_binding.usda"] = binding_layer("the print-farm fleet manager", "print_farm",
                                                 [("Printer_01", "PRN-01"), ("Printer_02", "PRN-02")])
     files["erp_binding.usda"] = binding_layer("the ERP system", "erp",
@@ -310,10 +327,10 @@ def checkpoints():
     files["printer_type.usda"] = PRINTER_TYPE_VARIANTS
     files["planning_view.usda"] = PLANNING_VIEW
     files["twin.usda"] = twin("maintenance_binding.usda", "erp_binding.usda", "fleet_binding.usda",
-                              "planning_view.usda", "factory.usda")
+                              "planning_view.usda", "shopfloor.usda")
     files["asset_local/printer_01_bindings.usda"] = LOCAL_BINDINGS
     files["asset_local/printer_01_local.usda"] = LOCAL_PRINTER
-    files["asset_local/lab.usda"] = LOCAL_FACTORY
+    files["asset_local/lab.usda"] = LOCAL_LAB
     steps[18] = dict(files)
     return steps
 

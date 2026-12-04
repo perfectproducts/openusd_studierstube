@@ -100,7 +100,7 @@
       }, "tw-layer"));
       stack.lastChild.style.borderLeftColor = o.color;
     });
-    stack.appendChild(el("div", { class: "tw-layer tw-locked", html: "<code>factory.usda</code><small>Spatial context and asset reference (not muted here)</small>" }));
+    stack.appendChild(el("div", { class: "tw-layer tw-locked", html: "<code>shopfloor.usda</code><small>Spatial context and asset reference (not muted here)</small>" }));
     function render() {
       ids.innerHTML = "";
       var sourceIds = {};
@@ -137,7 +137,7 @@
       big.textContent = composed ? temp + " °C" : "—";
       state.textContent = composed ? "live:chamberTemperature composed from the session layer" : "no live state: the session layer has no opinion";
       opinion.textContent = composed
-        ? 'over "World" { over "Factory" { over "Printer_01" {\n    custom float live:chamberTemperature = ' + temp + "\n} } }"
+        ? 'over "World" { over "Shopfloor" { over "Printer_01" {\n    custom float live:chamberTemperature = ' + temp + "\n} } }"
         : "# session layer is empty";
       s.input.disabled = !composed;
     }
@@ -187,7 +187,7 @@
       flow.appendChild(step("Edge", "accepted · CloudEvent <code>subject = " + e.id + "</code>", "tw-good"));
       flow.appendChild(step("Console / dashboard", "shows " + e.value + " for <code>" + e.system + "/" + e.id + "</code>", "tw-good"));
       flow.appendChild(step("OpenUSD client: index lookup <code>(" + e.system + ", " + e.id + ")</code>",
-        bound ? "→ <code>/World/Factory/Printer_01</code>, value written to the session layer"
+        bound ? "→ <code>/World/Shopfloor/Printer_01</code>, value written to the session layer"
               : "→ <b>UNMATCHED</b> (no prim carries this ID). No guess, no fallback.", bound ? "tw-good" : "tw-bad"));
       light.setLight(null);   // no view.json yet: the light stays neutral until chapter 14
     }
@@ -309,7 +309,7 @@
       sel.textContent = 'over "Printer_01" (\n    variants = { string representation = "' + names[choice] + '" }\n)';
     }
     var stable = el("div", { class: "tw-ids" }, ["serial SN-2026-001", "print_farm / PRN-01 · erp / EQ-4711 · maintenance / M-0815",
-      "StatusLight at the same path", "live:chamberTemperature = 65 °C (session)", "placed at (2, 1, 0) m"].map(function (t) {
+      "StatusLight at the same path", "live:chamberTemperature = 65 °C (session)", "placed at (-1.45, 2.4, 0) m"].map(function (t) {
       return el("div", { text: "✓ " + t });
     }));
     root.appendChild(card("Switch the representation", [

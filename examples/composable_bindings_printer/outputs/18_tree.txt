@@ -1,6 +1,7 @@
 $ uv run scripts/inspect_bindings.py checkpoints/18/twin.usda --tree 4
 Xform World  kind=assembly
-    Xform Factory  kind=group
+    Xform Shopfloor  kind=group
+        Xform Environment  (payload, not loaded)
         Xform Printer_01  kind=component  serialNumber=SN-2026-001  sourceIds.erp.id=EQ-4711  sourceIds.maintenance.id=M-0815  sourceIds.print_farm.id=PRN-01  {representation=simplified}
             Xform Geometry
             Sphere StatusLight
