@@ -1,0 +1,83 @@
+#usda 1.0
+(
+    defaultPrim = "Spool"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Spool" (
+    variants = {
+        string detail = "detailed"
+        string filamentColor = "petrol"
+    }
+    variantSets = ["filamentColor", "detail"]
+)
+{
+    variantSet "filamentColor" = {
+        "green" {
+            over "_materials"
+            {
+                over "Filament"
+                {
+                    over "Principled_BSDF"
+                    {
+                        color3f inputs:diffuseColor = (0.1, 0.43, 0.12)
+                    }
+                }
+            }
+
+        }
+        "ivory" {
+            over "_materials"
+            {
+                over "Filament"
+                {
+                    over "Principled_BSDF"
+                    {
+                        color3f inputs:diffuseColor = (0.78, 0.76, 0.62)
+                    }
+                }
+            }
+
+        }
+        "orange" {
+            over "_materials"
+            {
+                over "Filament"
+                {
+                    over "Principled_BSDF"
+                    {
+                        color3f inputs:diffuseColor = (0.85, 0.21, 0.035)
+                    }
+                }
+            }
+
+        }
+        "petrol" {
+            over "_materials"
+            {
+                over "Filament"
+                {
+                    over "Principled_BSDF"
+                    {
+                        color3f inputs:diffuseColor = (0.035, 0.22, 0.32)
+                    }
+                }
+            }
+
+        }
+    }
+    variantSet "detail" = {
+        "detailed" (
+            prepend references = @detailed.usdc@
+        ) {
+
+        }
+        "lightweight" (
+            prepend references = @lightweight.usdc@
+        ) {
+
+        }
+    }
+}
+

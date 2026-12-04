@@ -1,0 +1,1068 @@
+#usda 1.0
+(
+    defaultPrim = "Shopfloor"
+    subLayers = [
+        @Shopfloor_floor_ready.usdc@
+    ]
+)
+
+over "Shopfloor" (
+    variants = {
+        string furniture = "simready"
+    }
+    prepend variantSets = "furniture"
+)
+{
+    def "SimReadyFurniture"
+    {
+        def Xform "PrepTable_A"
+        {
+            float xformOp:rotateZ = 90
+            float3 xformOp:scale = (1.11764, 1.11764, 1.11764)
+            double3 xformOp:translate = (-4.15, -1.55, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+
+            def Xform "Asset" (
+                prepend references = @../vendor/table_metal_stainless_a03/simready_usd/sm_table_metal_stainless_a03_01.usd@
+                variants = {
+                    string MuJoCo = "Disabled"
+                    string Newton = "Disabled"
+                    string PhysX = "Disabled"
+                }
+            )
+            {
+                double3 xformOp:translate:groundOffset = (0, 0, 0.7947681546)
+                uniform token[] xformOpOrder = ["xformOp:translate:groundOffset"]
+
+                over "Geometry"
+                {
+                    over "sm_table_metal_stainless_a03_obj_00" (
+                        instanceable = false
+                    )
+                    {
+                        over "VisualMaterials"
+                        {
+                            over "opaque__plastic__black_a"
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                            }
+
+                            over "opaque__metal__steel_a"
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        def Xform "PrepTable_B"
+        {
+            float xformOp:rotateZ = 90
+            float3 xformOp:scale = (1.11764, 1.11764, 1.11764)
+            double3 xformOp:translate = (-4.15, 0.55, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+
+            def Xform "Asset" (
+                prepend references = @../vendor/table_metal_stainless_a03/simready_usd/sm_table_metal_stainless_a03_01.usd@
+                variants = {
+                    string MuJoCo = "Disabled"
+                    string Newton = "Disabled"
+                    string PhysX = "Disabled"
+                }
+            )
+            {
+                double3 xformOp:translate:groundOffset = (0, 0, 0.7947681546)
+                uniform token[] xformOpOrder = ["xformOp:translate:groundOffset"]
+
+                over "Geometry"
+                {
+                    over "sm_table_metal_stainless_a03_obj_00" (
+                        instanceable = false
+                    )
+                    {
+                        over "VisualMaterials"
+                        {
+                            over "opaque__plastic__black_a"
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                            }
+
+                            over "opaque__metal__steel_a"
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        def Xform "InspectionTable"
+        {
+            float xformOp:rotateZ = 0
+            float3 xformOp:scale = (1.11764, 1.11764, 1.11764)
+            double3 xformOp:translate = (3.15, 3.2, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+
+            def Xform "Asset" (
+                prepend references = @../vendor/table_metal_stainless_a03/simready_usd/sm_table_metal_stainless_a03_01.usd@
+                variants = {
+                    string MuJoCo = "Disabled"
+                    string Newton = "Disabled"
+                    string PhysX = "Disabled"
+                }
+            )
+            {
+                double3 xformOp:translate:groundOffset = (0, 0, 0.7947681546)
+                uniform token[] xformOpOrder = ["xformOp:translate:groundOffset"]
+
+                over "Geometry"
+                {
+                    over "sm_table_metal_stainless_a03_obj_00" (
+                        instanceable = false
+                    )
+                    {
+                        over "VisualMaterials"
+                        {
+                            over "opaque__plastic__black_a"
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                            }
+
+                            over "opaque__metal__steel_a"
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        def Xform "StorageShelf"
+        {
+            float xformOp:rotateZ = 0
+            float3 xformOp:scale = (0.8667836, 0.8667836, 0.8667836)
+            double3 xformOp:translate = (4.2, 0.85, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+
+            def Xform "Asset" (
+                prepend references = @../vendor/storage_shelf_basic_a01/simready_usd/sm_storage_shelf_basic_a01_01.usd@
+                variants = {
+                    string MuJoCo = "Disabled"
+                    string Newton = "Disabled"
+                    string PhysX = "Disabled"
+                }
+            )
+            {
+                double3 xformOp:translate:groundOffset = (0, 0, -0.002630050992593169)
+                uniform token[] xformOpOrder = ["xformOp:translate:groundOffset"]
+
+                over "Geometry"
+                {
+                    over "body_01_obj_00" (
+                        instanceable = false
+                    )
+                    {
+                        over "VisualMaterials"
+                        {
+                            over "m_opaque__metal__black_a01"
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        def Xform "MechanicToolCart"
+        {
+            float xformOp:rotateZ = 90
+            float3 xformOp:scale = (1.256638, 1.256638, 1.256638)
+            double3 xformOp:translate = (3.15, -1.25, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+
+            def Xform "Asset" (
+                prepend references = @../vendor/equipment_mechanic_tool_cart_g01/simready_usd/sm_equipment_mechanic_tool_cart_g01_01.usd@
+                variants = {
+                    string MuJoCo = "Disabled"
+                    string Newton = "Disabled"
+                    string PhysX = "Disabled"
+                }
+            )
+            {
+                double3 xformOp:translate:groundOffset = (0, 0, -0.0005142409326411822)
+                uniform token[] xformOpOrder = ["xformOp:translate:groundOffset"]
+
+                over "Geometry"
+                {
+                    over "wheel_04_obj_00" (
+                        instanceable = false
+                    )
+                    {
+                        over "VisualMaterials"
+                        {
+                            over "m_opaque__plastic__glossy_black_a01"
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                            }
+                        }
+                    }
+
+                    over "wheel_01_obj_00" (
+                        instanceable = false
+                    )
+                    {
+                        over "VisualMaterials"
+                        {
+                            over "m_opaque__plastic__glossy_black_a01"
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                            }
+                        }
+                    }
+
+                    over "wh_04_obj_00" (
+                        instanceable = false
+                    )
+                    {
+                        over "VisualMaterials"
+                        {
+                            over "m_opaque__metal__aluminiumClean_a01"
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                            }
+                        }
+                    }
+
+                    over "wh_03_obj_00" (
+                        instanceable = false
+                    )
+                    {
+                        over "VisualMaterials"
+                        {
+                            over "m_opaque__metal__aluminiumClean_a01"
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                            }
+                        }
+                    }
+
+                    over "frame_01_obj_00" (
+                        instanceable = false
+                    )
+                    {
+                        over "VisualMaterials"
+                        {
+                            over "m_opaque__metal__aluminiumClean_a01"
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                            }
+
+                            over "m_opaque__plastic__green_a01"
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                            }
+
+                            over "m_opaque__metal__painted_gray_a01"
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                            }
+                        }
+                    }
+
+                    over "drawer_01_obj_00" (
+                        instanceable = false
+                    )
+                    {
+                        over "VisualMaterials"
+                        {
+                            over "m_opaque__metal__aluminiumClean_a01"
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                            }
+                        }
+                    }
+
+                    over "wheel_02_obj_00" (
+                        instanceable = false
+                    )
+                    {
+                        over "VisualMaterials"
+                        {
+                            over "m_opaque__plastic__glossy_black_a01"
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                            }
+                        }
+                    }
+
+                    over "drawer_02_obj_00" (
+                        instanceable = false
+                    )
+                    {
+                        over "VisualMaterials"
+                        {
+                            over "m_opaque__metal__aluminiumClean_a01"
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                            }
+                        }
+                    }
+
+                    over "wheel_03_obj_00" (
+                        instanceable = false
+                    )
+                    {
+                        over "VisualMaterials"
+                        {
+                            over "m_opaque__plastic__glossy_black_a01"
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        def Xform "WheeledTrashBin"
+        {
+            float xformOp:rotateZ = 0
+            float3 xformOp:scale = (0.8695188, 0.8695188, 0.8695188)
+            double3 xformOp:translate = (-3.65, 2.6, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ", "xformOp:scale"]
+
+            def Xform "Asset" (
+                prepend references = @../vendor/wasteManagement_trashBin_wheeled_a01/simready_usd/sm_wasteManagement_trashBin_wheeled_a01_01.usd@
+                variants = {
+                    string MuJoCo = "Disabled"
+                    string Newton = "Disabled"
+                    string PhysX = "Disabled"
+                }
+            )
+            {
+                double3 xformOp:translate:groundOffset = (0, 0, -0.00011167675133345878)
+                uniform token[] xformOpOrder = ["xformOp:translate:groundOffset"]
+
+                over "Geometry"
+                {
+                    over "lid_01_obj_00" (
+                        instanceable = false
+                    )
+                    {
+                        over "VisualMaterials"
+                        {
+                            over "m_opaque__metal__glossy_a01"
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                            }
+
+                            over "m_opaque__plastic__black_a01"
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                            }
+                        }
+                    }
+
+                    over "wheels_01_obj_00" (
+                        instanceable = false
+                    )
+                    {
+                        over "VisualMaterials"
+                        {
+                            over "m_opaque__metal__glossy_a01"
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                            }
+
+                            over "m_opaque__plastic__glossy_black_a01"
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                            }
+                        }
+                    }
+
+                    over "body_01_obj_00" (
+                        instanceable = false
+                    )
+                    {
+                        over "VisualMaterials"
+                        {
+                            over "m_opaque__plastic__black_a01"
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                            }
+
+                            over "m_opaque__plastic__glossy_black_a01"
+                            {
+                                token outputs:mdl:surface = None
+                                token outputs:mdl:surface.connect = None
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    def "FilamentSpools"
+    {
+        def Xform "SpoolPetrol" (
+            prepend references = @FilamentSpool/FilamentSpool.usda@
+            variants = {
+                string filamentColor = "petrol"
+            }
+        )
+        {
+            float xformOp:rotateX = 90
+            double3 xformOp:translate = (-4.15, 0.42, 1.051)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateX"]
+        }
+
+        def Xform "SpoolOrange" (
+            prepend references = @FilamentSpool/FilamentSpool.usda@
+            variants = {
+                string filamentColor = "orange"
+            }
+        )
+        {
+            float xformOp:rotateX = 90
+            double3 xformOp:translate = (-4.15, 0.75, 1.051)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateX"]
+        }
+
+        def Xform "SpoolIvory" (
+            prepend references = @FilamentSpool/FilamentSpool.usda@
+            variants = {
+                string filamentColor = "ivory"
+            }
+        )
+        {
+            float xformOp:rotateX = 90
+            double3 xformOp:translate = (-4.15, 1.08, 1.051)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateX"]
+        }
+
+        def Xform "SpareSpoolA" (
+            prepend references = @FilamentSpool/FilamentSpool.usda@
+            variants = {
+                string filamentColor = "petrol"
+            }
+        )
+        {
+            float xformOp:rotateX = 0
+            double3 xformOp:translate = (3.35, 1.3, 0.034)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateX"]
+        }
+
+        def Xform "SpareSpoolB" (
+            prepend references = @FilamentSpool/FilamentSpool.usda@
+            variants = {
+                string filamentColor = "orange"
+            }
+        )
+        {
+            float xformOp:rotateX = 0
+            double3 xformOp:translate = (3.35, 1.3, 0.101)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateX"]
+        }
+    }
+    variantSet "furniture" = {
+        "fallback" {
+            over "Storage_tote" (
+                active = true
+            )
+            {
+            }
+
+            over "Consumables_bin_003" (
+                active = true
+            )
+            {
+            }
+
+            over "Trolley_shelf_001" (
+                active = true
+            )
+            {
+            }
+
+            over "Consumables_bin" (
+                active = true
+            )
+            {
+            }
+
+            over "Drawer_002" (
+                active = true
+            )
+            {
+            }
+
+            over "Storage_rack_shelf_002" (
+                active = true
+            )
+            {
+            }
+
+            over "Birch_bench_top_001" (
+                active = true
+            )
+            {
+            }
+
+            over "Inspection_worktop" (
+                active = true
+            )
+            {
+            }
+
+            over "Rack_upright_003" (
+                active = true
+            )
+            {
+            }
+
+            over "Drawer_handle_005" (
+                active = true
+            )
+            {
+            }
+
+            over "Rack_upright" (
+                active = true
+            )
+            {
+            }
+
+            over "Rack_upright_001" (
+                active = true
+            )
+            {
+            }
+
+            over "Work_tray" (
+                active = true
+            )
+            {
+            }
+
+            over "Birch_bench_top" (
+                active = true
+            )
+            {
+            }
+
+            over "Prep_cabinet_001" (
+                active = true
+            )
+            {
+            }
+
+            over "Drawer_handle_001" (
+                active = true
+            )
+            {
+            }
+
+            over "Trolley_upright_002" (
+                active = true
+            )
+            {
+            }
+
+            over "Storage_tote_001" (
+                active = true
+            )
+            {
+            }
+
+            over "Trolley_upright_003" (
+                active = true
+            )
+            {
+            }
+
+            over "Drawer_004" (
+                active = true
+            )
+            {
+            }
+
+            over "Drawer_handle" (
+                active = true
+            )
+            {
+            }
+
+            over "Prep_cabinet" (
+                active = true
+            )
+            {
+            }
+
+            over "Consumables_bin_005" (
+                active = true
+            )
+            {
+            }
+
+            over "Caster_wheel_003" (
+                active = true
+            )
+            {
+            }
+
+            over "Push_handle" (
+                active = true
+            )
+            {
+            }
+
+            over "Trolley_shelf" (
+                active = true
+            )
+            {
+            }
+
+            over "Consumables_bin_002" (
+                active = true
+            )
+            {
+            }
+
+            over "Storage_rack_shelf_003" (
+                active = true
+            )
+            {
+            }
+
+            over "Drawer_003" (
+                active = true
+            )
+            {
+            }
+
+            over "Storage_rack_shelf_001" (
+                active = true
+            )
+            {
+            }
+
+            over "Trolley_upright_001" (
+                active = true
+            )
+            {
+            }
+
+            over "Drawer_handle_003" (
+                active = true
+            )
+            {
+            }
+
+            over "Inspection_bench" (
+                active = true
+            )
+            {
+            }
+
+            over "Rack_upright_002" (
+                active = true
+            )
+            {
+            }
+
+            over "Consumables_bin_001" (
+                active = true
+            )
+            {
+            }
+
+            over "Drawer_005" (
+                active = true
+            )
+            {
+            }
+
+            over "Trolley_upright" (
+                active = true
+            )
+            {
+            }
+
+            over "Drawer_handle_002" (
+                active = true
+            )
+            {
+            }
+
+            over "Storage_rack_shelf" (
+                active = true
+            )
+            {
+            }
+
+            over "Caster_wheel" (
+                active = true
+            )
+            {
+            }
+
+            over "Consumables_bin_004" (
+                active = true
+            )
+            {
+            }
+
+            over "Drawer_001" (
+                active = true
+            )
+            {
+            }
+
+            over "Caster_wheel_001" (
+                active = true
+            )
+            {
+            }
+
+            over "Drawer_handle_004" (
+                active = true
+            )
+            {
+            }
+
+            over "Drawer" (
+                active = true
+            )
+            {
+            }
+
+            over "Caster_wheel_002" (
+                active = true
+            )
+            {
+            }
+
+            over "SimReadyFurniture" (
+                active = false
+            )
+            {
+            }
+
+        }
+        "simready" {
+            over "Storage_tote" (
+                active = false
+            )
+            {
+            }
+
+            over "Consumables_bin_003" (
+                active = false
+            )
+            {
+            }
+
+            over "Trolley_shelf_001" (
+                active = false
+            )
+            {
+            }
+
+            over "Consumables_bin" (
+                active = false
+            )
+            {
+            }
+
+            over "Drawer_002" (
+                active = false
+            )
+            {
+            }
+
+            over "Storage_rack_shelf_002" (
+                active = false
+            )
+            {
+            }
+
+            over "Birch_bench_top_001" (
+                active = false
+            )
+            {
+            }
+
+            over "Inspection_worktop" (
+                active = false
+            )
+            {
+            }
+
+            over "Rack_upright_003" (
+                active = false
+            )
+            {
+            }
+
+            over "Drawer_handle_005" (
+                active = false
+            )
+            {
+            }
+
+            over "Rack_upright" (
+                active = false
+            )
+            {
+            }
+
+            over "Rack_upright_001" (
+                active = false
+            )
+            {
+            }
+
+            over "Work_tray" (
+                active = false
+            )
+            {
+            }
+
+            over "Birch_bench_top" (
+                active = false
+            )
+            {
+            }
+
+            over "Prep_cabinet_001" (
+                active = false
+            )
+            {
+            }
+
+            over "Drawer_handle_001" (
+                active = false
+            )
+            {
+            }
+
+            over "Trolley_upright_002" (
+                active = false
+            )
+            {
+            }
+
+            over "Storage_tote_001" (
+                active = false
+            )
+            {
+            }
+
+            over "Trolley_upright_003" (
+                active = false
+            )
+            {
+            }
+
+            over "Drawer_004" (
+                active = false
+            )
+            {
+            }
+
+            over "Drawer_handle" (
+                active = false
+            )
+            {
+            }
+
+            over "Prep_cabinet" (
+                active = false
+            )
+            {
+            }
+
+            over "Consumables_bin_005" (
+                active = false
+            )
+            {
+            }
+
+            over "Caster_wheel_003" (
+                active = false
+            )
+            {
+            }
+
+            over "Push_handle" (
+                active = false
+            )
+            {
+            }
+
+            over "Trolley_shelf" (
+                active = false
+            )
+            {
+            }
+
+            over "Consumables_bin_002" (
+                active = false
+            )
+            {
+            }
+
+            over "Storage_rack_shelf_003" (
+                active = false
+            )
+            {
+            }
+
+            over "Drawer_003" (
+                active = false
+            )
+            {
+            }
+
+            over "Storage_rack_shelf_001" (
+                active = false
+            )
+            {
+            }
+
+            over "Trolley_upright_001" (
+                active = false
+            )
+            {
+            }
+
+            over "Drawer_handle_003" (
+                active = false
+            )
+            {
+            }
+
+            over "Inspection_bench" (
+                active = false
+            )
+            {
+            }
+
+            over "Rack_upright_002" (
+                active = false
+            )
+            {
+            }
+
+            over "Consumables_bin_001" (
+                active = false
+            )
+            {
+            }
+
+            over "Drawer_005" (
+                active = false
+            )
+            {
+            }
+
+            over "Trolley_upright" (
+                active = false
+            )
+            {
+            }
+
+            over "Drawer_handle_002" (
+                active = false
+            )
+            {
+            }
+
+            over "Storage_rack_shelf" (
+                active = false
+            )
+            {
+            }
+
+            over "Caster_wheel" (
+                active = false
+            )
+            {
+            }
+
+            over "Consumables_bin_004" (
+                active = false
+            )
+            {
+            }
+
+            over "Drawer_001" (
+                active = false
+            )
+            {
+            }
+
+            over "Caster_wheel_001" (
+                active = false
+            )
+            {
+            }
+
+            over "Drawer_handle_004" (
+                active = false
+            )
+            {
+            }
+
+            over "Drawer" (
+                active = false
+            )
+            {
+            }
+
+            over "Caster_wheel_002" (
+                active = false
+            )
+            {
+            }
+
+            over "SimReadyFurniture" (
+                active = true
+            )
+            {
+            }
+
+        }
+    }
+}
+
