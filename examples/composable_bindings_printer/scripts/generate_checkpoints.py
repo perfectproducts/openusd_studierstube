@@ -183,7 +183,7 @@ def twin(*layers):
 
 PLANNING_VIEW = '''#usda 1.0
 (
-    doc = "Planning application: show printers as simplified envelopes. Selection only; no geometry."
+    doc = "Planning application: show printers in their simplified (procedural) form. Selection only; no geometry."
 )
 
 over "World"

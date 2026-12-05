@@ -92,7 +92,7 @@ flowchart TB
 
 ## Where we are
 
-Our printer now shows its chamber temperature as a color, driven by a view configuration that knows only source identities. That completes Part 2: from a native record to a colored light on the right prim. Now that the whole path works, let's start extending it by composition, beginning with a second measurement in the next chapter.
+Our printer now shows its chamber temperature as a color, driven by a view configuration that knows only source identities. That completes the path from a native record to a colored light on the right prim. To close Part 2, let's add two more consumers of the same events, a [dashboard and a historian](consumers.md), and check that all three agree. After that, Part 3 extends the twin by composition, beginning with a second measurement in [chapter 15](15-additional-measurement.md).
 
 !!! question "Discussion"
     A color-blind operator, a night-shift dashboard and a VR walkthrough want different palettes. Which file changes for each, and which stays shared?

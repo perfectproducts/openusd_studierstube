@@ -1,0 +1,2 @@
+$ uv run scripts/historian.py record out/shift_events.jsonl
+recorded 146 new readings from 146 events; 146 readings in historian.sqlite

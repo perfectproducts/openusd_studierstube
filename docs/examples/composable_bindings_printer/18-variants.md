@@ -24,6 +24,7 @@ A few rules we followed here:
 * The original `Geometry` reference moved **into** the `detailed` variant. No `Geometry` spec is left outside the variant set (`validate_examples.py` checks the layer). A local opinion outside the variants would be stronger than any variant and would quietly win.
 * `StatusLight` stays **outside** the variant set, with the same transform as in chapter 01. Identity and bindings live on the physical asset and the binding layers, placement lives in the shop-floor layer. None of them is affected by the switch.
 * All three representations share one frame: Z-up, meters, origin on the floor, 1.0 × 1.0 × 1.65 m.
+* `simplified` reuses the **procedural printer** (`assets/procedural_printer.usda`), the box-built stand-in from [setup](setup.md): a few boxes for cabinet, chamber, lid and gantry instead of the SimReady asset's detailed meshes and materials. That is enough for a planning view, which cares about footprint and height. Without the SimReady download, `detailed` falls back to the same procedural printer, so the two look alike until you run `scripts/fetch_assets.py`.
 * `simulation` is labeled honestly: [`printer_simulation.usda`](#the-representation-assets) is a **collision proxy**, two boxes with `PhysicsCollisionAPI`, no rigid body, mass or joints, and not run in a physics engine. (The SimReady asset itself also ships physics variants, which are a separate matter.)
 * One set with mutually exclusive choices is deliberate here. If level of detail and physics became independent, use two variant sets instead.
 
@@ -43,7 +44,7 @@ Let's switch between the three representations of `Printer_01`. The images are r
 
 ![Detailed representation: the SimReady printer](img/render_18_detailed.png)
 
-![Simplified representation: a box with the same footprint and height](img/render_18_simplified.png)
+![Simplified representation: the procedural printer, built from boxes with the same footprint and height](img/render_18_simplified.png)
 
 ![Simulation representation: the green collision proxy](img/render_18_simulation.png)
 
@@ -103,7 +104,7 @@ flowchart TB
   S["session layer<br/>runtime selection"] --> R
   F -. reference .-> P["printer_01.usda"] -. reference .-> T["printer_type.usda<br/>{representation}"]:::new
   T -- detailed --> D["printer_detailed.usda"]
-  T -- simplified --> SI["printer_simplified.usda"]
+  T -- simplified --> SI["printer_simplified.usda<br/>→ procedural_printer.usda"]
   T -- simulation --> SM["printer_simulation.usda"]
   classDef new stroke:#2563eb,stroke-width:3px
 ```
@@ -140,12 +141,16 @@ Trade-off: the binding now travels, but each integration must write into an asse
 
 ## The representation assets
 
-For reference, here are the two new representation assets:
+For reference, here are the two new representation assets, and the procedural printer that `simplified` references:
 
-??? note "assets/printer_simplified.usda and assets/printer_simulation.usda"
+??? note "assets/printer_simplified.usda, assets/procedural_printer.usda and assets/printer_simulation.usda"
 
     ```usda
     --8<-- "assets/printer_simplified.usda"
+    ```
+
+    ```usda
+    --8<-- "assets/procedural_printer.usda"
     ```
 
     ```usda

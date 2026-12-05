@@ -4,10 +4,12 @@ Nothing here knows a particular printer, prim path or source system: identities
 are always read from the composed stage, and events are always decoded from the
 public CloudEvents envelope that the composable-bindings reference sample emits.
 """
-from datetime import datetime
 from pxr import Sdf, Usd
 
-SOURCE_PREFIX = "urn:example:source:"  # reference sample v0.3.0, service.py
+# Decoding public events needs no OpenUSD; it lives in eventlib, which the
+# dashboard and the historian share. Re-exported here for the OpenUSD client.
+from eventlib import SOURCE_PREFIX, decode_event, gradient_color, iso_time  # noqa: F401
+
 LIVE_NAMESPACE = "live:"              # teaching convention of this tutorial
 ENVIRONMENT = "Environment"           # teaching convention: the room, brought in as a payload
 
@@ -59,6 +61,8 @@ def build_index(stage):
             if not isinstance(source_id, str) or not source_id:
                 problems.append(f"{prim.GetPath()}: sourceIds.{system} has no string id")
                 continue
+            # setdefault returns the list stored under the key, creating an empty one
+            # for a key seen for the first time; append adds this prim's path to it
             index.setdefault((system, source_id), []).append(prim.GetPath())
     return index, problems
 # --8<-- [end:build_index]
@@ -76,45 +80,6 @@ def layer_by_name(stage, name):
         if identifier.replace("\\", "/").split("/")[-1] == name:
             return identifier
     raise KeyError(f"No layer named {name} in this stage")
-
-
-# --------------------------------------------------------------------------
-# Chapter 12: decode the reference sample's public event
-# --------------------------------------------------------------------------
-def _attributes(items):
-    return {a["key"]: a["value"]["stringValue"] for a in items}
-
-
-def decode_event(event):
-    """Return (system, source_id, time, {metric: (value, unit)}, {metric: alarm}).
-
-    Mirrors the envelope documented by the reference sample: CloudEvents
-    ``source`` = urn:example:source:<system>, ``subject`` = source-issued ID,
-    data = one OTLP-shaped resource whose gauges carry the values. Alarm gauges
-    (``<metric>.alarm`` with attribute kind=condition) are decided by the edge;
-    this client never evaluates thresholds itself.
-    """
-    if event.get("specversion") != "1.0":
-        raise ValueError("Not a CloudEvents 1.0 envelope")
-    source = event["source"]
-    if not source.startswith(SOURCE_PREFIX):
-        raise ValueError(f"Unexpected event source {source!r}")
-    system, source_id = source[len(SOURCE_PREFIX):], event["subject"]
-    (resource,) = event["data"]["resourceMetrics"]
-    identity = _attributes(resource["resource"]["attributes"])
-    if (identity.get("source.name"), identity.get("source.id")) != (system, source_id):
-        raise ValueError("Envelope and resource identity disagree")
-    values, alarms = {}, {}
-    for scope in resource["scopeMetrics"]:
-        for metric in scope["metrics"]:
-            (point,) = metric["gauge"]["dataPoints"]
-            attributes = _attributes(point.get("attributes", []))
-            value = None if point.get("flags", 0) & 1 else point.get("asDouble")
-            if attributes.get("kind") == "condition":
-                alarms[attributes["metric"]] = None if value is None else bool(value)
-            else:
-                values[metric["name"]] = (value, metric["unit"])
-    return system, source_id, event["time"], values, alarms
 
 
 def attribute_name(metric):
@@ -160,16 +125,6 @@ def presentation_layer(stage):
     return layer
 
 
-def gradient_color(value, spec):
-    """view.json display_color with mode=gradient: linear RGB, clamped to the range."""
-    colors = spec["colors"]
-    if value is None:
-        return tuple(colors["unknown"])
-    low, high = spec["range"]
-    fraction = max(0.0, min(1.0, (value - low) / (high - low)))
-    return tuple(a + fraction * (b - a) for a, b in zip(colors["low"], colors["high"]))
-
-
 def set_status_color(stage, path, rgb, target="StatusLight"):
     """Author displayColor on <bound prim>/StatusLight in the presentation layer."""
     light = stage.GetPrimAtPath(path).GetChild(target)
@@ -178,7 +133,3 @@ def set_status_color(stage, path, rgb, target="StatusLight"):
     with Usd.EditContext(stage, presentation_layer(stage)):
         light.GetAttribute("primvars:displayColor").Set([tuple(float(c) for c in rgb)])
     return light.GetPath()
-
-
-def iso_time(value):
-    return datetime.fromisoformat(value.replace("Z", "+00:00"))

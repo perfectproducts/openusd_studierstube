@@ -17,6 +17,7 @@ import make_events
 HERE = Path(__file__).resolve().parent.parent
 OUT = HERE / "outputs"
 WORK = HERE / "out"
+IMG = HERE.parent.parent / "docs" / "examples" / "composable_bindings_printer" / "img"
 PY = [sys.executable]
 
 
@@ -31,6 +32,21 @@ def run(args, stdin=None):
 
 def save(name, command, text):
     (OUT / f"{name}.txt").write_text(f"$ {command}\n{text.rstrip()}\n", newline="\n", encoding="utf-8")
+
+
+def screenshot(page, target, size="1080,262"):
+    """Picture of an HTML page with a headless Edge or Chrome, if one is installed."""
+    browsers = [r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+                r"C:\Program Files\Google\Chrome\Application\chrome.exe", "google-chrome", "chromium", "msedge"]
+    for browser in browsers:
+        try:
+            subprocess.run([browser, "--headless=new", "--disable-gpu", "--hide-scrollbars", f"--window-size={size}",
+                            f"--screenshot={target}", page.resolve().as_uri()], check=True, capture_output=True, timeout=60)
+            print("wrote", target)
+            return
+        except (OSError, subprocess.SubprocessError):
+            continue
+    print(f"skipped {target.name}: no headless Edge or Chrome found")
 
 
 def cmd(name, *args):
@@ -100,6 +116,21 @@ def main():
     cmd("17_inspect", "scripts/inspect_bindings.py", "checkpoints/17/twin.usda")
     cmd("17_apply", "scripts/live_state.py", "apply", "checkpoints/17/twin.usda", "out/ch17_events.jsonl",
         "--view", "contracts/base_17/view.json", "--snapshot", "out/ch17_snapshot")
+
+    # the two extra consumers (dashboard, historian) and the OpenUSD client, all on one simulated shift
+    run(["scripts/make_events.py", "shift"])
+    (WORK / "historian.sqlite").unlink(missing_ok=True)
+    cmd("consumers_record", "scripts/historian.py", "record", "out/shift_events.jsonl")
+    cmd("consumers_record_again", "scripts/historian.py", "record", "out/shift_events.jsonl")
+    cmd("consumers_at", "scripts/historian.py", "at", "print_farm", "PRN-01", "printer.chamberTemperature",
+        "2026-11-26T14:32:00Z")
+    cmd("consumers_range", "scripts/historian.py", "range", "print_farm", "PRN-01", "printer.chamberTemperature",
+        "2026-11-26T13:50:00Z", "2026-11-26T15:00:00Z")
+    cmd("consumers_dashboard", "scripts/dashboard.py", "render", "out/shift_events.jsonl",
+        "--view", "contracts/base_17/view.json", "--until", make_events.SHIFT_MOMENT)
+    cmd("consumers_apply", "scripts/live_state.py", "apply", "checkpoints/17/twin.usda", f"out/{make_events.SHIFT_MOMENT_FILE}",
+        "--view", "contracts/base_17/view.json", "--snapshot", "out/shift_snapshot")
+    screenshot(WORK / "dashboard.html", IMG / "dashboard_1430.png")
 
     cmd("18_tree", "scripts/inspect_bindings.py", "checkpoints/18/twin.usda", "--tree", "4")
     cmd("18_variants", "scripts/variant_demo.py", "checkpoints/18/twin.usda")

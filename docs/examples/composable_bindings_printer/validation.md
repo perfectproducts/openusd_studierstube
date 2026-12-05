@@ -9,7 +9,7 @@ What was run for this tutorial, what passed, and what was **not** tested. Date: 
 
 ## OpenUSD checkpoints: run, passing
 
-`uv run scripts/validate_examples.py` → **297 / 297 checks passed**, both with the procedural fallback and with the SimReady asset (OpenUSD layers + MDL, textures not downloaded).
+`uv run scripts/validate_examples.py` → **305 / 305 checks passed**, both with the procedural fallback and with the SimReady asset (OpenUSD layers + MDL, textures not downloaded).
 
 ??? example "Full output (SimReady asset)"
 

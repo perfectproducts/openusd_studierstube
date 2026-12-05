@@ -3,20 +3,15 @@
     defaultPrim = "Geometry"
     metersPerUnit = 1
     upAxis = "Z"
-    doc = """Simplified printer representation for planning views: one box with the
-printer's outer dimensions (1.0 x 1.0 x 1.65 m), same frame as the detailed geometry
-(Z-up, meters, origin on the floor at the footprint centre)."""
+    doc = """Simplified printer representation for planning views: the procedural printer
+(assets/procedural_printer.usda), a handful of boxes with the printer's outer dimensions
+(1.0 x 1.0 x 1.65 m) and its main parts. Same frame as the detailed geometry (Z-up,
+meters, origin on the floor at the footprint centre). Without the SimReady download the
+detailed representation falls back to the same procedural printer, so the two look alike."""
 )
 
-def Xform "Geometry"
+def Xform "Geometry" (
+    prepend references = @./procedural_printer.usda@
+)
 {
-    def Cube "Envelope"
-    {
-        double size = 1
-        float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
-        color3f[] primvars:displayColor = [(0.62, 0.68, 0.76)]
-        double3 xformOp:translate = (0, 0, 0.825)
-        float3 xformOp:scale = (1, 1, 1.65)
-        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
-    }
 }

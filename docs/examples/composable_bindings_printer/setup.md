@@ -10,7 +10,7 @@ Let's get the files and tools ready first. Everything lives in [`examples/compos
 ```powershell
 cd examples/composable_bindings_printer   # from the zip: cd composable_bindings_printer
 uv sync                                   # usd-core 26.11, Python 3.11-3.13
-uv run scripts/validate_examples.py       # 297 checks over all checkpoints
+uv run scripts/validate_examples.py       # 305 checks over all checkpoints
 ```
 
 Run every command in this tutorial from that folder (`examples/composable_bindings_printer` in the repository, `composable_bindings_printer` from the zip). The commands work the same way in PowerShell and in bash, including Git Bash on Windows. The live part of chapters 10–17 calls the reference sample as `uv run python reference_sample/reference.py`, so it runs with the example's own Python (from `uv sync`) whatever `python` points at on your machine, for example a pyenv shim with no version set.
