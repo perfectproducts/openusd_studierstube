@@ -25,7 +25,15 @@ We make `World` an `assembly` and `Shopfloor` a `group`. With those kinds, the r
 
 A printer on its own is hard to picture, so `shopfloor.usda` also brings in our room: walls, windows, tables, rack, lights and the extraction ducts above the two stations (`assets/shopfloor/`). It does that at `/World/Shopfloor/Environment` with a **payload**, not a reference.
 
-A payload composes just like a reference, with one difference: whoever opens the stage decides whether to **load** it. usdview loads payloads by default, so you see the printer in the room. The scripts of this tutorial work with identities, bindings and live values, none of which live in the room, so they open the stage without it (`twinlib.open_stage`). They don't pay for thousands of room prims, and they work even if you never downloaded the room's furniture. In the tree below, the room shows up as `(payload, not loaded)`.
+A payload composes just like a reference, with one difference: whoever opens the stage decides whether to **load** it. usdview loads payloads by default, so you see the printer in the room. The scripts of this tutorial work with identities, bindings and live values, none of which live in the room, so they open the stage without it. They don't pay for thousands of room prims, and they work even if you never downloaded the room's furniture. In the tree below, the room shows up as `(payload, not loaded)`.
+
+All the tutorial's scripts open stages through one small helper, `open_stage`, in [`scripts/twinlib.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/twinlib.py), the module of helpers they share. It opens the stage with nothing loaded, adds a load rule that keeps every prim named `Environment` unloaded, and then loads everything else. Loading everything else matters because the SimReady printer keeps its own geometry in a payload:
+
+```python title="scripts/twinlib.py (excerpt)"
+--8<-- "scripts/twinlib.py:open_stage"
+```
+
+`ENVIRONMENT` is `"Environment"`, a naming convention of this tutorial, defined at the top of the same file.
 
 !!! warning "In a real-world digital twin, the building comes from elsewhere"
     We keep the room simple so it stays out of the way: a hand-modelled scene in the repository, brought in by the layout planner's file. A real twin would get the building differently. It comes from its own source, typically the architects' or facility management's BIM or CAD model, converted by its own pipeline, often split by discipline (architecture, building services such as the extraction ducts) and versioned and released on its own schedule. It is composed in at the level of the site or the building, not inside one layout file, and large sites are streamed or loaded per area rather than as one payload. What carries over is the principle: the building is someone else's asset, so the twin refers to it and never copies it, and tools that don't need it don't load it.

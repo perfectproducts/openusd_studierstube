@@ -90,6 +90,7 @@ nav:
       - "Part 4 · Synthesis":
         - Architecture: examples/composable_bindings_printer/architecture.md
         - Hands-on recap: examples/composable_bindings_printer/exercises.md
+        - "Appendix: discussion points": examples/composable_bindings_printer/discussion.md
         - Validation report: examples/composable_bindings_printer/validation.md
         - References: examples/composable_bindings_printer/references.md
     - "Two-Pump Composable Bindings":

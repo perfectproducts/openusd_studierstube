@@ -15,6 +15,7 @@ ENVIRONMENT = "Environment"           # teaching convention: the room, brought i
 # --------------------------------------------------------------------------
 # Chapter 03: open a stage without its environment
 # --------------------------------------------------------------------------
+# --8<-- [start:open_stage]
 def open_stage(path):
     """Open a stage with every payload loaded except the environment's.
 
@@ -30,11 +31,13 @@ def open_stage(path):
             rules.AddRule(prim.GetPath(), Usd.StageLoadRules.NoneRule)
     stage.SetLoadRules(rules)
     return stage
+# --8<-- [end:open_stage]
 
 
 # --------------------------------------------------------------------------
 # Chapter 08: resolve (source system, source ID) -> prims, from composition
 # --------------------------------------------------------------------------
+# --8<-- [start:build_index]
 def build_index(stage):
     """Return ({(system, id): [prim paths]}, [problems]).
 
@@ -58,6 +61,7 @@ def build_index(stage):
                 continue
             index.setdefault((system, source_id), []).append(prim.GetPath())
     return index, problems
+# --8<-- [end:build_index]
 
 
 def resolve(index, system, source_id):
