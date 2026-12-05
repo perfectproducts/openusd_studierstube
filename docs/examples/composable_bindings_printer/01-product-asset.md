@@ -22,7 +22,7 @@ Let's create `printer_type.usda` with one root prim, `/Printer`. We make it an `
 --8<-- "checkpoints/01/printer_type.usda"
 ```
 
-Notice that the geometry reference doesn't point at a model directly. It goes through one small indirection layer, `assets/printer_detailed.usda`, which points at either the procedural fallback or the SimReady asset ([setup](index.md#the-printer-geometry)). That way the rest of the tutorial never needs to know which one is active:
+Notice that the geometry reference doesn't point at a model directly. It goes through one small indirection layer, `assets/printer_detailed.usda`, which points at either the procedural fallback or the SimReady asset ([setup](setup.md#the-printer-geometry-and-the-rooms-furniture)). That way the rest of the tutorial never needs to know which one is active:
 
 ```usda title="assets/printer_detailed.usda (default)"
 --8<-- "assets/printer_detailed.usda"
