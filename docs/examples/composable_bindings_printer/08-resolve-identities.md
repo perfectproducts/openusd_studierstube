@@ -30,7 +30,7 @@ Let's start with the smallest version that works:
 From here on, every script uses a more careful version, `twinlib.build_index`:
 
 ```python title="scripts/twinlib.py (excerpt)"
---8<-- "scripts/twinlib.py:38:60"
+--8<-- "scripts/twinlib.py:build_index"
 ```
 
 It follows a few design rules:
