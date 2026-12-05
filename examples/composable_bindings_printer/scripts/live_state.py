@@ -150,17 +150,17 @@ def digest(paths):
 
 
 def cmd_session(a):
-    stage = Usd.Stage.Open(a.stage)
+    stage = twinlib.open_stage(a.stage)
     files = [layer.realPath for layer in stage.GetUsedLayers() if layer.realPath]
     before = digest(files)
-    path = "/World/Factory/Printer_01"
+    path = "/World/Shopfloor/Printer_01"
     twinlib.set_live_value(stage, path, "printer.chamberTemperature", 65.0)  # SIMULATED value
     attr = stage.GetPrimAtPath(path).GetAttribute("live:chamberTemperature")
     print("simulated value in this stage :", attr.Get())
     print("authored in                   :", [s.layer.identifier for s in attr.GetPropertyStack()])
     print("session layer contents:\n" + stage.GetSessionLayer().ExportToString())
     print("persistent files unchanged    :", digest(files) == before)
-    fresh = Usd.Stage.Open(a.stage)
+    fresh = twinlib.open_stage(a.stage)
     print("value in a freshly opened stage:",
           fresh.GetPrimAtPath(path).GetAttribute("live:chamberTemperature").Get())
     print("cleared                       :", twinlib.clear_live_values(stage, path))
@@ -175,7 +175,7 @@ def read_events(path):
 
 
 def cmd_apply(a):
-    stage = Usd.Stage.Open(a.stage)
+    stage = twinlib.open_stage(a.stage)
     view = json.loads(Path(a.view).read_text(encoding="utf-8")) if a.view else None
     client = LiveClient(stage, view)
     for name in a.mute:
@@ -199,7 +199,7 @@ def cmd_apply(a):
 
 def cmd_listen(a):
     credentials = json.loads((Path(a.state) / "client.json").read_text(encoding="utf-8"))
-    stage = Usd.Stage.Open(a.stage)
+    stage = twinlib.open_stage(a.stage)
     client = LiveClient(stage)
     request = urllib.request.Request(credentials["url"] + "/events",
                                      headers={"Authorization": "Bearer " + credentials["token"]})

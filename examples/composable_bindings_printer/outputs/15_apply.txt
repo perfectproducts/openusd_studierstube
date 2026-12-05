@@ -1,5 +1,5 @@
 $ uv run scripts/live_state.py apply checkpoints/15/twin.usda out/ch15_events.jsonl --view contracts/base_14/view.json
-2026-11-27T09:05:00Z print_farm/PRN-01: printer.nozzleTemperature=245 Cel (alarm: no) -> /World/Factory/Printer_01
-2026-11-27T09:05:10Z print_farm/PRN-01: printer.nozzleTemperature=255 Cel ALARM -> /World/Factory/Printer_01
+2026-11-27T09:05:00Z print_farm/PRN-01: printer.nozzleTemperature=245 Cel (alarm: no) -> /World/Shopfloor/Printer_01
+2026-11-27T09:05:10Z print_farm/PRN-01: printer.nozzleTemperature=255 Cel ALARM -> /World/Shopfloor/Printer_01
 composed state:
-  /World/Factory/Printer_01: {'live:nozzleTemperature': 255.0}  StatusLight=(0.5, 0.5, 0.5)
+  /World/Shopfloor/Printer_01: {'live:nozzleTemperature': 255.0}  StatusLight=(0.5, 0.5, 0.5)

@@ -1,0 +1,32 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "World" (
+    kind = "assembly"
+)
+{
+    def Xform "Shopfloor" (
+        kind = "group"
+    )
+    {
+        # The room: a payload, so a stage can be opened without it.
+        def Xform "Environment" (
+            prepend payload = @../../assets/shopfloor/Shopfloor_environment.usda@
+        )
+        {
+        }
+
+        def Xform "Printer_01" (
+            prepend references = @./printer_01.usda@
+        )
+        {
+            double3 xformOp:translate = (-1.45, 2.4, 0)
+            float xformOp:rotateZ = -90
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateZ"]
+        }
+    }
+}

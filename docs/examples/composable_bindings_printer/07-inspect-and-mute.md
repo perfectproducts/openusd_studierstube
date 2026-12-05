@@ -19,7 +19,7 @@ Let's start with the **prim stack**. It lists every spec that contributes to a p
 --8<-- "outputs/07_stack.txt"
 ```
 
-We see three `over` specs from the binding layers, the `def` from the factory, then the two referenced layers. In usdview, select the prim and open the *Layer Stack* / *Composition* tab to see the same list.
+We see three `over` specs from the binding layers, the `def` from the shop floor, then the two referenced layers. In usdview, select the prim and open the *Layer Stack* / *Composition* tab to see the same list.
 
 ## Mute one integration at a time
 
@@ -76,20 +76,20 @@ flowchart TB
   R -- 1 --> M["maintenance_binding.usda"]
   R -- 2 --> E["erp_binding.usda (try muting)"]
   R -- 3 --> B["fleet_binding.usda"]
-  R -- 4 --> F["factory.usda"]
+  R -- 4 --> F["shopfloor.usda"]
   classDef new stroke:#2563eb,stroke-width:3px
 ```
 
 ## Rename the prim and watch the bindings fall off
 
-There's one more thing to notice. The binding layers say `over "World" / "Factory" / "Printer_01"`. If the factory renames or moves the prim, those overs no longer land on it. They create an orphan, undefined `over` at the old path, and the printer silently loses its identities. `validate_examples.py` checks this by renaming `Printer_01` to `Printer_A` in an in-memory copy of the factory.
+There's one more thing to notice. The binding layers say `over "World" / "Shopfloor" / "Printer_01"`. If the shop-floor layout renames or moves the prim, those overs no longer land on it. They create an orphan, undefined `over` at the old path, and the printer silently loses its identities. `validate_examples.py` checks this by renaming `Printer_01` to `Printer_A` in an in-memory copy of the shop floor.
 
 So moving a prim means moving its binding opinions too. The *lookup* by composed ID (chapter 08) does not depend on the path, but the *authored layers* do. Chapter 18 shows the alternative: binding layers that travel with the asset.
 
 ## Try it yourself
 
 ```powershell
-uv run scripts/inspect_bindings.py checkpoints/07/twin.usda --stack /World/Factory/Printer_01
+uv run scripts/inspect_bindings.py checkpoints/07/twin.usda --stack /World/Shopfloor/Printer_01
 uv run scripts/inspect_bindings.py checkpoints/07/twin.usda --mute erp_binding.usda --resolve erp EQ-4711
 uv run scripts/inspect_bindings.py checkpoints/07/twin_conflict.usda
 ```

@@ -21,7 +21,7 @@ Every stage has a **session layer**: an anonymous, in-memory layer that is stron
 ```python
 from pxr import Usd, Sdf
 stage = Usd.Stage.Open("checkpoints/09/twin.usda")
-prim = stage.GetPrimAtPath("/World/Factory/Printer_01")
+prim = stage.GetPrimAtPath("/World/Shopfloor/Printer_01")
 with Usd.EditContext(stage, stage.GetSessionLayer()):
     prim.CreateAttribute("live:chamberTemperature", Sdf.ValueTypeNames.Float, custom=True).Set(65.0)
 ```
@@ -57,7 +57,7 @@ The session layer sits above everything we have authored so far:
 ```mermaid
 flowchart TB
   S["session layer (anonymous)<br/>live:chamberTemperature = 65"]:::new --> R["twin.usda"]
-  R -- sublayers --> L["maintenance · erp · fleet · factory"]
+  R -- sublayers --> L["maintenance · erp · fleet · shopfloor"]
   classDef new stroke:#d97706,stroke-width:3px
 ```
 

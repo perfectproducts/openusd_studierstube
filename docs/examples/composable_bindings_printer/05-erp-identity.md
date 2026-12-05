@@ -33,7 +33,7 @@ The root now has three sublayers:
 flowchart TB
   R["twin.usda"] -- sublayer 1 --> E["erp_binding.usda<br/>erp/EQ-4711"]:::new
   R -- sublayer 2 --> B["fleet_binding.usda<br/>print_farm/PRN-01"]
-  R -- sublayer 3 --> F["factory.usda"]
+  R -- sublayer 3 --> F["shopfloor.usda"]
   F -. reference .-> P["printer_01.usda · serial"]
   classDef new stroke:#2563eb,stroke-width:3px
 ```
@@ -63,7 +63,7 @@ uv run scripts/inspect_bindings.py checkpoints/05/twin.usda
 
 ## Where we are
 
-The printer now carries two source identities side by side. We didn't edit `fleet_binding.usda` or anything below `factory.usda`. Now that the pattern is clear, let's add a third system in the next chapter, and this time you write the layer yourself.
+The printer now carries two source identities side by side. We didn't edit `fleet_binding.usda` or anything below `shopfloor.usda`. Now that the pattern is clear, let's add a third system in the next chapter, and this time you write the layer yourself.
 
 !!! question "Discussion"
     The ERP layer is stronger than the fleet layer. Does that order matter today? When would it start to matter, and who should decide it?

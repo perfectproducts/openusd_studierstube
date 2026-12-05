@@ -5,7 +5,7 @@
 
 over "World"
 {
-    over "Factory"
+    over "Shopfloor"
     {
         over "Printer_01" (
             assetInfo = {

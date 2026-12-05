@@ -23,14 +23,14 @@ Let's start with the smallest version that works:
 --8<-- "outputs/08_index.txt"
 ```
 
-**You should see** `[Sdf.Path('/World/Factory/Printer_01')]`. An unknown key is *unmatched*; the code never guesses from a similar ID or a prim name.
+**You should see** `[Sdf.Path('/World/Shopfloor/Printer_01')]`. An unknown key is *unmatched*; the code never guesses from a similar ID or a prim name.
 
 ## Switch to the checked version
 
 From here on, every script uses a more careful version, `twinlib.build_index`:
 
 ```python title="scripts/twinlib.py (excerpt)"
---8<-- "scripts/twinlib.py:17:39"
+--8<-- "scripts/twinlib.py:38:60"
 ```
 
 It follows a few design rules:
@@ -50,7 +50,7 @@ The index sits between an incoming key and the stage. It is built from everythin
 ```mermaid
 flowchart LR
   K(["event key<br/>(print_farm, PRN-01)"]):::new --> I["index built from<br/>composed assetInfo"]:::new
-  I --> P["/World/Factory/Printer_01"]
+  I --> P["/World/Shopfloor/Printer_01"]
   S["twin.usda + all sublayers<br/>and references"] --> I
   classDef new stroke:#2563eb,stroke-width:3px
 ```

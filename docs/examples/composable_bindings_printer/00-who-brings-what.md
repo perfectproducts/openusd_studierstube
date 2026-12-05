@@ -29,7 +29,7 @@ The roles and phases are this scenario's; a real organization may split them dif
 |---|---|---|---|---|
 | **Printer manufacturer** | the product type (`printer_type.usda`) and its representations (detailed, simplified, simulation) | 1, 5 | knows what every printer of the model looks like; publishes it once for all customers | [01](01-product-asset.md), [18](18-variants.md) |
 | **Asset owner** | the physical assets (`printer_01.usda`, `printer_02.usda`) with their serial numbers | 2, 5 | bought the printer, so knows which unit it is. (In practice the serial comes from the manufacturer's digital product passport; we author it ourselves to keep things simple, see [chapter 02](02-physical-identity.md).) | [02](02-physical-identity.md), [17](17-second-printer.md) |
-| **Layout planner** | the factory layout (`factory.usda`): where each printer stands, and the prim name it gets | 2, 5 | decides the floor plan, for every printer it adds | [03](03-spatial-context.md), [17](17-second-printer.md) |
+| **Layout planner** | the shop-floor layout (`shopfloor.usda`): where each printer stands, the prim name it gets, and the room as a payload | 2, 5 | decides the floor plan, for every printer it adds | [03](03-spatial-context.md), [17](17-second-printer.md) |
 | **Fleet team** | the fleet binding (`fleet_binding.usda`, `PRN-01`), the adapter for the print-farm records, the nozzle-sensor fragment | 3, 5 | runs the print-farm fleet manager, the system that sends the readings | [04](04-fleet-identity.md), [10](10-fleet-adapter.md), [15](15-additional-measurement.md) |
 | **ERP team** | the ERP binding (`erp_binding.usda`, `EQ-4711`) and, later, the ERP fragment that lets its data flow | 3, 5 | owns the equipment record in the ERP system | [05](05-erp-identity.md), [16](16-second-system.md) |
 | **Maintenance team** | the maintenance binding (`maintenance_binding.usda`, `M-0815`) | 3 | knows the printer under its maintenance ID | [06](06-maintenance-identity.md) |
@@ -46,7 +46,7 @@ We meet the parties in the order their work *depends* on each other, which is al
 Most trouble in a multi-owner twin happens at a hand-off, where one party's change silently affects another's layer. This tutorial meets each of these:
 
 * **Manufacturer → everyone.** Every printer references the same type, so a change there reaches all of them at once. The `StatusLight` and `Geometry` names are what the client and the representations rely on. *Chapters 01, 17 and 18.*
-* **Layout planner → the integrations.** The binding layers are `over` specs on `/World/Factory/Printer_01`, so they depend on the planner's prim names. *Chapters 03 and 04; chapter 18 shows the trade-off of moving bindings to the asset instead.*
+* **Layout planner → the integrations.** The binding layers are `over` specs on `/World/Shopfloor/Printer_01`, so they depend on the planner's prim names. *Chapters 03 and 04; chapter 18 shows the trade-off of moving bindings to the asset instead.*
 * **Each integration → the twin integrator.** A new system means a new binding layer *and* an entry in `twin.usda`, the one file every integration touches. *Chapters 04 to 07.*
 * **Fleet team → the edge.** The adapter copies IDs verbatim and maps fields, nothing more; the contract rejects any metric it doesn't declare. *Chapters 10, 11 and 15.*
 * **Operations → every client.** The alarm is decided once at the edge, the colour once in the view, so console, dashboard and 3D scene agree. *Chapters 13 and 14.*

@@ -1,22 +1,20 @@
-"""Download the SimReady 3D printer and switch the tutorial to it (or back).
+"""Download the SimReady printer and the room's furniture, and switch the tutorial to the printer (or back).
 
 The tutorial works out of the box with a procedural fallback printer. This
-script downloads NVIDIA's SimReady asset ``equipment_3d_printer_a01`` from the
-Hugging Face dataset ``nvidia/simready-assets`` (license: CC-BY-4.0) into
-``assets/vendor/`` (git-ignored) and rewrites ``assets/printer_detailed.usda``
-so that the "detailed" geometry references it.
+script downloads from the Hugging Face dataset ``nvidia/simready-assets``
+(license: CC-BY-4.0) into ``assets/vendor/`` (git-ignored):
 
-    uv run scripts/fetch_assets.py                 # USD layers only (~30 MB)
-    uv run scripts/fetch_assets.py --textures      # plus textures (~0.9 GB)
+* the 3D printer ``equipment_3d_printer_a01``, and rewrites
+  ``assets/printer_detailed.usda`` so that the "detailed" geometry references it;
+* the four furniture packages of the shop-floor room in ``assets/shopfloor/``
+  (tables, rack, tool cart, bin), pinned to the dataset commit the room was
+  built with. Without them the room still loads, without its furniture.
+
+    uv run scripts/fetch_assets.py                 # USD layers only (~120 MB)
+    uv run scripts/fetch_assets.py --textures      # plus textures (~1.5 GB)
     uv run scripts/fetch_assets.py --use procedural  # switch back, no download
-    uv run scripts/fetch_assets.py --shopfloor     # plus the furniture of the shop-floor scene
 
-``--shopfloor`` also downloads the four SimReady furniture packages that the
-shop-floor scene in ``assets/shopfloor/`` references (tables, rack, tool cart,
-bin), pinned to the dataset commit the scene was built with. Add
-``--textures`` for their textures (~0.6 GB more).
-
-Without textures the asset composes and renders untextured; usdview reports the
+Without textures the assets compose and render untextured; usdview reports the
 missing image files, which is expected.
 """
 import argparse
@@ -112,15 +110,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--use", choices=["simready", "procedural"], default="simready")
     parser.add_argument("--textures", action="store_true", help="also download texture images")
-    parser.add_argument("--shopfloor", action="store_true",
-                        help="also download the furniture of the shop-floor scene (assets/shopfloor/)")
     args = parser.parse_args()
-    if args.shopfloor:
+    if args.use == "simready":
         for asset in SHOPFLOOR_ASSETS:
             download(args.textures, asset, SHOPFLOOR_REVISION)
         print("Attribution: NVIDIA SimReady Assets (" + ", ".join(SHOPFLOOR_ASSETS) + "), CC-BY-4.0, "
               "https://huggingface.co/datasets/nvidia/simready-assets")
-    if args.use == "simready":
         download(args.textures)
         if not (VENDOR / ROOT_USD).exists():
             sys.exit("Download incomplete: root USD missing")

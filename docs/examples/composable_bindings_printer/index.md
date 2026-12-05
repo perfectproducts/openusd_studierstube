@@ -28,8 +28,8 @@ Throughout this tutorial, **we are the people running a print shop**. Customers 
 </figure>
 
 <figure markdown>
-  ![The two printers at eye level, with the inspection station's screen on the right](img/shopfloor_eye_level.png)
-  <figcaption>The same room at eye level. The two printers are the twin we build in this tutorial, as it stands after chapter 18, with the readings of chapter 17 applied: printer 1 is at 65 °C, an alarm, so its status light is red; printer 2 is at 42 °C, so its light is blue.</figcaption>
+  ![The two printers at eye level, with the inspection station's screen on the right](img/render_17_two_printers.png)
+  <figcaption>The same room at eye level. The two printers are the twin we build in this tutorial, as it stands after chapter 17, with that chapter's readings applied: printer 1 is at 65 °C, an alarm, so its status light is red; printer 2 is at 42 °C, so its light is blue.</figcaption>
 </figure>
 
 Like any business of our size, we already run several information systems, and each of them knows our printers in its own way:
@@ -48,7 +48,7 @@ None of our systems knows about 3D, and none of them knows the others' IDs. What
 
 The print shop is the setting; the subject is how to connect a 3D scene to the systems an organization already has. Along the way we want to show:
 
-* **One printer, many names.** The same machine is `SN-2026-001` on its type plate, `PRN-01` in the fleet manager, `EQ-4711` in the ERP, `M-0815` in maintenance and `/World/Factory/Printer_01` on the stage. Each system adds its own ID in its own layer, and none overwrites another. *Chapters 02–08.*
+* **One printer, many names.** The same machine is `SN-2026-001` on its type plate, `PRN-01` in the fleet manager, `EQ-4711` in the ERP, `M-0815` in maintenance and `/World/Shopfloor/Printer_01` on the stage. Each system adds its own ID in its own layer, and none overwrites another. *Chapters 02–08.*
 * **Readings find their printer by identity, not by path.** A reading for `(print_farm, PRN-01)` reaches the right prim through the composed bindings. No system ever needs to know a prim path. *Chapters 08 and 12.*
 * **Live values stay out of the files.** A temperature lives in the session layer and is never saved into a scene file. *Chapters 09 and 12.*
 * **Meaning is decided once.** When a chamber temperature counts as an alarm, and which colour it shows, is decided in one place, so every client, the 3D view included, agrees. *Chapters 13 and 14.*
@@ -62,7 +62,7 @@ What we leave out: customer orders and the print jobs themselves are not modelle
 |---|---|---|
 | **Product type**: what every printer of this model looks like | `printer_type.usda` | geometry, a status light |
 | **Physical entity**: *this* printer, with its own identity | `printer_01.usda` | serial `SN-2026-001` |
-| **Spatial representation**: where it stands in a scene | `factory.usda` | `/World/Factory/Printer_01` at (2, 1, 0) m |
+| **Spatial representation**: where it stands in a scene | `shopfloor.usda` | `/World/Shopfloor/Printer_01` at (-1.45, 2.4, 0) m |
 
 On top of that, **integrators** contribute source identities (one layer per system), and the **runtime** owns transient state (the session layer). A *binding* is the pair **(source system, source ID)**, for example `(print_farm, PRN-01)`. It is not a prim path and not a network endpoint.
 
@@ -76,7 +76,7 @@ All identifiers are **fictional exercise values**, not manufacturer or company r
 | Fleet manager | `(print_farm, PRN-01)` | `(print_farm, PRN-02)` |
 | ERP | `(erp, EQ-4711)` | `(erp, EQ-4712)` |
 | Maintenance | `(maintenance, M-0815)` | – |
-| Stage path | `/World/Factory/Printer_01` | `/World/Factory/Printer_02` |
+| Stage path | `/World/Shopfloor/Printer_01` | `/World/Shopfloor/Printer_02` |
 
 ## Where we're going
 
@@ -96,72 +96,7 @@ Even one printer brings nine parties together across five phases: the printer ma
 
 ## Set up your workspace
 
-Let's get the files and tools ready first. Everything lives in [`examples/composable_bindings_printer`](https://github.com/perfectproducts/openusd_studierstube/tree/main/examples/composable_bindings_printer) of this repository. You can also <a href="composable_bindings_printer.zip" download>download it as a zip</a>. The OpenUSD part needs only Python and [uv](https://docs.astral.sh/uv/):
-
-```powershell
-cd examples/composable_bindings_printer   # from the zip: cd composable_bindings_printer
-uv sync                                   # usd-core 26.11, Python 3.11-3.13
-uv run scripts/validate_examples.py       # 294 checks over all checkpoints
-```
-
-Run every command in this tutorial from that folder (`examples/composable_bindings_printer` in the repository, `composable_bindings_printer` from the zip). The commands work the same way in PowerShell and in bash, including Git Bash on Windows. The live part of chapters 10–17 calls the reference sample as `uv run python reference_sample/reference.py`, so it runs with the example's own Python (from `uv sync`) whatever `python` points at on your machine, for example a pyenv shim with no version set.
-
-**Checkpoints.** `checkpoints/01` … `checkpoints/18` are cumulative and complete: each folder contains every layer written up to that chapter, so you can open any chapter without doing the earlier ones. Shared geometry lives once in `assets/`. All OpenUSD files are generated by `scripts/generate_checkpoints.py`, and the pages include them verbatim.
-
-**Viewing.** `usd-core` has no viewer. If you have `usdview` (from a full OpenUSD build or NVIDIA's prebuilt binaries) or an Omniverse Kit app, open any `twin.usda`. The pages show the composed results as text output captured from real runs of the scripts.
-
-### The printer geometry
-
-For the "detailed" geometry we use NVIDIA's **SimReady 3D printer**. Let's fetch it next:
-
-```powershell
-uv run scripts/fetch_assets.py                    # OpenUSD layers + MDL, ~30 MB, no textures
-uv run scripts/fetch_assets.py --textures         # optional: plus ~0.9 GB of textures
-```
-
-If you skip this step, or are working offline, the repository falls back to a **procedural printer** (`assets/procedural_printer.usda`): boxes in the same frame and size as the real asset. You can switch to it at any time with `uv run scripts/fetch_assets.py --use procedural`.
-
-The script downloads `equipment_3d_printer_a01` from the Hugging Face dataset [nvidia/simready-assets](https://huggingface.co/datasets/nvidia/simready-assets) into `assets/vendor/` (git-ignored) and rewrites `assets/printer_detailed.usda`.
-
-![The SimReady 3D printer, rendered with ovrtx](img/render_simready_front.png)
-
-!!! info "Attribution"
-    3D printer model: **NVIDIA SimReady Assets, `equipment_3d_printer_a01`**, licensed under [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/) (license file and `com.nvidia.simready.packaging.json` in the downloaded package, package id `…equipment_3d_printer_a01.2026.10.09…`). The asset is not redistributed in this repository.
-
-Captured outputs on these pages were produced with the SimReady asset (textures not downloaded). With the procedural fallback, prim counts and names under `Geometry` differ; everything else is the same.
-
-### The shop floor (optional)
-
-The room in the pictures above is in `assets/shopfloor/`. The tutorial doesn't need it; it is there to look at and to build on. Its furniture is SimReady too, and `--shopfloor` fetches it together with the printer:
-
-```powershell
-uv run scripts/fetch_assets.py --shopfloor              # printer and furniture, ~120 MB without textures
-uv run scripts/fetch_assets.py --shopfloor --textures   # with all textures, ~1.5 GB
-```
-
-Then open `scenes/shopfloor_twin.usda` in `usdview` or an Omniverse Kit app. That file is the scene in the pictures: it sublayers the twin of chapter 18 and the room, turns off the room's placeholder printers and puts ours in their place, all without changing either. The room on its own, with its placeholder printers, is `assets/shopfloor/Shopfloor_printer_fit.usda`.
-
-The status lights in the pictures come from live data. Once you have worked through chapter 17, the same command as there applies its readings to the shop floor, because the readings find their printers by identity, not by path:
-
-```powershell
-uv run scripts/live_state.py apply scenes/shopfloor_twin.usda out/ch17_events.jsonl --view contracts/base_17/view.json --snapshot out/shopfloor_snapshot
-```
-
-Then open `out/shopfloor_snapshot/view.usda`.
-
-Furniture: NVIDIA SimReady Assets `table_metal_stainless_a03`, `storage_shelf_basic_a01`, `equipment_mechanic_tool_cart_g01` and `wasteManagement_trashBin_wheeled_a01`, [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/), not redistributed here. The room, props and filament spools were modelled for this tutorial. See `assets/shopfloor/README.md` for the files and what is changed.
-
-### The reference sample (Part 2 onwards)
-
-Chapters 10–17 use NVIDIA's [composable-bindings reference sample](https://github.com/NVIDIA-Omniverse/omniverse-labs/tree/main/samples/composable-bindings-reference-sample) v0.3.0. It comes with the example, in `reference_sample/`: an unmodified copy of the parts the tutorial runs (service, edge, adapter, console client), under the sample's Apache-2.0 license. It needs Python 3.9+ and no pip install, so there is nothing to set up. Let's check that it starts:
-
-```powershell
-uv run python reference_sample/reference.py --help
-```
-
-`reference_sample/UPSTREAM.md` names the upstream commit (`4d41d90`, 2026-11-18) and lists what was left out (the Kit and dashboard clients, the docs and the tests). To explore those, clone the sample from GitHub.
-
-Each OpenUSD step of Part 2 can also be followed **without** the service: `scripts/offline_edge.py` is a clearly labeled offline stand-in that turns native records into public events in the sample's envelope. The [validation report](validation.md) states exactly what was run and what was not.
+Python, uv, the example files, usdview and the SimReady assets: [Set up your workspace](setup.md) gets everything ready in a few minutes.
 
 ## Reference sample vs. this tutorial
 

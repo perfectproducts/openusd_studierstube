@@ -3,5 +3,5 @@
     defaultPrim = "World"
     metersPerUnit = 1
     upAxis = "Z"
-    subLayers = [@./erp_binding.usda@, @./fleet_binding.usda@, @./factory.usda@]
+    subLayers = [@./erp_binding.usda@, @./fleet_binding.usda@, @./shopfloor.usda@]
 )
