@@ -4,13 +4,17 @@ Each file is produced by the offline edge stand-in (scripts/offline_edge.py) fro
 simulated native readings in contracts/readings/, with the chapter's contract:
 
     uv run scripts/make_events.py 13        # writes out/ch13_events.jsonl
+    uv run scripts/make_events.py shift     # a simulated shift for the dashboard and the historian
     uv run scripts/make_events.py all       # every chapter
 
 The offline_edge.py commands are printed, so you can see (and run) them yourself.
 """
+import json
+import math
 import os
 import subprocess
 import sys
+from datetime import datetime, timedelta
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent
@@ -74,7 +78,41 @@ def ch17():
     edge("ch17_events.jsonl", "contracts/base_17", FARM, "contracts/readings/ch17_print_farm.jsonl")
 
 
-CHAPTERS = {"12": ch12, "13": ch13, "14": ch14, "15": ch15, "16": ch16, "17": ch17}
+SHIFT_MOMENT = "2026-11-26T14:30:00Z"  # the moment the consumers page looks at: PRN-01 in alarm
+SHIFT_MOMENT_FILE = "shift_1430.jsonl"
+
+
+def shift_temperature(printer, minutes):
+    """Simulated chamber temperature, minutes after 06:00. Deterministic, so the docs stay stable."""
+    if printer == "PRN-01":
+        base = 50 + 2.5 * math.sin(minutes / 47)
+        excursion = 16 * math.exp(-((minutes - 510) / 35) ** 2)  # extraction falters around 14:30
+        return round(base + excursion, 1)
+    if 360 <= minutes < 420:  # 12:00-13:00: PRN-02 is idle between two jobs, the chamber cools down
+        return round(42 - 14 * math.sin(math.pi * (minutes - 360) / 60), 1)
+    return round(42 + 2 * math.sin(minutes / 61 + 1), 1)
+
+
+def shift():
+    """One simulated shift, 06:00-18:00, a reading per printer every 10 minutes."""
+    start = datetime(2026, 11, 26, 6, 0)
+    lines, number = [], 0
+    for minutes in range(0, 12 * 60 + 1, 10):
+        for printer in ("PRN-01", "PRN-02"):
+            number += 1
+            lines.append(json.dumps({"printer": printer, "reading": f"pf-s{number:04d}",
+                                     "observed_at": (start + timedelta(minutes=minutes)).isoformat() + "Z",
+                                     "chamber_temp": shift_temperature(printer, minutes)}, separators=(",", ":")))
+    readings = HERE / "contracts/readings/shift_print_farm.jsonl"
+    readings.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+    print(f"wrote {readings.relative_to(HERE).as_posix()} ({len(lines)} readings)")
+    events = edge("shift_events.jsonl", "contracts/base_17", FARM, "contracts/readings/shift_print_farm.jsonl")
+    # the same stream, cut off at 14:30, for the OpenUSD client's picture of that moment
+    write(SHIFT_MOMENT_FILE, "".join(line + "\n" for line in events.splitlines()
+                                     if json.loads(line)["time"] <= SHIFT_MOMENT))
+
+
+CHAPTERS = {"12": ch12, "13": ch13, "14": ch14, "15": ch15, "16": ch16, "17": ch17, "shift": shift}
 
 
 def main(argv):

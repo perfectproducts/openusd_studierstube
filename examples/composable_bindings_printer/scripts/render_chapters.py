@@ -7,7 +7,8 @@ out/renders/ selects one representation for both printers; nothing in the
 checkpoints is changed.
 
 Needs the SimReady printer and the room's furniture, the live snapshots of
-chapters 14 and 17, and a render service (POST /render, GET /jobs/{id}):
+chapters 14 and 17 and of the simulated shift, and a render service
+(POST /render, GET /jobs/{id}):
 
     uv run scripts/fetch_assets.py
     uv run scripts/capture_outputs.py          # writes out/ch14_snapshot, out/ch17_snapshot
@@ -34,6 +35,7 @@ PICTURES = {
     "render_14_status": ("out/ch14_snapshot/view.usda", EYE, None),
     "render_17_two_printers": ("out/ch17_snapshot/view.usda", EYE, None),
     "shopfloor_overview": ("out/ch17_snapshot/view.usda", OVERVIEW, None),
+    "render_consumers_1430": ("out/shift_snapshot/view.usda", EYE, None),
     "render_18_detailed": ("checkpoints/18/twin.usda", EYE, "detailed"),
     "render_18_simplified": ("checkpoints/18/twin.usda", EYE, "simplified"),
     "render_18_simulation": ("checkpoints/18/twin.usda", EYE, "simulation"),

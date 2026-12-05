@@ -136,7 +136,7 @@ Every chapter ends with a discussion question. Here they are in one place, each 
     If transient values are never saved, how would you show "the temperature at 14:32 yesterday"? (Hint: that is a question for the source system's history, not for OpenUSD. See [Architecture](architecture.md).)
 
 ??? note "Possible answers"
-    - Ask a **time-series store** (a historian, InfluxDB, Azure Data Explorer and similar) for the value of `(print_farm, PRN-01)` at that time. Then author it into the session layer exactly as a live value would be, and the viewer shows it in the same place.
+    - Ask a **time-series store** (a historian, InfluxDB, Azure Data Explorer and similar) for the value of `(print_farm, PRN-01)` at that time. The page [Publish once, consume many](consumers.md) builds a small one, `scripts/historian.py`, and asks it exactly this question. Then author it into the session layer exactly as a live value would be, and the viewer shows it in the same place.
     - The resolution is the same as for live data: the composed `sourceIds` give the key, and the history store gives the value. OpenUSD stays the spatial and identity model, not a database.
     - OpenUSD time samples could hold a recorded period for a replay or a video, but that is a derived, exported artifact, not the system of record.
 
@@ -205,6 +205,19 @@ Every chapter ends with a discussion question. Here they are in one place, each 
     - On the OpenUSD side, each client writes its colours into its own private presentation layer, so the three views can run at the same time on the same scene without seeing each other's colours.
 
 [Back to chapter 14](14-presentation.md)
+
+### Publish once, consume many
+
+!!! question "Discussion"
+    The historian stores readings by binding key, not by prim path. A year from now, `Printer_01` has been moved to another hall and renamed. Can you still find its readings from today? What would break if the historian had stored prim paths instead?
+
+??? note "Possible answers"
+    - **Yes.** The key `(print_farm, PRN-01)` is the fleet manager's own name for the machine. It doesn't change when the layout moves or renames a prim. Wherever the printer stands, its composed `sourceIds` still give `(print_farm, PRN-01)`, and the historian finds every reading under it.
+    - **With prim paths**, the history would be split: readings up to the move under `/World/Shopfloor/Printer_01`, later ones under the new path, and nothing to connect the two except a hand-kept table of moves. Worse, a new printer placed at the old path would inherit the old printer's history.
+    - The historian would also depend on one particular scene. A second scene with another layout, or the same printer in a lab scene (chapter 18), would need its own copy of the history.
+    - The limit: the key is only as stable as the source's ID. If the fleet manager re-issues `PRN-01` to a replacement machine, the history mixes two printers. The fleet manager owns that decision, and the serial number (chapter 02) helps to tell the two apart.
+
+[Back to Publish once, consume many](consumers.md)
 
 ## Part 3 · Extend by composition
 

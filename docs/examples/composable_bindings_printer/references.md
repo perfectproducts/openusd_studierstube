@@ -15,6 +15,7 @@ hide:
 
 ## OpenUSD API used
 
+* [Glossary: *AssetInfo*](https://openusd.org/release/glossary.html#usdglossary-assetinfo), [`UsdModelAPI` asset info](https://openusd.org/release/api/class_usd_model_a_p_i.html#Usd_Model_AssetInfo)
 * [`UsdPrim` asset info](https://openusd.org/release/api/class_usd_prim.html): `GetAssetInfo`, `GetAssetInfoByKey`, `SetAssetInfoByKey`, `GetPrimStack`
 * [`UsdStage`](https://openusd.org/release/api/class_usd_stage.html): `MuteLayer`, `UnmuteLayer`, `GetSessionLayer`, `GetCompositionErrors`
 * [`UsdEditContext`](https://openusd.org/release/api/class_usd_edit_context.html), [`UsdVariantSet`](https://openusd.org/release/api/class_usd_variant_set.html), `UsdUtils.ComputeAllDependencies`
@@ -35,14 +36,17 @@ hide:
 | Path | Purpose |
 |---|---|
 | `checkpoints/NN/` | cumulative OpenUSD layers per chapter (generated) |
-| `assets/` | procedural fallback, simplified box, collision proxy, `printer_detailed.usda` switch |
+| `assets/` | procedural fallback (also the simplified representation), collision proxy, `printer_detailed.usda` switch |
 | `contracts/` | base contracts, fragments, adapter mappings, simulated native records |
 | `scripts/generate_checkpoints.py` | writes all checkpoints |
 | `scripts/fetch_assets.py` | downloads the SimReady printer / switches back |
 | `scripts/inspect_bindings.py` | tree, identities, prim stack, muting, resolve |
 | `scripts/live_state.py` | OpenUSD client: `session`, `apply`, `listen` |
+| `scripts/dashboard.py`, `scripts/historian.py` | two more consumers of the public events, without OpenUSD: `render`/`serve`, `record`/`listen`/`at`/`range` |
+| `scripts/eventlib.py` | reads and decodes public events, shared by all three consumers |
 | `scripts/offline_edge.py` | offline stand-in for adapter + edge (not the sample) |
 | `scripts/variant_demo.py`, `scripts/ch08_index.py` | chapter demos |
-| `scripts/validate_examples.py` | 294 OpenUSD checks |
+| `scripts/make_events.py` | offline event files for chapters 12–17 and the simulated shift |
+| `scripts/validate_examples.py` | 305 checks: OpenUSD layers and the three consumers |
 | `scripts/validate_contracts.py` | contract checks with the sample's own code |
 | `scripts/capture_outputs.py`, `scripts/make_illustrations.py`, `scripts/render_chapters.py` | regenerate page outputs, figures and the renders in the shop floor |

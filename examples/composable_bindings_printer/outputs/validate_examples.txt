@@ -284,6 +284,14 @@ PASS 17 different identities
 PASS 17 different temperatures 65 / 42
 PASS 17 status lights distinguish the printers
 PASS 17 references, not native instancing
+PASS consumers the simulated shift: 146 events accepted
+PASS consumers eventlib.py imports no OpenUSD
+PASS consumers dashboard.py imports no OpenUSD
+PASS consumers historian.py imports no OpenUSD
+PASS consumers historian stores 146 readings, a replay adds none
+PASS consumers historian: at 14:32 the 14:30 reading, 63.5 Cel, alarm
+PASS consumers dashboard and OpenUSD client agree at 14:30
+PASS consumers dashboard page shows the alarm
 PASS 18 no Geometry outside the variant set
 PASS 18 planning view selects simplified on both printers
 PASS 18 without the planning view the type default (detailed) applies
@@ -297,4 +305,4 @@ PASS 18 simulation variant carries collision authoring
 PASS 18 two application stages select independently
 PASS 18 asset-local bindings travel with the asset to a new path
 detailed geometry: SimReady asset (31 optional vendor textures not downloaded)
-297 / 297 checks passed
+305 / 305 checks passed

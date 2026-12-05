@@ -77,11 +77,13 @@ nav:
         - 08 Resolve identities generically: examples/composable_bindings_printer/08-resolve-identities.md
         - 09 Temporary state in a session layer: examples/composable_bindings_printer/09-session-state.md
       - "Part 2 · Connect to the physical world":
+        - "Why connect to the physical world": examples/composable_bindings_printer/part2.md
         - 10 Fleet adapter: examples/composable_bindings_printer/10-fleet-adapter.md
         - 11 Measurement contract: examples/composable_bindings_printer/11-measurement-contract.md
         - 12 Connect event to stage: examples/composable_bindings_printer/12-event-to-stage.md
         - 13 Operational knowledge: examples/composable_bindings_printer/13-alarm-rule.md
         - 14 Presentation knowledge: examples/composable_bindings_printer/14-presentation.md
+        - "Publish once, consume many": examples/composable_bindings_printer/consumers.md
       - "Part 3 · Extend by composition":
         - 15 Additional measurement: examples/composable_bindings_printer/15-additional-measurement.md
         - 16 Second information system: examples/composable_bindings_printer/16-second-system.md

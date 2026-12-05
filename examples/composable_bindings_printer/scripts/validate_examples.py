@@ -296,6 +296,42 @@ check("17 status lights distinguish the printers", light(s) == (0.9, 0.05, 0.02)
       f"{light(s)} {light(s, P2)}")
 check("17 references, not native instancing", not s.GetPrimAtPath(P1).IsInstance())
 
+# ---- publish once, consume many: dashboard and historian ------------------------------
+import ast  # noqa: E402
+import tempfile  # noqa: E402
+
+import dashboard  # noqa: E402
+import historian  # noqa: E402
+
+shift, code, _ = offline_events("contracts/base_17", "contracts/adapters/print_farm.json",
+                                "contracts/readings/shift_print_farm.jsonl")
+check("consumers the simulated shift: 146 events accepted", code == 0 and len(shift) == 146, str(len(shift)))
+for name in ("eventlib.py", "dashboard.py", "historian.py"):
+    tree = ast.parse((HERE / "scripts" / name).read_text(encoding="utf-8"))
+    imported = ({a.name.split(".")[0] for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names}
+                | {n.module.split(".")[0] for n in ast.walk(tree) if isinstance(n, ast.ImportFrom) and n.module})
+    check(f"consumers {name} imports no OpenUSD", not imported & {"pxr", "twinlib", "live_state"}, str(sorted(imported)))
+with tempfile.TemporaryDirectory() as tmp:
+    db = historian.connect(Path(tmp) / "history.sqlite")
+    first, again = sum(historian.store(db, e) for e in shift), sum(historian.store(db, e) for e in shift)
+    check("consumers historian stores 146 readings, a replay adds none", (first, again) == (146, 0), f"{first} {again}")
+    row = db.execute("""SELECT value, alarm, time FROM readings WHERE system = 'print_farm' AND source_id = 'PRN-01'
+                        AND metric = 'printer.chamberTemperature' AND time <= '2026-11-26T14:32:00Z'
+                        ORDER BY time DESC LIMIT 1""").fetchone()
+    check("consumers historian: at 14:32 the 14:30 reading, 63.5 Cel, alarm", row == (63.5, 1, "2026-11-26T14:30:00Z"), str(row))
+    db.close()
+moment = [e for e in shift if e["time"] <= "2026-11-26T14:30:00Z"]
+board = dashboard.Board([HERE / "contracts/base_17/view.json"])
+for e in moment:
+    board.apply(e)
+s = twinlib.open_stage(CP / "17" / "twin.usda")
+apply(quiet_client(s, view17), moment)
+shown = {key[1]: entry["metrics"]["printer.chamberTemperature"]["alarm"] for key, entry in board.keys.items()}
+check("consumers dashboard and OpenUSD client agree at 14:30",
+      shown == {"PRN-01": True, "PRN-02": False} and light(s) == (0.9, 0.05, 0.02)
+      and live(s) == 63.5 and round(live(s, P2), 1) == 42.1, f"{shown} {light(s)} {live(s)}")
+check("consumers dashboard page shows the alarm", "ALARM" in board.body() and "PRN-02" in board.body())
+
 # ---- 18 representations ---------------------------------------------------------------
 type_layer = Sdf.Layer.FindOrOpen(str(CP / "18" / "printer_type.usda"))
 check("18 no Geometry outside the variant set", type_layer.GetPrimAtPath("/Printer/Geometry") is None)

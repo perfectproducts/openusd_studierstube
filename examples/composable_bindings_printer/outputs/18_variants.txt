@@ -1,5 +1,5 @@
 $ uv run scripts/variant_demo.py checkpoints/18/twin.usda
-/World/Shopfloor/Printer_01 representation=simplified Geometry children=['Envelope'] size=(1.0, 1.0, 1.65)
+/World/Shopfloor/Printer_01 representation=simplified Geometry children=['Cabinet', 'Chamber', 'Lid', 'Bed', 'Gantry', 'Nozzle', 'Screen'] size=(1.0, 1.0, 1.65)
     identity unchanged=True  StatusLight=True  live:chamberTemperature=65.0  resolves=[Sdf.Path('/World/Shopfloor/Printer_01')]
 /World/Shopfloor/Printer_01 representation=simulation Geometry children=['CabinetCollider', 'ChamberCollider'] size=(1.0, 1.0, 1.65)
     identity unchanged=True  StatusLight=True  live:chamberTemperature=65.0  resolves=[Sdf.Path('/World/Shopfloor/Printer_01')]

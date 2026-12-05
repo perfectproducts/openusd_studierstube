@@ -1,0 +1,2 @@
+$ uv run scripts/dashboard.py render out/shift_events.jsonl --view contracts/base_17/view.json --until 2026-11-26T14:30:00Z
+wrote out/dashboard.html (104 events, 2 binding keys)

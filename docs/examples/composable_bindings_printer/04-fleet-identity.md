@@ -29,6 +29,9 @@ We need two new files:
 
 `over` means "if this prim exists, add these opinions"; it never creates geometry. The key under `sourceIds` names the **issuing system**, and `id` is that system's own identifier, taken verbatim. This is the convention of the reference sample (`assetInfo.sourceIds.<source>.id`), inspired by [OpenUSD-proposals#105](https://github.com/PixarAnimationStudios/OpenUSD-proposals/pull/105). It is not a ratified OpenUSD schema.
 
+!!! info "What `assetInfo` is in OpenUSD"
+    `assetInfo` is a standard metadata dictionary that any prim or property can carry. The [OpenUSD glossary entry *AssetInfo*](https://openusd.org/release/glossary.html#usdglossary-assetinfo) describes it: it is meant for asset identification and management, it survives composition and even flattening, and it is **advisory**, so the OpenUSD core never reads it while composing a stage. The glossary names four core keys (`identifier`, `name`, `payloadAssetDependencies`, `version`), which [`UsdModelAPI`](https://openusd.org/release/api/class_usd_model_a_p_i.html#Usd_Model_AssetInfo) gives their own accessors. Any other key is allowed, which is what lets us add `serialNumber` (chapter 02) and `sourceIds`. We read and write the dictionary with [`UsdObject.GetAssetInfo`, `GetAssetInfoByKey` and `SetAssetInfoByKey`](https://openusd.org/release/api/class_usd_object.html). Each layer authors only its own keys, and composition merges the dictionaries key by key, as the next section shows.
+
 We're not adding telemetry yet: this chapter is only about identity.
 
 ## See how it composes

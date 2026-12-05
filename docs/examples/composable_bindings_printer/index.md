@@ -49,6 +49,7 @@ None of our systems knows about 3D, and none of them knows the others' IDs. What
 The print shop is the setting; the subject is how to connect a 3D scene to the systems an organization already has. Along the way we want to show:
 
 * **One printer, many names.** The same machine is `SN-2026-001` on its type plate, `PRN-01` in the fleet manager, `EQ-4711` in the ERP, `M-0815` in maintenance and `/World/Shopfloor/Printer_01` on the stage. Each system adds its own ID in its own layer, and none overwrites another. *Chapters 02–08.*
+* **A star, not a web.** Each system connects once, to one integration layer in the middle, instead of to every other system. Three sources and three consumers need six connections, not nine, and meaning (what's valid, what's an alarm, which colour) is defined once and is the same everywhere. This is the core idea of the white paper. *[Part 2](part2.md#a-star-not-a-web), chapters 10–13.*
 * **Readings find their printer by identity, not by path.** A reading for `(print_farm, PRN-01)` reaches the right prim through the composed bindings. No system ever needs to know a prim path. *Chapters 08 and 12.*
 * **Live values stay out of the files.** A temperature lives in the session layer and is never saved into a scene file. *Chapters 09 and 12.*
 * **Meaning is decided once.** When a chamber temperature counts as an alarm, and which colour it shows, is decided in one place, so every client, the 3D view included, agrees. *Chapters 13 and 14.*
@@ -86,7 +87,7 @@ We'll start by meeting the people behind each layer, then work through four part
 |---|---|---|
 | 0 · The project | [00](00-who-brings-what.md) | the roles, the phases and the hand-offs |
 | 1 · OpenUSD first | [01](01-product-asset.md)–[09](09-session-state.md) | product type, identity, placement, three binding layers, muting, an index, session state |
-| 2 · Connect to the physical world | [10](10-fleet-adapter.md)–[14](14-presentation.md) | adapter, measurement contract, live events on the stage, alarm rule, status color |
+| 2 · Connect to the physical world | [10](10-fleet-adapter.md)–[14](14-presentation.md), [consumers](consumers.md) | adapter, measurement contract, live events on the stage, alarm rule, status color, a dashboard and a historian |
 | 3 · Extend by composition | [15](15-additional-measurement.md)–[18](18-variants.md) | a second metric, a second system, a second printer, alternative representations |
 | 4 · Synthesis | [Architecture](architecture.md), [Hands-on recap](exercises.md) | the whole picture and a final exercise |
 

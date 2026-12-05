@@ -75,7 +75,7 @@ Every file on disk stays unchanged.
 
 ## Where we are
 
-We now have the whole OpenUSD side: identities, an index, and a place for transient state. What's missing is real data. In the next chapter, let's start Part 2 and bring a reading from the fleet manager into a common pipeline with an adapter.
+We now have the whole OpenUSD side: identities, an index, and a place for transient state. What's missing is real data. In the next chapter, let's start [Part 2](part2.md) and bring a reading from the fleet manager into a common pipeline with an adapter.
 
 !!! question "Discussion"
     If transient values are never saved, how would you show "the temperature at 14:32 yesterday"? (Hint: that is a question for the source system's history, not for OpenUSD. See [Architecture](architecture.md).)
