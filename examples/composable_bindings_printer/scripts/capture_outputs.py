@@ -34,7 +34,7 @@ def save(name, command, text):
     (OUT / f"{name}.txt").write_text(f"$ {command}\n{text.rstrip()}\n", newline="\n", encoding="utf-8")
 
 
-def screenshot(page, target, size="1080,262"):
+def screenshot(page, target, size="1100,430"):
     """Picture of an HTML page with a headless Edge or Chrome, if one is installed."""
     browsers = [r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
                 r"C:\Program Files\Google\Chrome\Application\chrome.exe", "google-chrome", "chromium", "msedge"]
