@@ -87,7 +87,7 @@ class Board:
         row = (f'<tr><th>{html.escape(display.get("title", metric))}</th>'
                f'<td class="value">{value} <small>{html.escape(m["unit"] or "")}</small></td><td>{badge}</td></tr>')
         if display.get("kind", "gauge") == "gauge":
-            row += f'<tr><td colspan="3">{chart(m["trend"], m["unit"] or "", decimals)}</td></tr>'
+            row += f'<tr><td colspan="3">{chart(m["trend"], m["unit"] or "", decimals, display.get("range"))}</td></tr>'
         return row
 
 
@@ -98,8 +98,12 @@ def nice_step(span, ticks=5):
     return next(f * power for f in (1, 2, 5, 10) if f * power >= raw)
 
 
-def chart(trend, unit, decimals=1, width=460, height=190):
+def chart(trend, unit, decimals=1, value_range=None, width=460, height=190):
     """Line chart of the readings over time, with axes and gridlines.
+
+    The value axis is fixed: the display's range from view.json (the same range
+    the gauge uses), or 0 up to a round number above the highest reading. Fixed
+    axes keep charts comparable, between printers and from one refresh to the next.
 
     Shaded red: periods the edge flagged as alarms. The chart draws no threshold
     line, because the dashboard doesn't know the threshold; it shows decisions.
@@ -112,11 +116,10 @@ def chart(trend, unit, decimals=1, width=460, height=190):
     w, h = width - left - right, height - top - bottom
     t0, t1 = points[0][0], points[-1][0]
     seconds = max((t1 - t0).total_seconds(), 1)
-    step = nice_step(max(values) - min(values))
-    low = math.floor(min(values) / step) * step
-    high = math.ceil(max(values) / step) * step
-    if high == low:
-        low, high = low - step, high + step
+    low, high = value_range or (0, max(values))
+    low, high = min(low, min(values)), max(high, max(values))  # never cut a reading off
+    step = nice_step(high - low)
+    low, high = math.floor(low / step) * step, math.ceil(high / step) * step
 
     def x(t):
         return left + w * (t - t0).total_seconds() / seconds
