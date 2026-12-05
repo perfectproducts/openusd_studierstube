@@ -1,7 +1,7 @@
 """A minimal dashboard: one more consumer of the edge's public events.
 
 It shows, for every binding key (source system, source ID), the latest reading
-of each metric, the alarm decision that came with it, a trend, and the colour
+of each metric, the alarm decision that came with it, a chart over time, and the colour
 that view.json assigns. It knows nothing about OpenUSD: no stage, no prim path,
 and it never evaluates a threshold. Titles, ranges and colours come from the same
 view.json files the OpenUSD client uses; alarms come from the events.
@@ -20,9 +20,11 @@ dashboard, not the reference sample's console or ovui client.
 import argparse
 import html
 import json
+import math
 import sys
 import threading
 import time
+from datetime import timedelta
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -30,7 +32,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import eventlib  # noqa: E402  (no OpenUSD in here)
 
 HERE = Path(__file__).resolve().parent.parent
-TREND = 80  # readings per metric kept for the trend line
+TREND = 500  # readings per metric kept for the chart
 
 
 class Board:
@@ -54,7 +56,7 @@ class Board:
             for metric, (value, unit) in values.items():
                 m = entry["metrics"].setdefault(metric, {"trend": []})
                 m.update(value=value, unit=unit, alarm=alarms.get(metric), time=observed)
-                m["trend"] = (m["trend"] + [(value, alarms.get(metric))])[-TREND:]
+                m["trend"] = (m["trend"] + [(observed, value, alarms.get(metric))])[-TREND:]
 
     def body(self):
         with self.lock:
@@ -82,27 +84,78 @@ class Board:
         value = "–" if m["value"] is None else f'{m["value"]:.{decimals}f}'
         badge = {True: '<span class="badge on">ALARM</span>', False: '<span class="badge off">ok</span>',
                  None: '<span class="badge none" title="no alarm rule for this metric">–</span>'}[m["alarm"]]
-        trend = sparkline(m["trend"]) if display.get("kind", "gauge") == "gauge" else ""
-        return (f'<tr><th>{html.escape(display.get("title", metric))}</th>'
-                f'<td class="value">{value} <small>{html.escape(m["unit"] or "")}</small></td>'
-                f'<td>{badge}</td><td>{trend}</td></tr>')
+        row = (f'<tr><th>{html.escape(display.get("title", metric))}</th>'
+               f'<td class="value">{value} <small>{html.escape(m["unit"] or "")}</small></td><td>{badge}</td></tr>')
+        if display.get("kind", "gauge") == "gauge":
+            row += f'<tr><td colspan="3">{chart(m["trend"], m["unit"] or "", decimals)}</td></tr>'
+        return row
 
 
-def sparkline(trend, width=150, height=40, pad=4):
-    """The recent readings, scaled to their own range. Red dots: readings the edge flagged as alarms."""
-    points = [v for v, _ in trend if v is not None]
-    if len(points) < 2:
+def nice_step(span, ticks=5):
+    """A round step (1, 2 or 5 times a power of ten) that divides span into about `ticks` parts."""
+    raw = (span or 1) / ticks
+    power = 10 ** math.floor(math.log10(raw))
+    return next(f * power for f in (1, 2, 5, 10) if f * power >= raw)
+
+
+def chart(trend, unit, decimals=1, width=460, height=190):
+    """Line chart of the readings over time, with axes and gridlines.
+
+    Shaded red: periods the edge flagged as alarms. The chart draws no threshold
+    line, because the dashboard doesn't know the threshold; it shows decisions.
+    """
+    points = [(eventlib.iso_time(t), v, alarm) for t, v, alarm in trend]
+    values = [v for _, v, _ in points if v is not None]
+    if len(values) < 2:
         return ""
-    low, high = min(points), max(points)
-    step = (width - 2 * pad) / (len(trend) - 1)
+    left, right, top, bottom = 44, 12, 10, 34
+    w, h = width - left - right, height - top - bottom
+    t0, t1 = points[0][0], points[-1][0]
+    seconds = max((t1 - t0).total_seconds(), 1)
+    step = nice_step(max(values) - min(values))
+    low = math.floor(min(values) / step) * step
+    high = math.ceil(max(values) / step) * step
+    if high == low:
+        low, high = low - step, high + step
 
-    def xy(i, v):
-        return pad + i * step, pad + (height - 2 * pad) * (1 - (v - low) / ((high - low) or 1))
-    line = " ".join("%.1f,%.1f" % xy(i, v) for i, (v, _) in enumerate(trend) if v is not None)
-    dots = "".join('<circle cx="%.1f" cy="%.1f" r="2.5"/>' % xy(i, v)
-                   for i, (v, alarm) in enumerate(trend) if v is not None and alarm)
-    return (f'<svg class="trend" width="{width}" height="{height}" viewBox="0 0 {width} {height}">'
-            f'<polyline points="{line}"/>{dots}</svg>')
+    def x(t):
+        return left + w * (t - t0).total_seconds() / seconds
+
+    def y(v):
+        return top + h * (1 - (v - low) / (high - low))
+    out = []
+    # alarm periods, from the edge's decisions: from one reading to the next
+    for i, (t, v, alarm) in enumerate(points):
+        if alarm:
+            x0 = x(points[i - 1][0]) if i else x(t)
+            x1 = x(points[i + 1][0]) if i + 1 < len(points) else x(t)
+            out.append(f'<rect class="alarmband" x="{(x0 + x(t)) / 2:.1f}" y="{top}" '
+                       f'width="{(x1 - x0) / 2:.1f}" height="{h}"/>')
+    # value axis: gridlines and labels
+    v = low
+    while v <= high + step / 2:
+        out.append(f'<line class="grid" x1="{left}" x2="{left + w}" y1="{y(v):.1f}" y2="{y(v):.1f}"/>'
+                   f'<text class="tick" x="{left - 6}" y="{y(v) + 4:.1f}" text-anchor="end">{v:g}</text>')
+        v += step
+    # time axis: ticks on round minutes
+    minutes = next(m for m in (10, 15, 30, 60, 120, 180, 240, 360, 720) if seconds / 60 / m <= 6)
+    tick = t0.replace(hour=0, minute=0, second=0, microsecond=0)  # every step divides a day
+    while tick < t0:
+        tick += timedelta(minutes=minutes)
+    while tick <= t1:
+        out.append(f'<line class="axis" x1="{x(tick):.1f}" x2="{x(tick):.1f}" y1="{top + h}" y2="{top + h + 4}"/>'
+                   f'<text class="tick" x="{x(tick):.1f}" y="{top + h + 16}" text-anchor="middle">{tick:%H:%M}</text>')
+        tick += timedelta(minutes=minutes)
+    out.append(f'<line class="axis" x1="{left}" x2="{left + w}" y1="{top + h}" y2="{top + h}"/>'
+               f'<line class="axis" x1="{left}" x2="{left}" y1="{top}" y2="{top + h}"/>')
+    out.append(f'<text class="label" x="{left + w}" y="{height - 2}" text-anchor="end">time (UTC), {t0:%Y-%m-%d}</text>'
+               f'<text class="label" x="10" y="{top + h / 2:.1f}" text-anchor="middle" '
+               f'transform="rotate(-90 10 {top + h / 2:.1f})">{html.escape(unit)}</text>')
+    line = " ".join(f"{x(t):.1f},{y(v):.1f}" for t, v, _ in points if v is not None)
+    out.append(f'<polyline class="series" points="{line}"/>')
+    out.extend(f'<circle class="alarmdot" cx="{x(t):.1f}" cy="{y(v):.1f}" r="2.5"><title>{t:%H:%M} {v:.{decimals}f} {html.escape(unit)} ALARM</title></circle>'
+               for t, v, alarm in points if v is not None and alarm)
+    return f'<svg class="chart" width="{width}" height="{height}" viewBox="0 0 {width} {height}">{"".join(out)}</svg>'
 
 
 STYLE = """
@@ -116,7 +169,10 @@ h2{font-size:18px;margin:0 0 8px;display:flex;align-items:center;gap:8px}h2 smal
 table{border-collapse:collapse}th{text-align:left;font-weight:normal;color:#4b5563;padding:4px 12px 4px 0;white-space:nowrap}
 td{padding:4px 8px}.value{font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .badge{font-size:11px;padding:2px 6px;border-radius:4px}.on{background:#dc2626;color:white}.off{background:#dcfce7;color:#166534}
-.none{color:#9ca3af}.trend polyline{fill:none;stroke:#2563eb;stroke-width:1.5}.trend circle{fill:#dc2626}
+.none{color:#9ca3af}
+.chart text{font-size:11px;fill:#6b7280}.chart .label{font-size:11px;fill:#4b5563}
+.chart .grid{stroke:#e5e7eb}.chart .axis{stroke:#9ca3af}
+.chart .series{fill:none;stroke:#2563eb;stroke-width:1.6}.chart .alarmdot{fill:#dc2626}.chart .alarmband{fill:#fee2e2}
 """
 
 

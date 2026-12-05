@@ -65,15 +65,15 @@ The answer says which reading it is based on and how old that reading was, rathe
 
 ## The dashboard
 
-The dashboard shows the latest reading per binding key, its alarm decision, a trend, and the colour that `view.json` assigns. Here is the shift as of 14:30:
+The dashboard shows the latest reading per binding key, its alarm decision, a chart of the readings over time, and the colour that `view.json` assigns. Here is the shift as of 14:30:
 
 ```powershell
 uv run scripts/dashboard.py render out/shift_events.jsonl --view contracts/base_17/view.json --until 2026-11-26T14:30:00Z
 ```
 
-![The dashboard at 14:30: PRN-01 at 63.5 °C with a red ALARM badge and a red colour swatch, PRN-02 at 42.1 °C, ok, with a blue swatch](img/dashboard_1430.png)
+![The dashboard at 14:30: PRN-01 at 63.5 °C with a red ALARM badge, a red colour swatch and the alarm period shaded in its chart; PRN-02 at 42.1 °C, ok, with a blue swatch and its lunchtime dip](img/dashboard_1430.png)
 
-The red dots on the trend are the readings the edge flagged as alarms. The colour swatch next to each name is the same gradient the OpenUSD client uses for the status light, from the same `view.json`. To watch it update, serve it as a live page and replay the shift, two readings per second:
+In the chart, the red dots are the readings the edge flagged as alarms, and the shaded band is the period they cover. There is no threshold line: the dashboard doesn't know the threshold, it shows the edge's decisions. The colour swatch next to each name is the same gradient the OpenUSD client uses for the status light, from the same `view.json`. To watch it update, serve it as a live page and replay the shift, two readings per second:
 
 ```powershell
 uv run scripts/dashboard.py serve --events out/shift_events.jsonl --view contracts/base_17/view.json
