@@ -146,7 +146,7 @@ def contract(x, y, items):
 
 def figure(number, title, layers, lines, items, light, caption):
     stack_svg, bottom = layer_stack(layers)
-    card_w = 250 if items is None else 222
+    card_w = 250 if items is None else 232
     card_svg, card_bottom = card(384, 58, card_w, lines, light, "/Printer (type)" if number == 1 else "Printer_01")
     contract_svg, contract_bottom = contract(624, 76, items) if items else ("", 0)
     height = max(bottom, card_bottom, contract_bottom) + 40
@@ -201,9 +201,11 @@ def chapter(n):
     if n >= 14:
         lines.append(("StatusLight: red", "session", n == 14))
     if n >= 15:
-        lines.append(("live:nozzleTemperature = 245 °C", "session", n == 15))
+        lines.append(("live:nozzleTemperature = 255 °C" if n == 15 else "live:nozzleTemperature = 240 °C", "session", n == 15))
+        lines.append(("live:filamentRemaining = 220 g PLA" if n == 15 else "live:filamentRemaining = 1000 g PETG-CF",
+                      "session", n in (15, 16)))
     if n >= 16:
-        lines.append(("ERP purchase price = 4500 (illustrative)", "session", n == 16))
+        lines.append(("ERP: SO-2041 needs 380 g PETG-CF", "session", n == 16))
     if n >= 17:
         lines.append(("Printer_02: PRN-02, 42 °C, blue", "printer_02", n == 17))
     if n >= 18:
@@ -219,7 +221,7 @@ def chapter(n):
         if n >= 14:
             items.append(("view.json: 40-60 °C blue..red", n == 14))
         if n >= 15:
-            items.append(("+ nozzle fragment, alarm > 250", n == 15))
+            items.append(("+ extruder fragment, alarm > 250", n == 15))
         if n >= 16:
             items.append(("+ erp fragment, adapters/erp.json", n == 16))
         if n >= 17:

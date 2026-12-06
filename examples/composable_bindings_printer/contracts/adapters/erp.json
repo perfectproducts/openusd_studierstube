@@ -1,12 +1,18 @@
 {
   "version": 1,
   "source": "erp",
-  "event_type": "org.example.erp.asset.v1",
+  "event_type": "org.example.erp.order.v1",
   "id_field": "equipment_no",
   "time_field": "changed_at",
   "event_id_field": "document",
   "values": {
-    "erp.purchasePrice": "purchase.price"
+    "erp.nextOrderFilament": "next_order.filament_g"
   },
-  "alarms": {}
+  "alarms": {},
+  "attributes": {
+    "erp.nextOrderFilament": {
+      "material": "next_order.material",
+      "order": "next_order.order"
+    }
+  }
 }

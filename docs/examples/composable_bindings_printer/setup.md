@@ -10,7 +10,7 @@ Let's get the files and tools ready first. Everything lives in [`examples/compos
 ```powershell
 cd examples/composable_bindings_printer   # from the zip: cd composable_bindings_printer
 uv sync                                   # usd-core 26.11, Python 3.11-3.13
-uv run scripts/validate_examples.py       # 305 checks over all checkpoints
+uv run scripts/validate_examples.py       # 316 checks over all checkpoints
 ```
 
 Run every command in this tutorial from that folder (`examples/composable_bindings_printer` in the repository, `composable_bindings_printer` from the zip). The commands work the same way in PowerShell and in bash, including Git Bash on Windows. The live part of chapters 10–17 calls the reference sample as `uv run python reference_sample/reference.py`, so it runs with the example's own Python (from `uv sync`) whatever `python` points at on your machine, for example a pyenv shim with no version set.
@@ -71,13 +71,13 @@ Furniture: NVIDIA SimReady Assets `table_metal_stainless_a03`, `storage_shelf_ba
 
 ### The reference sample (Part 2 onwards)
 
-Chapters 10–17 use NVIDIA's [composable-bindings reference sample](https://github.com/NVIDIA-Omniverse/omniverse-labs/tree/main/samples/composable-bindings-reference-sample) v0.3.0. It comes with the example, in `reference_sample/`: an unmodified copy of the parts the tutorial runs (service, edge, adapter, console client), under the sample's Apache-2.0 license. It needs Python 3.9+ and no pip install, so there is nothing to set up. Let's check that it starts:
+Chapters 10–17 use NVIDIA's [composable-bindings reference sample](https://github.com/NVIDIA-Omniverse/omniverse-labs/tree/main/samples/composable-bindings-reference-sample) v0.3.0. It comes with the example, in `reference_sample/`: a copy of the parts the tutorial runs (service, edge, adapter, console client), under the sample's Apache-2.0 license. v0.3.0 is our starting point, and the tutorial extends it in one place: from chapter 15 on, a reading may carry **text attributes** next to its number, such as the material of a spool (see [chapter 15](15-additional-measurement.md#carry-text-next-to-a-number)). It needs Python 3.9+ and no pip install, so there is nothing to set up. Let's check that it starts:
 
 ```powershell
 uv run python reference_sample/reference.py --help
 ```
 
-`reference_sample/UPSTREAM.md` names the upstream commit (`4d41d90`, 2026-11-18) and lists what was left out (the Kit and dashboard clients, the docs and the tests). To explore those, clone the sample from GitHub.
+`reference_sample/UPSTREAM.md` names the upstream commit (`4d41d90`, 2026-11-18), lists the files the tutorial changed, and what was left out (the Kit and dashboard clients, the docs and the tests). To explore those, clone the sample from GitHub.
 
 Each OpenUSD step of Part 2 can also be followed **without** the service: `scripts/offline_edge.py` is a clearly labeled offline stand-in that turns native records into public events in the sample's envelope. The [validation report](validation.md) states exactly what was run and what was not.
 

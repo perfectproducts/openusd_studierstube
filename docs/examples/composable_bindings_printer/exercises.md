@@ -32,9 +32,9 @@ Then we work through the table:
 
 | # | Do | Predict |
 |---|---|---|
-| B1 | `adapt` with `contracts/readings/ch15_nozzle.jsonl` (nozzle mapping) | Accepted? *(no: the event type is not declared yet)* |
-| B2 | `configure --add contracts/nozzle_15`, then repeat B1 | Accepted now; which reading raises an alarm? *(255)* |
-| B3 | `configure --add contracts/nozzle_15` a second time | *(no change: the same path is only added once; the sample's `compose()` rejects a genuinely duplicate event type)* |
+| B1 | `adapt` with `contracts/readings/ch15_extruder.jsonl` (extruder mapping) | Accepted? *(no: the event type is not declared yet)* |
+| B2 | `configure --add contracts/extruder_15`, then repeat B1 | Accepted now; which reading raises an alarm? *(255)* |
+| B3 | `configure --add contracts/extruder_15` a second time | *(no change: the same path is only added once; the sample's `compose()` rejects a genuinely duplicate event type)* |
 | B4 | `adapt` with `contracts/readings/ch17_print_farm.jsonl` | Which status light is red? *(Printer_01, 65 °C; Printer_02 at 42 °C is mostly blue)* |
 
 ### B5 · The key experiment: data without identity

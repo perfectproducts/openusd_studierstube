@@ -91,8 +91,8 @@ def main():
     save("11_event", "uv run " + " ".join(args), json.dumps(json.loads(text), indent=2))
     args, text = edge("contracts/base_11", "contracts/adapters/print_farm.json", "contracts/readings/ch11_rejected.jsonl")
     save("11_rejected", "uv run " + " ".join(args), text)
-    args, text = edge("contracts/base_11", "contracts/adapters/print_farm_nozzle.json",
-                      "contracts/readings/ch15_nozzle.jsonl")
+    args, text = edge("contracts/base_11", "contracts/adapters/print_farm_extruder.json",
+                      "contracts/readings/ch15_extruder.jsonl")
     save("11_undeclared_metric", "uv run " + " ".join(args), text)
 
     make_events.main(["all"])     # the same event files the pages tell readers to build
@@ -131,6 +131,9 @@ def main():
     cmd("consumers_apply", "scripts/live_state.py", "apply", "checkpoints/17/twin.usda", f"out/{make_events.SHIFT_MOMENT_FILE}",
         "--view", "contracts/base_17/view.json", "--snapshot", "out/shift_snapshot")
     screenshot(WORK / "dashboard.html", IMG / "dashboard_1430.png")
+    run(["scripts/dashboard.py", "history", "--view", "contracts/base_17/view.json",
+         "--at", make_events.SHIFT_MOMENT, "--output", "out/history.html"])
+    screenshot(WORK / "history.html", IMG / "history_1430.png", size="1100,900")
 
     cmd("18_tree", "scripts/inspect_bindings.py", "checkpoints/18/twin.usda", "--tree", "4")
     cmd("18_variants", "scripts/variant_demo.py", "checkpoints/18/twin.usda")

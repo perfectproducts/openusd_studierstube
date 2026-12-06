@@ -1,1 +1,1 @@
-{"equipment_no":"EQ-4711","document":"erp-doc-1601","changed_at":"2026-11-27T09:06:00Z","purchase":{"price":4500,"currency":"EUR"}}
+{"equipment_no":"EQ-4711","document":"erp-doc-1601","changed_at":"2026-11-27T09:06:00Z","next_order":{"order":"SO-2041","material":"PETG-CF","filament_g":380}}

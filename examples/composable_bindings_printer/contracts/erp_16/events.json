@@ -8,15 +8,19 @@
   ],
   "events": [
     {
-      "type": "org.example.erp.asset.v1",
+      "type": "org.example.erp.order.v1",
       "source": "erp",
       "assets": [
         "EQ-4711"
       ],
       "metrics": [
         {
-          "name": "erp.purchasePrice",
-          "unit": "EUR"
+          "name": "erp.nextOrderFilament",
+          "unit": "g",
+          "attributes": [
+            "material",
+            "order"
+          ]
         }
       ]
     }

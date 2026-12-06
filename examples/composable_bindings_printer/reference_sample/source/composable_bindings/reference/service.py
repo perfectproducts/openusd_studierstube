@@ -7,7 +7,7 @@ import threading
 import time
 import uuid
 from collections import OrderedDict
-from .config import number, source_key, split_event_definitions, validate_configuration
+from .config import MAX_ATTRIBUTE_TEXT, number, source_key, split_event_definitions, validate_configuration
 from .model import SCHEMA, attrs, decode, timestamp
 
 
@@ -34,13 +34,23 @@ class Edge:
             raise ValueError('Only declared source-owned alarms may be supplied')
         if any(value is not None and type(value) is not bool for value in alarms.values()):
             raise ValueError('Source alarms must be true, false or null')
+        # Tutorial extension (not in upstream v0.3.0): declared text attributes, verbatim.
+        texts = raw.get('attributes', {})
+        declared = {m['name']: set(m.get('attributes', ())) for m in spec['metrics']}
+        if not isinstance(texts, dict) or any(name not in declared or not isinstance(given, dict)
+                                              or set(given) - declared[name] for name, given in texts.items()):
+            raise ValueError('Only declared attributes of declared metrics may be supplied')
+        if any(text is not None and (not isinstance(text, str) or not 1 <= len(text) <= MAX_ATTRIBUTE_TEXT)
+               for given in texts.values() for text in given.values()):
+            raise ValueError('Attribute values must be short strings or null')
         metrics = []
         for m in spec["metrics"]:
             value = raw["values"].get(m["name"])
             if value is not None and not number(value):
                 raise ValueError("Measurement must be finite or absent")
+            given = {k: v for k, v in texts.get(m["name"], {}).items() if v is not None}
             p = {"timeUnixNano": str(round(observed * 1e9)),
-                 "attributes": attrs(quality="missing" if value is None else "good")}
+                 "attributes": attrs(quality="missing" if value is None else "good", **given)}
             p.update({"flags": 1} if value is None else {"asDouble": float(value)})
             metrics.append({"name": m["name"], "unit": m["unit"], "gauge": {"dataPoints": [p]}})
             if m.get('condition') or m.get('alarm') == 'source':

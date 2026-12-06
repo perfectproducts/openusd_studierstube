@@ -3,3 +3,5 @@ assets/vendor/
 __pycache__/
 .venv/
 out/
+.venv-viewer/
+imgui.ini

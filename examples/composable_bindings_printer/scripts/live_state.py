@@ -33,6 +33,7 @@ from pathlib import Path
 from pxr import Usd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import eventlib  # noqa: E402
 import twinlib  # noqa: E402
 
 
@@ -54,6 +55,7 @@ class LiveClient:
 
     def apply_event(self, event):
         system, source_id, observed, values, alarms = twinlib.decode_event(event)
+        texts = twinlib.event_attributes(event)
         key = (system, source_id)
         for metric, (value, unit) in values.items():
             self.latest[(system, source_id, metric)] = value
@@ -61,6 +63,7 @@ class LiveClient:
         parts = []
         for metric, (value, unit) in values.items():
             text = f"{metric}=missing" if value is None else f"{metric}={value:g} {unit}"
+            text += "".join(f" {k}={v}" for k, v in texts.get(metric, {}).items())
             if metric in alarms:
                 text += {True: " ALARM", False: " (alarm: no)", None: " (alarm: unknown)"}[alarms[metric]]
             parts.append(text)
@@ -72,22 +75,36 @@ class LiveClient:
         for path in paths:
             for metric, (value, _unit) in values.items():
                 twinlib.set_live_value(self.stage, path, metric, value)
+                for name, text in texts.get(metric, {}).items():
+                    twinlib.set_live_text(self.stage, path, metric, name, text)
             spec = self.colors(system, source_id)
             if spec is not None and spec.get("metric") in values:
-                rgb = self._color(spec, values[spec["metric"]][0], alarms.get(spec["metric"]))
+                rgb = eventlib.status_color(spec, values[spec["metric"]][0], alarms.get(spec["metric"]))
                 twinlib.set_status_color(self.stage, path, rgb)
         self.written.setdefault(key, set()).update(paths)
         print(f"{observed} {system}/{source_id}: {summary} -> {', '.join(str(p) for p in paths)}")
         return paths
 
-    @staticmethod
-    def _color(spec, value, alarm):
-        if spec.get("mode", "state") == "gradient":
-            return twinlib.gradient_color(value, spec)
-        state = "unknown" if alarm is None else ("alarm" if alarm else "normal")
-        return tuple(spec["colors"][state])
+    def apply_packet(self, packet):
+        """One packet of the stream: a snapshot replaces the state, an event adds to it."""
+        if packet["kind"] == "snapshot":
+            if "view" in packet:
+                self.view = packet["view"] or {}
+            print(f"-- snapshot ({packet.get('reason')}), config revision {packet.get('config_revision')}")
+            self.reset()
+            for event in packet["events"]:
+                self.apply_event(event)
+        elif packet["kind"] == "event":
+            self.apply_event(packet["event"])
 
-    def forget(self, key):
+    def reset(self):
+        """Drop all state this client wrote. A snapshot is the complete current state, so
+        whatever is not in it, for example a reading from a later moment, must go."""
+        for key in list(self.written):
+            self.forget(key, quiet=True)
+        self.latest.clear()
+
+    def forget(self, key, quiet=False):
         """A binding disappeared: remove our stale state from prims we wrote to."""
         for path in self.written.pop(key, set()):
             removed = twinlib.clear_live_values(self.stage, path)
@@ -96,7 +113,8 @@ class LiveClient:
                 spec = twinlib.presentation_layer(self.stage).GetPrimAtPath(light.GetPath())
                 if spec is not None and "primvars:displayColor" in spec.properties:
                     spec.RemoveProperty(spec.properties["primvars:displayColor"])
-            print(f"  stale state cleared on {path}: {removed}")
+            if not quiet:
+                print(f"  stale state cleared on {path}: {removed}")
 
     def rebuild(self):
         """Call after layer muting, variant or other stage changes."""
@@ -185,9 +203,8 @@ def cmd_apply(a):
             client.mute(item["mute"])
         elif "unmute" in item:
             client.unmute(item["unmute"])
-        elif item.get("kind") == "snapshot":
-            for event in item["events"]:
-                client.apply_event(event)
+        elif item.get("kind") in ("snapshot", "event"):
+            client.apply_packet(item)
         else:
             client.apply_event(item.get("event", item))
     print("composed state:")
@@ -212,14 +229,7 @@ def cmd_listen(a):
                 break
             if not line.startswith(b"data: "):
                 continue  # heartbeat
-            packet = json.loads(line[6:])
-            if packet["kind"] == "snapshot":
-                client.view = packet.get("view") or {}
-                print(f"-- snapshot ({packet['reason']}), config revision {packet.get('config_revision')}")
-                for event in packet["events"]:
-                    client.apply_event(event)
-            else:
-                client.apply_event(packet["event"])
+            client.apply_packet(json.loads(line[6:]))
     print("composed state:")
     client.report()
     if a.snapshot:

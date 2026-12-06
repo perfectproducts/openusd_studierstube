@@ -36,8 +36,8 @@ Like any business of our size, we already run several information systems, and e
 
 | Our system | What we use it for | Printer 1 is called | What it sends in this tutorial |
 |---|---|---|---|
-| **Fleet manager** (print farm) | running print jobs on the machines and watching their state | `PRN-01` | chamber temperature (chapters 10–14), nozzle temperature (chapter 15) |
-| **ERP** | purchasing, accounting, our equipment records | `EQ-4711` | the purchase price (chapter 16) |
+| **Fleet manager** (print farm) | running print jobs on the machines and watching their state | `PRN-01` | chamber temperature (chapters 10–14), nozzle temperature and the loaded spool (chapter 15) |
+| **ERP** | purchasing, accounting, our equipment records | `EQ-4711` | the next order and the filament it needs (chapter 16) |
 | **Maintenance** | planning service and keeping service records | `M-0815` | nothing yet: the ID is bound, but no data is connected |
 
 The printers themselves come from a **manufacturer**, the one party outside our organization. It describes the model once for all its customers; NVIDIA's SimReady printer plays that part here.

@@ -9,6 +9,7 @@ import contextlib
 import io
 import json
 import os
+import queue
 import subprocess
 import sys
 from pathlib import Path
@@ -266,18 +267,37 @@ check("14 color authored in a layer under the session layer, not in files",
           s.GetPrimAtPath(P1 + "/StatusLight").GetAttribute("primvars:displayColor").GetPropertyStack()))
 
 # ---- 15 / 16 additive measurement and second system ---------------------------------
-nozzle, _, _ = offline_events("contracts/base_14", "contracts/adapters/print_farm_nozzle.json",
-                              "contracts/readings/ch15_nozzle.jsonl", ["contracts/nozzle_15"])
+nozzle, _, _ = offline_events("contracts/base_14", "contracts/adapters/print_farm_extruder.json",
+                              "contracts/readings/ch15_extruder.jsonl", ["contracts/extruder_15"])
 erp, _, _ = offline_events("contracts/base_14", "contracts/adapters/erp.json", "contracts/readings/ch16_erp.jsonl",
-                           ["contracts/nozzle_15", "contracts/erp_16"])
+                           ["contracts/extruder_15", "contracts/erp_16"])
 check("15 nozzle alarm: 245 -> false, 255 -> true",
       [twinlib.decode_event(e)[4]["printer.nozzleTemperature"] for e in nozzle] == [False, True])
+swap, _, _ = offline_events("contracts/base_14", "contracts/adapters/print_farm_extruder.json",
+                            "contracts/readings/ch16_spool_swap.jsonl", ["contracts/extruder_15", "contracts/erp_16"])
+check("15 filament remaining carries the material as a text attribute",
+      [twinlib.event_attributes(e)["printer.filamentRemaining"] for e in nozzle] == [{"material": "PLA"}] * 2)
 s = stage(16)
 client = quiet_client(s, view)
-paths = apply(client, nozzle[:1] + erp)
-check("16 fleet and ERP events resolve to the same prim", paths == [[Sdf.Path(P1)], [Sdf.Path(P1)]])
-check("16 both values present, each from its own source",
-      live(s, name="live:nozzleTemperature") == 245.0 and live(s, name="live:purchasePrice") == 4500.0)
+paths = apply(client, nozzle + erp)
+check("16 fleet and ERP events resolve to the same prim", paths == [[Sdf.Path(P1)]] * 3)
+
+
+def text(name):
+    return s.GetPrimAtPath(P1).GetAttribute(name).Get()
+
+
+check("16 both sources on one prim: loaded spool and next order",
+      (live(s, name="live:filamentRemaining"), text("live:filamentRemaining:material"),
+       live(s, name="live:nextOrderFilament"), text("live:nextOrderFilament:material"),
+       text("live:nextOrderFilament:order")) == (220.0, "PLA", 380.0, "PETG-CF", "SO-2041"))
+apply(client, swap)
+check("16 after the spool swap the printer reports the order's material",
+      (live(s, name="live:filamentRemaining"), text("live:filamentRemaining:material"))
+      == (1000.0, text("live:nextOrderFilament:material")))
+check("16 text attributes are session-only", not any(
+      not spec.layer.anonymous for spec in
+      s.GetPrimAtPath(P1).GetAttribute("live:filamentRemaining:material").GetPropertyStack()))
 
 # ---- 17 second physical printer ------------------------------------------------------
 s = stage(17)
@@ -331,6 +351,62 @@ check("consumers dashboard and OpenUSD client agree at 14:30",
       shown == {"PRN-01": True, "PRN-02": False} and light(s) == (0.9, 0.05, 0.02)
       and live(s) == 63.5 and round(live(s, P2), 1) == 42.1, f"{shown} {light(s)} {live(s)}")
 check("consumers dashboard page shows the alarm", "ALARM" in board.body() and "PRN-02" in board.body())
+chapter16 = nozzle + erp + swap
+board16 = dashboard.Board([HERE / "contracts" / c / "view.json" for c in ("base_14", "extruder_15", "erp_16")])
+for e in chapter16:
+    board16.apply(e)
+check("consumers dashboard shows text attributes verbatim",
+      "material <b>PETG-CF</b> · order <b>SO-2041</b>" in board16.body(), "")
+with tempfile.TemporaryDirectory() as tmp:
+    db = historian.connect(Path(tmp) / "history.sqlite")
+    for e in chapter16:
+        historian.store(db, e)
+    rows = db.execute("""SELECT value, attributes FROM readings WHERE source_id = 'PRN-01'
+                         AND metric = 'printer.filamentRemaining' ORDER BY time""").fetchall()
+    board_html, records_html = dashboard.history_state(db, [], "2026-11-27T09:06:00Z")
+    check("consumers history playback: before the swap, PLA and the order's PETG-CF side by side",
+          "material <b>PLA</b>" in board_html and "order <b>SO-2041</b>" in board_html and "PETG-CF" in board_html
+          and "1000" not in board_html, "")
+    check("consumers history playback lists the recorded readings, newest first",
+          records_html.index("2026-11-27T09:06:00Z") < records_html.index("2026-11-27T09:05:10Z"), "")
+    check("consumers historian keeps the material of every reading",
+          [(v, json.loads(t)["material"]) for v, t in rows] == [(240.0, "PLA"), (220.0, "PLA"), (1000.0, "PETG-CF")],
+          str(rows))
+    db.commit()
+
+    def material(client):
+        prim = client.stage.GetPrimAtPath(P1)
+        return (prim.GetAttribute("live:filamentRemaining").Get(), prim.GetAttribute("live:filamentRemaining:material").Get())
+
+    # the historian's replay gives the OpenUSD client the same state as the original events
+    replayed, original = quiet_client(stage(16), view), quiet_client(stage(16), view)
+    apply(replayed, historian.rebuild_events(db))
+    apply(original, chapter16)
+    check("consumers historian replay: same composed state as the original events",
+          sorted(replayed.latest.items()) == sorted(original.latest.items()) and material(replayed) == (1000.0, "PETG-CF"))
+    check("consumers historian replay: recording it again adds nothing (same occurrence IDs)",
+          sum(historian.store(db, e) for e in historian.rebuild_events(db)) == 0)
+    db.close()
+    # the history player drives an OpenUSD client: forward as events, back as a snapshot that replaces the state
+    player = dashboard.Player(Path(tmp) / "history.sqlite", [], "2026-11-27T09:05:10Z")
+    follower = quiet_client(stage(16), view)
+    with contextlib.redirect_stdout(io.StringIO()):
+        follower.apply_packet(player._snapshot("initial"))
+        inbox = queue.Queue()
+        player.subscribers.append(inbox)
+        player.seek("2026-11-27T09:12:00Z")
+        forward = [inbox.get_nowait() for _ in range(inbox.qsize())]
+        for packet in forward:
+            follower.apply_packet(packet)
+        after_swap = material(follower)
+        player.seek("2026-11-27T09:06:00Z")
+        back = inbox.get_nowait()
+        follower.apply_packet(back)
+    check("consumers player: stepping forward sends events, the spool swap arrives",
+          [p["kind"] for p in forward] == ["event", "event"] and after_swap == (1000.0, "PETG-CF"))
+    check("consumers player: going back sends a snapshot, the client shows the earlier spool again",
+          back["kind"] == "snapshot" and material(follower) == (220.0, "PLA")
+          and follower.stage.GetPrimAtPath(P1).GetAttribute("live:nextOrderFilament:order").Get() == "SO-2041")
 
 # ---- 18 representations ---------------------------------------------------------------
 type_layer = Sdf.Layer.FindOrOpen(str(CP / "18" / "printer_type.usda"))

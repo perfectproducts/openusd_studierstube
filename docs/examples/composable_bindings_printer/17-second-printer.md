@@ -51,13 +51,13 @@ Now let's tell the edge about it. `PRN-02` must be added to the **existing** cha
 
 ```powershell
 uv run python reference_sample/reference.py configure --set contracts/base_17 --bindings contracts/base_17/bindings.json --state .runtime/printer
-uv run python reference_sample/reference.py configure --add contracts/nozzle_15 --state .runtime/printer
+uv run python reference_sample/reference.py configure --add contracts/extruder_15 --state .runtime/printer
 uv run python reference_sample/reference.py configure --add contracts/erp_17 --state .runtime/printer
 uv run python reference_sample/reference.py adapt --mapping contracts/adapters/print_farm.json --input contracts/readings/ch17_print_farm.jsonl --state .runtime/printer
 uv run python reference_sample/reference.py adapt --mapping contracts/adapters/erp.json --input contracts/readings/ch17_erp.jsonl --state .runtime/printer
 ```
 
-The last command sends the ERP record of the new printer: `EQ-4712` resolves to `Printer_02`, just as `EQ-4711` resolves to `Printer_01`.
+The last command sends the ERP record of the new printer, its next order `SO-2042` (150 g of PLA): `EQ-4712` resolves to `Printer_02`, just as `EQ-4711` resolves to `Printer_01`.
 
 **No new adapter code:** the same mapping carries `PRN-02` because the adapter copies the ID verbatim.
 
@@ -111,7 +111,7 @@ flowchart TB
   classDef new stroke:#2563eb,stroke-width:3px
 ```
 
-**Unchanged:** `printer_type.usda`, `printer_01.usda`, `maintenance_binding.usda`, `twin.usda`, all adapter mappings and the nozzle fragment.
+**Unchanged:** `printer_type.usda`, `printer_01.usda`, `maintenance_binding.usda`, `twin.usda`, all adapter mappings and the extruder fragment.
 
 ## Where we are
 

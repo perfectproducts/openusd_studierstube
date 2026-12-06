@@ -11,6 +11,17 @@
         300
       ],
       "decimals": 0
+    },
+    {
+      "id": "filament_remaining",
+      "metric": "printer.filamentRemaining",
+      "title": "Filament remaining",
+      "kind": "gauge",
+      "range": [
+        0,
+        1000
+      ],
+      "decimals": 0
     }
   ]
 }

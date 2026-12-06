@@ -18,7 +18,7 @@ Our systems already have this data: the fleet manager watches every printer, eve
 
 * **State in its place.** "PRN-01: 65 °C, alarm" is a line in a fleet dashboard. A red printer at the back wall, next to the door, is something a shift lead takes in at a glance, and walks to without looking up which machine `PRN-01` is.
 * **Context that no single system has.** The room is part of the twin since chapter 03. When both printers under the same extraction duct heat up together, the duct is the likely suspect, not the printers. The fleet manager knows the temperatures, but not that the two printers share a duct.
-* **One view across systems.** The fleet manager, the ERP and maintenance each show their own slice of the printer. In the twin they meet on one prim: its temperature next to its purchase record (chapter 16) and its service ID.
+* **One view across systems.** The fleet manager, the ERP and maintenance each show their own slice of the printer. In the twin they meet on one prim: its loaded spool next to the material its next order needs (chapter 16), and its service ID.
 * **A starting point for more.** Remote support sees the machine and its readings at the same time. Planning and simulation can work with real utilisation instead of assumptions. Training can replay real situations. All of this needs a twin that knows what is happening now.
 
 A twin that is never connected goes stale the day it is finished. Connecting it is what makes it a *digital twin* rather than a 3D model of the shop floor.
