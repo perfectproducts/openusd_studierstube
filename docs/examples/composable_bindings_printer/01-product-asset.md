@@ -42,7 +42,7 @@ Before we trust that reference, let's look at what it brings in. A reference bri
 Good news: units and up axis already match. If a source used centimetres or Y-up, we would put the normalizing transform into `printer_detailed.usda`, never into the product type. The fallback printer uses the same frame and size, so either choice works.
 
 !!! note "Model hierarchy"
-    The SimReady root is itself a `component`. Under our `/Printer` component it must not be a model again, so the layer written by `fetch_assets.py` authors a stronger `kind = "subcomponent"` on `Geometry`. `validate_examples.py` checks this.
+    The SimReady root is itself a `component`. Under our `/Printer` component it must not be a model again, so the layer written by [`fetch_assets.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/fetch_assets.py) authors a stronger `kind = "subcomponent"` on `Geometry`. [`validate_examples.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/validate_examples.py) checks this.
 
 ## See how it composes
 

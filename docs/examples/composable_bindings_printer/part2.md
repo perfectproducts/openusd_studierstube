@@ -58,7 +58,7 @@ flowchart LR
     F2["fleet manager"] --> A2["adapter"]
     E2["ERP"] --> B2["adapter"]
     M2["maintenance"] --> C2["adapter"]
-    A2 & B2 & C2 --> H["edge<br/>contract · alarm rules<br/>one event format"]
+    A2 & B2 & C2 --> H["edge service<br/>contract · alarm rules<br/>one event format"]
     H --> D2["dashboard"] & T2["3D twin"] & R2["historian"]
   end
 ```
@@ -83,7 +83,7 @@ We follow one reading, the chamber temperature of `PRN-01`, from the fleet manag
 ```mermaid
 flowchart LR
   FM["fleet manager<br/>native record"] --> A["adapter<br/>(10)"]
-  A --> E["edge: contract (11)<br/>alarm rule (13)"]
+  A --> E["edge service:<br/>contract (11)<br/>alarm rule (13)"]
   E --> EV["public event"]
   EV --> C["OpenUSD client (12)"]
   C --> S["session layer<br/>live value · status colour (14)"]
@@ -99,8 +99,19 @@ flowchart LR
 | [14](14-presentation.md) | a status colour | How should a temperature look in 3D, and who decides that? |
 | [Publish once, consume many](consumers.md) | a dashboard and a historian | Do three independent consumers really show the same thing? |
 
-Two things stay out of scope. The twin only **reads**: it never sends commands back to a printer, which would need a very different level of safety and authorization. And it shows only the **current** state. History stays in the source systems (see the discussion of chapter 09).
+Two things stay out of scope. The twin only **reads**: it never sends commands back to a printer, which would need a very different level of safety and authorization. And the OpenUSD stage holds only the **current** state: live values are never saved (see the discussion of chapter 09). History belongs to a store that records the events, and at the end of this part we [build one, a historian](consumers.md#the-historian), as one more consumer.
 
-All readings in this part are simulated, and you can follow every OpenUSD step without the reference sample's service. [Set up your workspace](setup.md) explains both ways.
+All readings in this part are simulated. The middle of the star is the **edge service** of NVIDIA's reference sample ([`reference.py serve`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/reference_sample/reference.py)):
+
+!!! note "What the edge service does"
+    * It **receives** the native records that the adapters send, on `POST /ingest`, guarded by a token.
+    * It **validates** each record against the contract and rejects what the contract doesn't declare: unknown event types, unbound printers, undeclared metrics, values that aren't numbers, observations from the future.
+    * It **turns** each accepted record into a public event: a CloudEvent with OpenTelemetry gauges, units and a quality flag. The source's own format ends here.
+    * It **decides** the alarms once, with the rule from the contract, and attaches each decision to the event.
+    * It **publishes** the events as a stream: a new subscriber first gets a snapshot of the latest state, then every event as it comes.
+
+    It knows nothing about OpenUSD: prim paths only appear in the clients.
+
+You can follow every OpenUSD step without running it: [`scripts/offline_edge.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/offline_edge.py) validates, transforms and decides the same way and writes the same public events into a file, checked against the sample's own code. What you miss offline is the live part: the stream, snapshots, reconnects and rejection while the service runs. [Set up your workspace](setup.md) explains both ways.
 
 Let's start with the fleet manager: [chapter 10](10-fleet-adapter.md).

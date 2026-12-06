@@ -21,10 +21,10 @@ Let's put the representations where all printers can share them, on the product 
 
 A few rules we followed here:
 
-* The original `Geometry` reference moved **into** the `detailed` variant. No `Geometry` spec is left outside the variant set (`validate_examples.py` checks the layer). A local opinion outside the variants would be stronger than any variant and would quietly win.
+* The original `Geometry` reference moved **into** the `detailed` variant. No `Geometry` spec is left outside the variant set ([`validate_examples.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/validate_examples.py) checks the layer). A local opinion outside the variants would be stronger than any variant and would quietly win.
 * `StatusLight` stays **outside** the variant set, with the same transform as in chapter 01. Identity and bindings live on the physical asset and the binding layers, placement lives in the shop-floor layer. None of them is affected by the switch.
 * All three representations share one frame: Z-up, meters, origin on the floor, 1.0 × 1.0 × 1.65 m.
-* `simplified` reuses the **procedural printer** (`assets/procedural_printer.usda`), the box-built stand-in from [setup](setup.md): a few boxes for cabinet, chamber, lid and gantry instead of the SimReady asset's detailed meshes and materials. That is enough for a planning view, which cares about footprint and height. Without the SimReady download, `detailed` falls back to the same procedural printer, so the two look alike until you run `scripts/fetch_assets.py`.
+* `simplified` reuses the **procedural printer** (`assets/procedural_printer.usda`), the box-built stand-in from [setup](setup.md): a few boxes for cabinet, chamber, lid and gantry instead of the SimReady asset's detailed meshes and materials. That is enough for a planning view, which cares about footprint and height. Without the SimReady download, `detailed` falls back to the same procedural printer, so the two look alike until you run [`scripts/fetch_assets.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/fetch_assets.py).
 * `simulation` is labeled honestly: [`printer_simulation.usda`](#the-representation-assets) is a **collision proxy**, two boxes with `PhysicsCollisionAPI`, no rigid body, mass or joints, and not run in a physics engine. (The SimReady asset itself also ships physics variants, which are a separate matter.)
 * One set with mutually exclusive choices is deliberate here. If level of detail and physics became independent, use two variant sets instead.
 
@@ -85,13 +85,13 @@ with Usd.EditContext(stage, stage.GetSessionLayer()):
 assert printer.GetAssetInfo() == before
 ```
 
-`scripts/variant_demo.py` cycles through all three representations with a simulated live temperature on the prim:
+[`scripts/variant_demo.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/variant_demo.py) cycles through all three representations with a simulated live temperature on the prim:
 
 ```text
 --8<-- "outputs/18_variants.txt"
 ```
 
-**You should see (and we observed)** the `Geometry` children change, while the size, the identity, the `StatusLight`, the live value and the index lookup stay the same. `Printer_02` keeps its own selection. `validate_examples.py` also opens two independent stages on the same files and selects different representations in each.
+**You should see (and we observed)** the `Geometry` children change, while the size, the identity, the `StatusLight`, the live value and the index lookup stay the same. `Printer_02` keeps its own selection. [`validate_examples.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/validate_examples.py) also opens two independent stages on the same files and selects different representations in each.
 
 ## See how it composes
 

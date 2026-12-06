@@ -9,7 +9,7 @@ hide:
 
 In the last chapter we finished the path from reading to color. Now the fleet manager starts reporting on the extruder too: the nozzle temperature, and the spool that is loaded, how much filament is left on it and which material it is. Let's find out whether we can extend the contract without touching anything that already works.
 
-**You start with:** chapter 14 (base `base_14` active). **New:** fragment `contracts/extruder_15/`, mapping `contracts/adapters/print_farm_extruder.json`.
+**You start with:** chapter 14 (base `base_14` active). **New:** fragment `contracts/extruder_15/`, mapping [`contracts/adapters/print_farm_extruder.json`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/contracts/adapters/print_farm_extruder.json).
 
 ## Write a nonconflicting fragment
 
@@ -42,7 +42,7 @@ How much filament is left is a number. Which material it is, `PLA` or `PETG-CF`,
 We take the sample v0.3.0 as our starting point and **extend it**: a metric may declare **text attributes**, here `"attributes": ["material"]`. The value stays the number; the attribute travels next to it on the same data point, verbatim, as the source wrote it. The edge checks the attributes like everything else: only declared names, only text, at most 256 characters, and no names the sample already uses itself (`quality`, `kind`, `rule` and so on). An undeclared attribute is rejected like an undeclared metric.
 
 !!! note "A tutorial extension of the reference sample"
-    Text attributes are not part of the upstream sample v0.3.0. The bundled copy in `reference_sample/` carries the extension, marked *Tutorial extension* in the code, and so does `scripts/offline_edge.py`. The event format doesn't change: OTLP data points have always had attributes, the sample used them already for `quality`. See [the setup page](setup.md#the-reference-sample-part-2-onwards) for the list of changes.
+    Text attributes are not part of the upstream sample v0.3.0. The bundled copy in `reference_sample/` carries the extension, marked *Tutorial extension* in the code, and so does [`scripts/offline_edge.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/offline_edge.py). The event format doesn't change: OTLP data points have always had attributes, the sample used them already for `quality`. See [the setup page](setup.md#the-reference-sample-part-2-onwards) for the list of changes.
 
 ## Add a matching adapter mapping
 
@@ -68,7 +68,7 @@ uv run python reference_sample/reference.py configure --status --state .runtime/
 uv run python reference_sample/reference.py adapt --mapping contracts/adapters/print_farm_extruder.json --input contracts/readings/ch15_extruder.jsonl --state .runtime/printer
 ```
 
-**Before/after catalog** (what the sample's `compose()` should produce; `validate_contracts.py` prints it, see the [validation report](validation.md)):
+**Before/after catalog** (what the sample's `compose()` should produce; [`validate_contracts.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/validate_contracts.py) prints it, see the [validation report](validation.md)):
 
 | | Metrics | Bindings |
 |---|---|---|
@@ -77,7 +77,7 @@ uv run python reference_sample/reference.py adapt --mapping contracts/adapters/p
 
 The composed contract now accepts the readings that chapter 11 rejected. The 245 °C reading is not an alarm; 255 °C is (> 250). The filament has no rule, so it never raises an alarm.
 
-Offline, let's build this chapter's events with the edge stand-in and apply them. `make_events.py` prints the `offline_edge.py` commands it runs.
+Offline, let's build this chapter's events with the edge stand-in and apply them. [`make_events.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/make_events.py) prints the [`offline_edge.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/offline_edge.py) commands it runs.
 
 ```powershell
 uv run scripts/make_events.py 15

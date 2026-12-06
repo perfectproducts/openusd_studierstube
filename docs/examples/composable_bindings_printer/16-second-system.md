@@ -9,7 +9,7 @@ hide:
 
 In the last chapter the fleet manager started reporting the loaded spool: how much filament is left, and which material. The ERP identity, however, has been on the prim since chapter 05 without any data behind it. The ERP knows something the fleet manager doesn't: **which order this printer runs next, and what it needs for it.** Let's see what it takes to let ERP data flow, and what happens when both systems meet on one prim.
 
-**You start with:** chapter 15. **New:** fragment `contracts/erp_16/`, mapping `contracts/adapters/erp.json`.
+**You start with:** chapter 15. **New:** fragment `contracts/erp_16/`, mapping [`contracts/adapters/erp.json`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/contracts/adapters/erp.json).
 
 ## Write the ERP fragment
 
@@ -76,7 +76,7 @@ This reading is the **acknowledgement**: nobody has to tick a box in the ERP, th
 
 ## Watch two systems land on one prim
 
-Offline, let's build this chapter's events with the edge stand-in and apply them. `make_events.py` prints the `offline_edge.py` commands it runs. For chapter 16 it chains the last chamber reading, the extruder readings of chapter 15, the ERP record and the spool swap into one stream.
+Offline, let's build this chapter's events with the edge stand-in and apply them. [`make_events.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/make_events.py) prints the [`offline_edge.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/offline_edge.py) commands it runs. For chapter 16 it chains the last chamber reading, the extruder readings of chapter 15, the ERP record and the spool swap into one stream.
 
 ```powershell
 uv run scripts/make_events.py 16

@@ -9,7 +9,7 @@ hide:
 
 In the last chapter we got validated events flowing out of the edge. Now let's bring them onto the stage. When an event for `(print_farm, PRN-01)` arrives, it should reach `/World/Shopfloor/Printer_01`, and we also want to know what happens when the binding is gone.
 
-**You start with:** `checkpoints/12/` (layers of 06) and `contracts/base_11`. **New:** `scripts/live_state.py`, a small OpenUSD client.
+**You start with:** `checkpoints/12/` (layers of 06) and `contracts/base_11`. **New:** [`scripts/live_state.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/live_state.py), a small OpenUSD client.
 
 ## Turn the envelope into a key
 
@@ -59,11 +59,11 @@ Let's send two readings and watch the value change:
     --8<-- "outputs/12_apply.txt"
     ```
 
-**You should see** the value go from 54 to 65 on `/World/Shopfloor/Printer_01`, while the persistent layers stay unchanged (asserted in `validate_examples.py`). The status light is still neutral grey: we'll add color in chapter 14.
+**You should see** the value go from 54 to 65 on `/World/Shopfloor/Printer_01`, while the persistent layers stay unchanged (asserted in [`validate_examples.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/validate_examples.py)). The status light is still neutral grey: we'll add color in chapter 14.
 
 ## Remove the binding mid-stream
 
-Now let's break things on purpose and mute the fleet binding layer mid-stream. `out/ch12_scenario.jsonl` (written by `uv run scripts/make_events.py 12`, together with `out/ch12_events.jsonl`) interleaves the events with two tutorial-only directives, `{"mute": "fleet_binding.usda"}` and `{"unmute": …}`. You can also add those lines to any events file yourself:
+Now let's break things on purpose and mute the fleet binding layer mid-stream. `out/ch12_scenario.jsonl` (written by [`uv run scripts/make_events.py 12`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/make_events.py), together with `out/ch12_events.jsonl`) interleaves the events with two tutorial-only directives, `{"mute": "fleet_binding.usda"}` and `{"unmute": …}`. You can also add those lines to any events file yourself:
 
 ```text
 --8<-- "outputs/12_scenario.txt"

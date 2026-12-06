@@ -3,9 +3,10 @@
     uv run scripts/make_illustrations.py
 
 Writes docs/examples/composable_bindings_printer/img/NN.svg, architecture.svg and workflow.svg
-in the repository's docs tree. The figures are conceptual, not USD renders: the layer stack (strongest on top,
-one color per owner), the composed result on Printer_01 and, from chapter 10,
-the edge contract.
+in the repository's docs tree. The figures are conceptual, not USD renders. Chapters 01-09
+and 18 show the layer stack (strongest on top, one color per owner) and the composed
+result on Printer_01; chapters 10-17 show the event flow, from a source system's native
+record through the adapter and the edge service to the public event and the OpenUSD client.
 """
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -134,7 +135,7 @@ def card(x, y, w, lines, light, title="Printer_01"):
 def contract(x, y, items):
     """The edge's integration contract: additive JSON fragments (text, new?)."""
     out = [f'<text x="{x}" y="{y - 8}" font-size="11" font-weight="bold" fill="#62748a">'
-           f'edge contract (JSON fragments)</text>']
+           f'edge service contract (JSON)</text>']
     for i, (text, new) in enumerate(items):
         yy = y + i * 25
         weight = ' font-weight="bold"' if new else ""
@@ -158,6 +159,141 @@ def figure(number, title, layers, lines, items, light, caption):
             f'<text x="24" y="46" font-size="10" fill="#62748a">OpenUSD layer stack · strongest on top</text>'
             f'{stack_svg}{card_svg}{contract_svg}'
             f'<text x="430" y="{height - 14}" text-anchor="middle" font-size="12" fill="#62748a">'
+            f'{escape(caption)}</text></g></svg>\n')
+
+
+# ---- Part 2 and 3 (chapters 10-17): the event flow, from the source's record to the printer ----
+# Each column is a list of lines (text, style, new?); style: head, code, text, reject or session.
+FLOW_COLUMNS = [  # (x, width, title, subtitle, first chapter it is active)
+    (20, 156, "source systems", "native records", 10),
+    (200, 128, "adapter", "maps native fields", 10),
+    (352, 206, "edge service", "contract · rules · one format", 11),
+    (582, 170, "public event", "CloudEvent · OTLP gauges", 11),
+    (776, 186, "OpenUSD client", "key -> prim · session layer", 12),
+]
+MONO = "Consolas,Menlo,monospace"
+
+
+def flow_lines(n):
+    """What each column holds after chapter n, cumulatively; the lines new in chapter n are marked."""
+    spool = ("spool: PLA, 220 g", "spool: PETG-CF, 1000 g")[n >= 16]
+    source = [("fleet manager (print_farm)", "head", False),
+              ('printer: "PRN-01"', "code", n == 10), ("chamber_temp: 65", "code", n == 10)]
+    if n == 11:
+        source.append(('printer: "PRN-07"', "code", True))
+    if n >= 15:
+        source += [(f"nozzle_temp: {240 if n >= 16 else 255}", "code", n in (15, 16)), (spool, "code", n in (15, 16))]
+    if n >= 17:
+        source.append(('printer: "PRN-02" · 42', "code", n == 17))
+    if n >= 16:
+        source += [("ERP", "head", n == 16), ('equipment_no: "EQ-4711"', "code", n == 16),
+                   ("next_order: SO-2041,", "code", n == 16), ("  PETG-CF, 380 g", "code", n == 16)]
+    if n >= 17:
+        source.append(('"EQ-4712": SO-2042', "code", True))
+
+    adapter = [("print_farm.json", "text", n == 10), ("fields -> metrics", "text", n == 10),
+               ("IDs copied verbatim", "text", n == 10)]
+    if n >= 15:
+        adapter.append(("+ print_farm_extruder", "text", n == 15))
+    if n >= 16:
+        adapter.append(("erp.json", "text", True if n == 16 else False))
+
+    edge = []
+    if n >= 11:
+        edge += [("events.json: chamberTemperature", "text", n == 11), ("bindings.json: PRN-01", "text", n == 11)]
+    if n == 11:
+        edge.append(("× rejects PRN-07: not bound", "reject", True))
+    if n >= 13:
+        edge.append(("rules.json: > 60 °C -> alarm", "text", n == 13))
+    if n >= 14:
+        edge.append(("view.json: 40-60 °C blue..red", "text", n == 14))
+    if n >= 15:
+        edge.append(("+ extruder: alarm > 250 °C", "text", n == 15))
+    if n >= 16:
+        edge.append(("+ erp: nextOrderFilament", "text", n == 16))
+    if n >= 17:
+        edge.append(("bindings: + PRN-02, EQ-4712", "text", n == 17))
+
+    event = []
+    if n >= 11:
+        event += [("print_farm · PRN-01", "head", n == 11), ("chamberTemperature 65 Cel", "text", n == 11)]
+    if n >= 13:
+        event.append(("+ alarm: yes (> 60)", "text", n == 13))
+    if n >= 15:
+        event += [(f"nozzleTemperature {240 if n >= 16 else 255} Cel", "text", n in (15, 16)),
+                  (f"+ alarm: {'no' if n >= 16 else 'yes'} (> 250)", "text", n in (15, 16)),
+                  (f"filamentRemaining {1000 if n >= 16 else 220} g", "text", n in (15, 16)),
+                  (f"  material = {'PETG-CF' if n >= 16 else 'PLA'}", "text", n in (15, 16))]
+    if n >= 16:
+        event += [("erp · EQ-4711", "head", n == 16), ("nextOrderFilament 380 g", "text", n == 16),
+                  ("  order, material = PETG-CF", "text", n == 16)]
+    if n >= 17:
+        event.append(("print_farm · PRN-02: 42 Cel", "head", True))
+
+    client = []
+    if n >= 12:
+        client += [("PRN-01 -> Printer_01", "head", n == 12), ("live:chamberTemperature 65", "session", n == 12)]
+    if n >= 13:
+        client.append(("alarm shown, not decided", "text", n == 13))
+    if n >= 14:
+        client.append(("StatusLight: red", "session", n == 14))
+    if n >= 15:
+        client += [(f"live:nozzleTemperature {240 if n >= 16 else 255}", "session", n in (15, 16)),
+                   (f"live:filamentRemaining {1000 if n >= 16 else 220}", "session", n in (15, 16)),
+                   (f"  :material {'PETG-CF' if n >= 16 else 'PLA'}", "session", n in (15, 16))]
+    if n >= 16:
+        client += [("EQ-4711 -> Printer_01 too", "head", n == 16), ("live:nextOrderFilament 380", "session", n == 16),
+                   ("  :order SO-2041 :material", "session", n == 16)]
+    if n >= 17:
+        client.append(("PRN-02 -> Printer_02: blue", "head", True))
+    return [source, adapter, edge, event, client]
+
+
+def flow_figure(number, title, caption):
+    columns, light = flow_lines(number), RED if number >= 14 else GRAY
+    top, step = 58, 16
+    height = top + 50 + step * max(len(c) for c in columns) + 16
+    out = []
+    for i, ((x, w, name, sub, first), lines) in enumerate(zip(FLOW_COLUMNS, columns)):
+        active, new = number >= first, any(new for _, _, new in lines)
+        dash = "" if active else ' stroke-dasharray="5 4"'
+        stroke = (NEW_STROKE, "2") if new else (("#94a3b8", "1.2") if active else (MUTED_STROKE, "1.2"))
+        out.append(f'<rect x="{x}" y="{top}" width="{w}" height="{height - top}" rx="10" '
+                   f'fill="{"white" if active else PANEL}" stroke="{stroke[0]}" stroke-width="{stroke[1]}"{dash}/>'
+                   f'<text x="{x + 10}" y="{top + 20}" font-size="13" font-weight="bold"'
+                   f'{"" if active else " fill=\"#94a3b8\""}>{escape(name)}</text>'
+                   f'<text x="{x + 10}" y="{top + 35}" font-size="10" fill="#62748a">'
+                   f'{escape(sub if active else f"from chapter {first}")}</text>')
+        if i == 4:  # the printer, with its status light, in the client's corner
+            out.append(f'<g transform="translate({x + w - 40},{top + 6}) scale(0.28)">{printer(0, 0, light)}</g>'
+                       f'<circle cx="{x + w - 40 + 48 * 0.28:.1f}" cy="{top + 6 + 43 * 0.28:.1f}" r="4.5" '
+                       f'fill="{light}" stroke="white" stroke-width="1.2"/>')
+        for k, (text, style, fresh) in enumerate(lines):
+            y = top + 56 + step * k
+            if fresh:
+                out.append(f'<rect x="{x + 5}" y="{y - 11}" width="{w - 10}" height="{step - 1}" rx="3" fill="#dbeafe"/>')
+            font = f' font-family="{MONO}" font-size="10.5"' if style == "code" else ' font-size="11"'
+            color = {"reject": RED, "session": OWNER["session"][0], "head": INK}.get(style, "#334155")
+            weight = ' font-weight="bold"' if style in ("head", "reject") else ""
+            indent = 12 if text.startswith("  ") else 0  # SVG collapses leading spaces
+            out.append(f'<text x="{x + 10 + indent}" y="{y}"{font} fill="{color}"{weight}>{escape(text.strip())}</text>')
+        if i < 4:  # arrow to the next column, solid where the flow already runs
+            x2 = FLOW_COLUMNS[i + 1][0]
+            on = number >= FLOW_COLUMNS[i + 1][4]
+            out.append(f'<path d="M{x + w + 3} {top + 24} H{x2 - 4}" stroke="{"#475569" if on else "#b8c6d5"}" '
+                       f'stroke-width="1.6"{"" if on else " stroke-dasharray=\"4 3\""}/>'
+                       f'<path d="M{x2 - 9} {top + 19} L{x2 - 3} {top + 24} L{x2 - 9} {top + 29}" fill="none" '
+                       f'stroke="{"#475569" if on else "#b8c6d5"}" stroke-width="1.6"/>')
+    height += 34
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 982 {height}" role="img" '
+            f'aria-label="{number:02d} {escape(title)}: {escape(caption)}">'
+            f'<rect width="982" height="{height}" rx="14" fill="{PANEL}"/>'
+            f'<g font-family="Arial,Helvetica,sans-serif" fill="{INK}">'
+            f'<text x="20" y="30" font-size="15" font-weight="bold">{number:02d} / {escape(title)}</text>'
+            f'<text x="20" y="46" font-size="10" fill="#62748a">event flow, left to right · '
+            f'blue: new in this chapter · red: written to the session layer, never saved</text>'
+            f'{"".join(out)}'
+            f'<text x="491" y="{height - 14}" text-anchor="middle" font-size="12" fill="#62748a">'
             f'{escape(caption)}</text></g></svg>\n')
 
 
@@ -197,7 +333,7 @@ def chapter(n):
         lines.append(("live:chamberTemperature 54 -> 65 °C" if n == 12 else "live:chamberTemperature = 65 °C",
                       "session", n == 12))
     if n >= 13:
-        lines.append(("alarm: yes (> 60 °C, decided by the edge)", None, n == 13))
+        lines.append(("alarm: yes (> 60 °C, edge service)", None, n == 13))
     if n >= 14:
         lines.append(("StatusLight: red", "session", n == 14))
     if n >= 15:
@@ -244,16 +380,17 @@ CAPTIONS = {1: "printer_type.usda: a type, no individual identity",
             8: "the key is (source system, source ID), never a prim path",
             9: "transient state lives in the session layer and is never saved",
             10: "the adapter maps native fields and knows nothing about OpenUSD",
-            11: "the edge accepts only what the contract declares; USD layers unchanged",
+            11: "the edge service accepts only what the contract declares; USD layers unchanged",
             12: "the client joins the event key to the composed sourceIds",
-            13: "the edge decides the alarm once; clients only display it",
-            14: "presentation is configured on the edge and drawn in the session",
+            13: "the edge service decides the alarm once; clients only display it",
+            14: "presentation is configured on the edge service and drawn in the session",
             15: "a contract fragment adds a metric; the USD layers stay unchanged",
             16: "a second system resolves to the same prim through its own binding",
             17: "same product type, two physical entities",
             18: "same physical entity, three representations"}
 
-FIGURES = {n: figure(n, TITLES[n], *chapter(n), CAPTIONS[n]) for n in TITLES}
+FIGURES = {n: flow_figure(n, TITLES[n], CAPTIONS[n]) if 10 <= n <= 17 else figure(n, TITLES[n], *chapter(n), CAPTIONS[n])
+           for n in TITLES}
 
 
 ARCH = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" role="img"

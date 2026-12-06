@@ -41,7 +41,7 @@ It follows a few design rules:
 * **Rebuild after relevant stage changes**: muting, variant switches, new layers. Chapter 12 does this when a binding disappears.
 * **Instance proxies.** `Stage.Traverse()` does not visit prims inside instances. Bind on the assembly prim, as here, not on instanced geometry. (The SimReady printer's meshes *are* instanced.)
 
-`validate_examples.py` additionally checks multiple matches (a second prim given the same key in the session layer) and reports a malformed entry.
+[`validate_examples.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/validate_examples.py) additionally checks multiple matches (a second prim given the same key in the session layer) and reports a malformed entry.
 
 ## See how it composes
 

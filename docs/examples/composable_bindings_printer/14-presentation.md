@@ -9,7 +9,7 @@ hide:
 
 In the last chapter we taught the edge when a temperature is an alarm. Now let's decide how a temperature should *look* in the 3D scene, and who gets to decide that.
 
-**You start with:** chapter 13. **New:** `contracts/base_14/view.json` (a `scene` entry with `display_color`).
+**You start with:** chapter 13. **New:** [`contracts/base_14/view.json`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/contracts/base_14/view.json) (a `scene` entry with `display_color`).
 
 ## Add a color gradient to the view
 
@@ -36,9 +36,9 @@ Before we run the client, let's see what the gradient does. Move the temperature
 
 ## Let the client paint the StatusLight
 
-Now `live_state.py` has something to draw. It reads the view (from the SSE snapshot, or `--view` offline), computes the color and writes `primvars:displayColor` on `<bound prim>/StatusLight`, in a **private anonymous layer under the session layer**:
+Now [`live_state.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/live_state.py) has something to draw. It reads the view (from the SSE snapshot, or `--view` offline), computes the color and writes `primvars:displayColor` on `<bound prim>/StatusLight`, in a **private anonymous layer under the session layer**:
 
-Offline, let's build this chapter's events with the edge stand-in and apply them. `make_events.py` prints the `offline_edge.py` commands it runs.
+Offline, let's build this chapter's events with the edge stand-in and apply them. [`make_events.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/make_events.py) prints the [`offline_edge.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/offline_edge.py) commands it runs.
 
 ```powershell
 uv run scripts/make_events.py 14

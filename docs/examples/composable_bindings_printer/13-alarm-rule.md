@@ -9,7 +9,7 @@ hide:
 
 In the last chapter we connected live events to the printer prim. Now let's add some meaning to the numbers. "Too hot" is domain knowledge, so it should be decided once, in one place, so that every client agrees.
 
-**You start with:** chapter 12. **New:** `contracts/base_13/rules.json` (the other files are the same as in `base_11`).
+**You start with:** chapter 12. **New:** [`contracts/base_13/rules.json`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/contracts/base_13/rules.json) (the other files are the same as in `base_11`).
 
 ## Write the rule
 
@@ -30,7 +30,7 @@ The sample implements exactly one operator: **strictly above**. The edge evaluat
 |---|---|---|---|
 | Alarm gauge | 1 | 0 | **0** (equal is not above) |
 
-Offline, let's build this chapter's events with the edge stand-in and apply them. `make_events.py` prints the `offline_edge.py` commands it runs.
+Offline, let's build this chapter's events with the edge stand-in and apply them. [`make_events.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/make_events.py) prints the [`offline_edge.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/offline_edge.py) commands it runs.
 
 ```powershell
 uv run scripts/make_events.py 13
@@ -83,7 +83,7 @@ Now let's see what happens when a rule is broken:
 uv run python reference_sample/reference.py configure --set contracts/invalid_13 --state .runtime/printer
 ```
 
-From the sample's code (`composition.configure`), the configuration is composed and validated **before** anything is switched. **You should see** the command fail with `Each alarm rule requires a metric and a finite numeric threshold`, and the service keeps running on the last valid revision (`configure --status` still shows `base_13`). An invalid edit made in place to a watched file is likewise reported as *Configuration rejected; keeping last valid state*. Both are confirmed offline by `validate_contracts.py`; see the [validation report](validation.md).
+From the sample's code (`composition.configure`), the configuration is composed and validated **before** anything is switched. **You should see** the command fail with `Each alarm rule requires a metric and a finite numeric threshold`, and the service keeps running on the last valid revision (`configure --status` still shows `base_13`). An invalid edit made in place to a watched file is likewise reported as *Configuration rejected; keeping last valid state*. Both are confirmed offline by [`validate_contracts.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/validate_contracts.py); see the [validation report](validation.md).
 
 ## See how it composes
 
@@ -91,7 +91,7 @@ The rule lives at the edge, and every client receives the same decision:
 
 ```mermaid
 flowchart LR
-  A["adapter"] --> E["edge<br/>rules.json: > 60"]:::new
+  A["adapter"] --> E["edge service<br/>rules.json: > 60"]:::new
   E --> V["event: value + alarm gauge"]
   V --> C["console"] & U["OpenUSD client"]
   classDef new stroke:#2563eb,stroke-width:3px
