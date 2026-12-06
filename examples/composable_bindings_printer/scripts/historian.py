@@ -15,11 +15,15 @@ OpenUSD: no stage, no prim path. A reading is filed under its binding key
     # every reading of an afternoon, and when the alarm was on
     uv run scripts/historian.py range print_farm PRN-01 printer.chamberTemperature 2026-11-26T13:30:00Z 2026-11-26T15:30:00Z
 
+    # play the record back as public events, e.g. into the OpenUSD client
+    uv run scripts/historian.py replay --until 2026-11-26T14:30:00Z --output out/replay_1430.jsonl
+
 Recording is idempotent: an event that arrives twice (a replay, a reconnect) is
 stored once, because its occurrence ID is part of the key. This is a teaching
 historian, not a time-series database.
 """
 import argparse
+import json
 import sqlite3
 import sys
 import time
@@ -41,6 +45,7 @@ CREATE TABLE IF NOT EXISTS readings (
     unit      TEXT,
     alarm     INTEGER,         -- the edge's decision: 1, 0, or NULL (no rule for this metric)
     event_id  TEXT NOT NULL,   -- the occurrence ID, unique within the source
+    attributes TEXT,           -- the reading's text attributes as JSON, e.g. {"material": "PLA"}
     PRIMARY KEY (system, event_id, metric)
 );
 CREATE INDEX IF NOT EXISTS by_key_and_time ON readings (system, source_id, metric, time);
@@ -52,20 +57,65 @@ def connect(path):
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     db = sqlite3.connect(path)
     db.executescript(SCHEMA)
+    columns = [row[1] for row in db.execute("PRAGMA table_info(readings)")]
+    if "attributes" not in columns:  # a file written before readings carried text attributes
+        db.execute("ALTER TABLE readings ADD COLUMN attributes TEXT")
     return db
 
 
 def store(db, event):
     """File one public event's readings under its binding key. Returns the number of new rows."""
     system, source_id, observed, values, alarms = eventlib.decode_event(event)
+    texts = eventlib.event_attributes(event)
     new = 0
     for metric, (value, unit) in values.items():
         alarm = alarms.get(metric)
-        cursor = db.execute("INSERT OR IGNORE INTO readings VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+        cursor = db.execute("INSERT OR IGNORE INTO readings VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
                             (system, source_id, metric, utc(observed), value, unit,
-                             None if alarm is None else int(alarm), event["id"]))
+                             None if alarm is None else int(alarm), event["id"],
+                             json.dumps(texts[metric]) if texts.get(metric) else None))
         new += cursor.rowcount
     return new
+
+
+# --8<-- [start:rebuild]
+REPLAY_TYPE = "org.example.historian.replay.v1"
+
+
+def rebuild_events(db, until=None):
+    """The recorded readings as public events again, one per occurrence ID, in time order.
+
+    A rebuilt event carries what the historian kept: the binding key, the values with
+    their units and text attributes, and the edge's alarm decisions. It is not the
+    original envelope: its type says it comes from the historian, and the alarm gauges
+    lack the rule details. Consumers don't need them; they never evaluate rules.
+    """
+    rows = db.execute("""SELECT system, source_id, metric, time, value, unit, alarm, event_id, attributes
+                         FROM readings WHERE time <= ? ORDER BY time, rowid""", (until or "9999",)).fetchall()
+    events = {}
+    for system, source_id, metric, observed, value, unit, alarm, event_id, texts in rows:
+        event = events.setdefault((system, event_id), {
+            "specversion": "1.0", "id": event_id, "source": eventlib.SOURCE_PREFIX + system, "subject": source_id,
+            "type": REPLAY_TYPE, "time": observed, "datacontenttype": "application/json",
+            "data": {"resourceMetrics": [{"resource": {"attributes": [_text("source.name", system), _text("source.id", source_id)]},
+                                          "scopeMetrics": [{"scope": {"name": "historian-replay"}, "metrics": []}]}]}})
+        metrics = event["data"]["resourceMetrics"][0]["scopeMetrics"][0]["metrics"]
+        texts = [_text(k, v) for k, v in json.loads(texts or "{}").items()]
+        metrics.append({"name": metric, "unit": unit, "gauge": {"dataPoints": [_point(value, texts)]}})
+        if alarm is not None:
+            metrics.append({"name": metric + ".alarm", "unit": "1", "gauge": {"dataPoints": [
+                _point(float(alarm), [_text("kind", "condition"), _text("metric", metric)])]}})
+    return list(events.values())
+
+
+def _text(key, value):
+    return {"key": key, "value": {"stringValue": value}}
+
+
+def _point(value, attributes):
+    # flags=1: the source reported no value (OTLP's "no recorded value")
+    return {"attributes": attributes, **({"flags": 1} if value is None else {"asDouble": value})}
+# --8<-- [end:rebuild]
 
 
 def utc(text):
@@ -99,30 +149,30 @@ def cmd_listen(a):
 
 def cmd_at(a):
     db = connect(a.db)
-    row = db.execute("""SELECT time, value, unit, alarm FROM readings
+    row = db.execute("""SELECT time, value, unit, alarm, attributes FROM readings
                         WHERE system = ? AND source_id = ? AND metric = ? AND time <= ?
                         ORDER BY time DESC LIMIT 1""",
                      (a.system, a.source_id, a.metric, utc(a.time))).fetchone()
     if row is None:
         print(f"({a.system}, {a.source_id}) {a.metric} at {utc(a.time)}: no reading recorded before that time")
         return
-    observed, value, unit, alarm = row
+    observed, value, unit, alarm, texts = row
     age = (eventlib.iso_time(utc(a.time)) - eventlib.iso_time(observed)).total_seconds() / 60
     print(f"({a.system}, {a.source_id}) {a.metric} at {utc(a.time)}:")
-    print(f"  {describe(value, unit, alarm)}, last reading before that time, observed at {observed} ({age:.0f} min earlier)")
+    print(f"  {describe(value, unit, alarm, texts)}, last reading before that time, observed at {observed} ({age:.0f} min earlier)")
 
 
 def cmd_range(a):
     db = connect(a.db)
-    rows = db.execute("""SELECT time, value, unit, alarm FROM readings
+    rows = db.execute("""SELECT time, value, unit, alarm, attributes FROM readings
                          WHERE system = ? AND source_id = ? AND metric = ? AND time BETWEEN ? AND ?
                          ORDER BY time""",
                       (a.system, a.source_id, a.metric, utc(a.start), utc(a.end))).fetchall()
     print(f"({a.system}, {a.source_id}) {a.metric}, {utc(a.start)} .. {utc(a.end)}: {len(rows)} readings")
-    for observed, value, unit, alarm in rows:
-        print(f"  {observed}  {describe(value, unit, alarm)}")
+    for observed, value, unit, alarm, texts in rows:
+        print(f"  {observed}  {describe(value, unit, alarm, texts)}")
     periods, start, last = [], None, None
-    for observed, _, _, alarm in rows:
+    for observed, _, _, alarm, _ in rows:
         if alarm and start is None:
             start = observed
         if not alarm and start is not None:
@@ -137,8 +187,19 @@ def cmd_range(a):
         print("no alarm in this period")
 
 
-def describe(value, unit, alarm):
+def cmd_replay(a):
+    events = rebuild_events(connect(a.db), utc(a.until) if a.until else None)
+    text = "".join(json.dumps(e, separators=(",", ":")) + "\n" for e in events)
+    if a.output:
+        Path(a.output).write_text(text, encoding="utf-8", newline="\n")
+        print(f"wrote {len(events)} events to {a.output}")
+    else:
+        sys.stdout.write(text)
+
+
+def describe(value, unit, alarm, texts=None):
     text = "no value" if value is None else f"{value:.1f} {unit}"
+    text += "".join(f"  {k}={v}" for k, v in json.loads(texts or "{}").items())
     return text + {1: "  ALARM", 0: "", None: ""}[alarm]
 
 
@@ -153,6 +214,10 @@ def main():
     li.add_argument("--state", required=True, help="the service's --state directory")
     li.add_argument("--duration", type=float, default=0)
     li.set_defaults(run=cmd_listen)
+    rp = sub.add_parser("replay", help="write the record as public events (JSON Lines)")
+    rp.add_argument("--until", help="only readings observed up to this time")
+    rp.add_argument("--output", "-o", help="file to write (default: standard output)")
+    rp.set_defaults(run=cmd_replay)
     for name, run, extra in (("at", cmd_at, ("time",)), ("range", cmd_range, ("start", "end"))):
         q = sub.add_parser(name)
         q.add_argument("system")

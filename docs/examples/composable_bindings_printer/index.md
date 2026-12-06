@@ -36,8 +36,8 @@ Like any business of our size, we already run several information systems, and e
 
 | Our system | What we use it for | Printer 1 is called | What it sends in this tutorial |
 |---|---|---|---|
-| **Fleet manager** (print farm) | running print jobs on the machines and watching their state | `PRN-01` | chamber temperature (chapters 10–14), nozzle temperature (chapter 15) |
-| **ERP** | purchasing, accounting, our equipment records | `EQ-4711` | the purchase price (chapter 16) |
+| **Fleet manager** (print farm) | running print jobs on the machines and watching their state | `PRN-01` | chamber temperature (chapters 10–14), nozzle temperature and the loaded spool (chapter 15) |
+| **ERP** | purchasing, accounting, our equipment records | `EQ-4711` | the next order and the filament it needs (chapter 16) |
 | **Maintenance** | planning service and keeping service records | `M-0815` | nothing yet: the ID is bound, but no data is connected |
 
 The printers themselves come from a **manufacturer**, the one party outside our organization. It describes the model once for all its customers; NVIDIA's SimReady printer plays that part here.
@@ -105,10 +105,10 @@ Python, uv, the example files, usdview and the SimReady assets: [Set up your wor
 |---|---|
 | `assetInfo.sourceIds.<system>.id` convention (inspired by [OpenUSD-proposals#105](https://github.com/PixarAnimationStudios/OpenUSD-proposals/pull/105), not a standardized schema) | one binding layer per source system, sublayered into `twin.usda` |
 | `events.json`, `rules.json`, `view.json`, `bindings.json`, `configure --add/--set`, `adapt` | the printer contracts and adapter mappings in `contracts/` |
-| CloudEvents + OTLP-shaped gauge envelope, SSE snapshot/live stream | `scripts/live_state.py`, a small OpenUSD client |
+| CloudEvents + OTLP-shaped gauge envelope, SSE snapshot/live stream | [`scripts/live_state.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/live_state.py), a small OpenUSD client |
 | Kit client colors all renderable descendants of a bound prim in a session sublayer | this client writes `live:*` floats and colors only `<prim>/StatusLight` |
 | – | `assetInfo.serialNumber`, the `representation` variant set, the asset-local binding refactor |
 
-**Diagram conventions.** In the composition diagrams, solid arrows are **sublayers** (one layer stack), dashed arrows are **references** (a new layer stack is composed onto a prim), and blue outlines mark what is new in a chapter. The figure at the top of each chapter is conceptual, not an OpenUSD render. On the left it shows the layer stack, strongest on top, with one color per owner. On the right it shows what is composed on `Printer_01` and, from chapter 10 on, the edge contract. A **NEW** badge marks what the chapter adds. The printer images inside the chapters are real ovrtx renders of the checkpoint files.
+**Diagram conventions.** In the composition diagrams, solid arrows are **sublayers** (one layer stack), dashed arrows are **references** (a new layer stack is composed onto a prim), and blue outlines mark what is new in a chapter. The figure at the top of each chapter is conceptual, not an OpenUSD render. In Part 1 and chapter 18 it shows the layer stack on the left, strongest on top, with one color per owner, and what is composed on `Printer_01` on the right; a **NEW** badge marks what the chapter adds. From chapter 10 to 17 it shows the event flow instead, from left to right: a source system's native record, the adapter, the edge service, the public event and the OpenUSD client with what it writes into the session layer. Blue marks what the chapter adds. The printer images inside the chapters are real ovrtx renders of the checkpoint files.
 
-Once `validate_examples.py` passes, you're ready. Let's start with [who brings what](00-who-brings-what.md), then [chapter 01](01-product-asset.md), where we describe what every printer of this model has in common.
+Once [`validate_examples.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/validate_examples.py) passes, you're ready. Let's start with [who brings what](00-who-brings-what.md), then [chapter 01](01-product-asset.md), where we describe what every printer of this model has in common.

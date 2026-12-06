@@ -5,6 +5,9 @@ hide:
 
 # Two-Pump Composable Bindings
 
+!!! warning "Under construction"
+    This example is still being written. Chapters, code and figures may change, and not every step has been checked end to end yet. For a complete, validated walkthrough of the pattern, start with the [3D printer tutorial](../composable_bindings_printer/index.md).
+
 In the [3D printer tutorial](../composable_bindings_printer/index.md) we built a digital twin from scratch, one printer and one layer at a time. Now let's take the same pattern into a plant that already exists and has many owners: the cooling loop of an AI factory.
 
 ![The running example: a duty pump, a standby pump and a CDU, with a P&ID symbol](img/11.svg)

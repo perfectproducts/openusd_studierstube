@@ -69,7 +69,7 @@ Every chapter ends with a discussion question. Here they are in one place, each 
 ??? note "Possible answers"
     - If the move renames or reparents the prim, the `over` in `fleet_binding.usda` no longer lands on the printer. It creates an orphan, undefined `over` at the old path, the printer silently loses its fleet ID, and **no error** is raised.
     - A move that only changes the transform (the same prim path, new coordinates) does not affect the binding at all.
-    - Remedies: generate the binding layers together with the layout, so a move rewrites both; validate after every layout change that each bound prim is still defined (`validate_examples.py` does this); or author the binding where it travels with the printer, on the physical asset itself (chapter 18 shows that alternative).
+    - Remedies: generate the binding layers together with the layout, so a move rewrites both; validate after every layout change that each bound prim is still defined ([`validate_examples.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/validate_examples.py) does this); or author the binding where it travels with the printer, on the physical asset itself (chapter 18 shows that alternative).
 
 [Back to chapter 04](04-fleet-identity.md)
 
@@ -109,7 +109,7 @@ Every chapter ends with a discussion question. Here they are in one place, each 
     A conflict produced no error, only a different value. Where in your pipeline would you detect that two integrations claim different IDs for the same system?
 
 ??? note "Possible answers"
-    - **In CI, before a layer is published.** A validator composes the stage and walks each prim's `GetPrimStack()`. If more than one layer authors the same `sourceIds.<system>.id` with different values, the check fails. `inspect_bindings.py --stack` shows the raw material for such a check.
+    - **In CI, before a layer is published.** A validator composes the stage and walks each prim's `GetPrimStack()`. If more than one layer authors the same `sourceIds.<system>.id` with different values, the check fails. [`inspect_bindings.py --stack`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/inspect_bindings.py) shows the raw material for such a check.
     - **At ingestion time:** the job that generates a binding layer checks that its dictionary does not already exist in another layer.
     - **At runtime, as a safety net:** the live client compares the composed ID with what the source system reports, and alerts when an event's ID resolves to an unexpected prim.
     - Prevention is cheaper than detection: when each integration may write only its own dictionary, a conflict becomes a rule violation that a linter catches.
@@ -136,7 +136,7 @@ Every chapter ends with a discussion question. Here they are in one place, each 
     If transient values are never saved, how would you show "the temperature at 14:32 yesterday"? (Hint: that is a question for the source system's history, not for OpenUSD. See [Architecture](architecture.md).)
 
 ??? note "Possible answers"
-    - Ask a **time-series store** (a historian, InfluxDB, Azure Data Explorer and similar) for the value of `(print_farm, PRN-01)` at that time. The page [Publish once, consume many](consumers.md) builds a small one, `scripts/historian.py`, and asks it exactly this question. Then author it into the session layer exactly as a live value would be, and the viewer shows it in the same place.
+    - Ask a **time-series store** (a historian, InfluxDB, Azure Data Explorer and similar) for the value of `(print_farm, PRN-01)` at that time. The page [Publish once, consume many](consumers.md) builds a small one, [`scripts/historian.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/historian.py), and asks it exactly this question. Then author it into the session layer exactly as a live value would be, and the viewer shows it in the same place.
     - The resolution is the same as for live data: the composed `sourceIds` give the key, and the history store gives the value. OpenUSD stays the spatial and identity model, not a database.
     - OpenUSD time samples could hold a recorded period for a replay or a video, but that is a derived, exported artifact, not the system of record.
 
@@ -237,13 +237,22 @@ Every chapter ends with a discussion question. Here they are in one place, each 
 ### 16 · Second information system
 
 !!! question "Discussion"
-    Muting `erp_binding.usda` would make ERP events unmatched in OpenUSD but still visible in the console. Is that the right failure mode for financial data?
+    Muting `erp_binding.usda` would make ERP events unmatched in OpenUSD but still visible in the console. Is that the right failure mode for order data?
 
 ??? note "Possible answers"
     - **Yes, mostly.** The 3D view is a convenience, not the system of record. Losing the spatial link is visible and harmless: the data itself is not lost or changed, and the ERP and the console remain correct.
-    - **But it must be noticed.** An unmatched event should be counted and reported, not dropped quietly. A cost centre that never appears on the shop floor might otherwise go unnoticed for weeks.
-    - **The opposite failure would be worse:** an ERP event bound to the *wrong* printer, through a translated or guessed ID, would put the costs on the wrong machine without anyone noticing. "No match" is the safe failure, "wrong match" is not.
-    - Some organizations still want a hard failure for regulated data, for example blocking a release when a bound system's layer is muted.
+    - **But it must be noticed.** An unmatched event should be counted and reported, not dropped quietly. Otherwise the worker at the printer never sees that the next order needs another material, and finds out when the print fails.
+    - **The opposite failure would be worse:** an ERP event bound to the *wrong* printer, through a translated or guessed ID, would ask for a spool change on the wrong machine, and the right one would print the order with the wrong material. "No match" is the safe failure, "wrong match" is not.
+    - Some organizations still want a hard failure for production-critical data, for example blocking a release when a bound system's layer is muted.
+
+!!! question "Discussion"
+    Where should the check "loaded material = material of the next order" run: in the edge, in the ERP, in the fleet manager, or in a consumer of the composed twin? Who would have to know that `PRN-01` and `EQ-4711` are the same printer in each case?
+
+??? note "Possible answers"
+    - **Not in the edge.** Its rules look at one metric of one event. It sees `PRN-01` and `EQ-4711` as two unrelated keys, and teaching it otherwise would put an ID table into the edge.
+    - **In the ERP or the fleet manager**, each would need the other system's data *and* the ID mapping: a new point-to-point integration, exactly what the star avoids.
+    - **In a consumer of the composed twin**, such as a worker's tablet or the 3D view, both values are attributes of one prim. The mapping is the composition of two binding layers, maintained once by the integrations that own them. That is the natural place.
+    - If the result matters to other consumers too (a historian, a planning board), the consumer can publish it as a new event of its own, for example `printer.readyForNextOrder`. Then it is decided once and recorded once, like every other value.
 
 [Back to chapter 16](16-second-system.md)
 

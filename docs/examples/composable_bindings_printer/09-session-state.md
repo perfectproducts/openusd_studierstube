@@ -28,7 +28,7 @@ with Usd.EditContext(stage, stage.GetSessionLayer()):
 
 ## Check the consequences
 
-`scripts/live_state.py session` runs exactly this and then checks what happened:
+[`scripts/live_state.py session`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/live_state.py) runs exactly this and then checks what happened:
 
 ```text
 --8<-- "outputs/09_session.txt"
@@ -42,7 +42,7 @@ with Usd.EditContext(stage, stage.GetSessionLayer()):
 * a freshly opened stage does not see it, because the session layer is gone with its stage;
 * removing the property spec clears the opinion.
 
-`validate_examples.py` also calls `stage.Save()` and confirms the files are still unchanged.
+[`validate_examples.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/validate_examples.py) also calls `stage.Save()` and confirms the files are still unchanged.
 
 Let's play with it. Move the temperature and switch the session layer off and on:
 

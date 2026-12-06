@@ -15,7 +15,7 @@ In the last chapter we saw two integrations live side by side. Now a third syste
 
 Before looking at the solution, let's write `maintenance_binding.usda` ourselves: dictionary `maintenance`, ID `M-0815`. Then we put it into `twin.usda` above the ERP layer.
 
-Work in a copy of chapter 05 **next to the other checkpoints**, for example `checkpoints/my06/`: `shopfloor.usda` references the geometry as `../../assets/…`, so the copy has to sit at the same depth. In PowerShell: `Copy-Item checkpoints/05 checkpoints/my06 -Recurse`; in bash: `cp -r checkpoints/05 checkpoints/my06`. Check your result with `uv run scripts/inspect_bindings.py checkpoints/my06/twin.usda`.
+Work in a copy of chapter 05 **next to the other checkpoints**, for example `checkpoints/my06/`: `shopfloor.usda` references the geometry as `../../assets/…`, so the copy has to sit at the same depth. In PowerShell: `Copy-Item checkpoints/05 checkpoints/my06 -Recurse`; in bash: `cp -r checkpoints/05 checkpoints/my06`. Check your result with [`uv run scripts/inspect_bindings.py checkpoints/my06/twin.usda`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/inspect_bindings.py).
 
 ??? success "Solution"
 
@@ -57,7 +57,7 @@ uv run scripts/inspect_bindings.py checkpoints/06/twin.usda
 
 ## Where we are
 
-Adding a third system needed no edit to any existing source layer or asset. Only the root got one more sublayer entry. `validate_examples.py` confirms that `printer_type.usda`, `printer_01.usda` and `shopfloor.usda` are byte-identical to checkpoint 03.
+Adding a third system needed no edit to any existing source layer or asset. Only the root got one more sublayer entry. [`validate_examples.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/validate_examples.py) confirms that `printer_type.usda`, `printer_01.usda` and `shopfloor.usda` are byte-identical to checkpoint 03.
 
 There is **no maintenance data integration** yet. The identity is in place before any data flows, and Part 2 relies on that.
 

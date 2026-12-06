@@ -54,6 +54,24 @@ def decode_event(event):
     return system, source_id, event["time"], values, alarms
 
 
+def event_attributes(event):
+    """Return {metric: {name: text}}: the text attributes declared on each measurement.
+
+    A tutorial extension of the sample v0.3.0 event format: text travels as OTLP data
+    point attributes next to the number (for example material="PLA"). The format's own
+    attributes (quality, and the provenance of alarm gauges) are left out.
+    """
+    texts = {}
+    (resource,) = event["data"]["resourceMetrics"]
+    for scope in resource["scopeMetrics"]:
+        for metric in scope["metrics"]:
+            (point,) = metric["gauge"]["dataPoints"]
+            attributes = _attributes(point.get("attributes", []))
+            if attributes.get("kind") != "condition":
+                texts[metric["name"]] = {k: v for k, v in attributes.items() if k != "quality"}
+    return texts
+
+
 def gradient_color(value, spec):
     """view.json display_color with mode=gradient: linear RGB, clamped to the range."""
     colors = spec["colors"]
@@ -62,6 +80,14 @@ def gradient_color(value, spec):
     low, high = spec["range"]
     fraction = max(0.0, min(1.0, (value - low) / (high - low)))
     return tuple(a + fraction * (b - a) for a, b in zip(colors["low"], colors["high"]))
+
+
+def status_color(spec, value, alarm):
+    """The status colour view.json assigns: a gradient over the value, or one colour per alarm state."""
+    if spec.get("mode", "state") == "gradient":
+        return gradient_color(value, spec)
+    state = "unknown" if alarm is None else ("alarm" if alarm else "normal")
+    return tuple(spec["colors"][state])
 
 
 def iso_time(value):

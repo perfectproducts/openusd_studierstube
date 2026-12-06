@@ -33,7 +33,7 @@ stage.MuteLayer(erp)       # MuteLayer expects the layer *identifier*, a resolve
 stage.UnmuteLayer(erp)
 ```
 
-`scripts/inspect_bindings.py --mute` does exactly this, looking layers up by file name. (In usdview: *Layer Stack* tab, right-click a layer, *Mute Layer*.)
+[`scripts/inspect_bindings.py --mute`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/inspect_bindings.py) does exactly this, looking layers up by file name. (In usdview: *Layer Stack* tab, right-click a layer, *Mute Layer*.)
 
 ```text
 --8<-- "outputs/07_mute_erp.txt"
@@ -82,7 +82,7 @@ flowchart TB
 
 ## Rename the prim and watch the bindings fall off
 
-There's one more thing to notice. The binding layers say `over "World" / "Shopfloor" / "Printer_01"`. If the shop-floor layout renames or moves the prim, those overs no longer land on it. They create an orphan, undefined `over` at the old path, and the printer silently loses its identities. `validate_examples.py` checks this by renaming `Printer_01` to `Printer_A` in an in-memory copy of the shop floor.
+There's one more thing to notice. The binding layers say `over "World" / "Shopfloor" / "Printer_01"`. If the shop-floor layout renames or moves the prim, those overs no longer land on it. They create an orphan, undefined `over` at the old path, and the printer silently loses its identities. [`validate_examples.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/validate_examples.py) checks this by renaming `Printer_01` to `Printer_A` in an in-memory copy of the shop floor.
 
 So moving a prim means moving its binding opinions too. The *lookup* by composed ID (chapter 08) does not depend on the path, but the *authored layers* do. Chapter 18 shows the alternative: binding layers that travel with the asset.
 

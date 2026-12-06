@@ -19,7 +19,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent
 OUT = HERE / "out"
-FARM, NOZZLE, ERP = ("contracts/adapters/print_farm.json", "contracts/adapters/print_farm_nozzle.json",
+FARM, EXTRUDER, ERP = ("contracts/adapters/print_farm.json", "contracts/adapters/print_farm_extruder.json",
                      "contracts/adapters/erp.json")
 
 
@@ -60,18 +60,21 @@ def ch14():
 
 
 def ch15():
-    edge("ch15_events.jsonl", "contracts/base_14", NOZZLE, "contracts/readings/ch15_nozzle.jsonl", "contracts/nozzle_15")
+    edge("ch15_events.jsonl", "contracts/base_14", EXTRUDER, "contracts/readings/ch15_extruder.jsonl", "contracts/extruder_15")
 
 
 def ch16():
     # chapter 16 continues the stream: the last chamber reading, the nozzle readings, then the ERP record
     last14 = edge("ch14_events.jsonl", "contracts/base_14", FARM, "contracts/readings/ch14_print_farm.jsonl")
     last14 = last14.splitlines()[-1] + "\n"
-    nozzle = edge("ch15_events.jsonl", "contracts/base_14", NOZZLE, "contracts/readings/ch15_nozzle.jsonl",
-                  "contracts/nozzle_15")
+    nozzle = edge("ch15_events.jsonl", "contracts/base_14", EXTRUDER, "contracts/readings/ch15_extruder.jsonl",
+                  "contracts/extruder_15")
     erp = edge("ch16_erp.jsonl", "contracts/base_14", ERP, "contracts/readings/ch16_erp.jsonl",
-               "contracts/nozzle_15", "contracts/erp_16")
-    write("ch16_events.jsonl", last14 + nozzle + erp)
+               "contracts/extruder_15", "contracts/erp_16")
+    # the worker swaps the spool; the printer recognises the new one and reports it
+    swap = edge("ch16_swap.jsonl", "contracts/base_14", EXTRUDER, "contracts/readings/ch16_spool_swap.jsonl",
+                "contracts/extruder_15", "contracts/erp_16")
+    write("ch16_events.jsonl", last14 + nozzle + erp + swap)
 
 
 def ch17():

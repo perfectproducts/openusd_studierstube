@@ -22,6 +22,21 @@ def read(path):
 
 SOURCE = re.compile(r"[a-zA-Z_][a-zA-Z0-9_]{0,95}$")
 
+# Tutorial extension (not in upstream v0.3.0): text attributes on a measurement.
+# A metric may declare up to 8 attribute names; their values are short strings,
+# carried as OTLP data point attributes next to the number. The names below are
+# used by the event format itself and cannot be declared.
+ATTRIBUTE = re.compile(r"[a-z][a-z0-9_]{0,31}$")
+RESERVED_ATTRIBUTES = {'quality', 'kind', 'metric', 'rule', 'threshold', 'owner'}
+MAX_ATTRIBUTE_TEXT = 256
+
+
+def validate_attribute_names(names):
+    if (not isinstance(names, list) or not 1 <= len(names) <= 8 or len(set(names)) != len(names)
+            or any(not isinstance(n, str) or not ATTRIBUTE.fullmatch(n) or n in RESERVED_ATTRIBUTES for n in names)):
+        raise ValueError('Metric attributes are 1-8 unique lowercase names, not ' + ', '.join(sorted(RESERVED_ATTRIBUTES)))
+    return names
+
 
 def source_key(entry):
     """Keep the issuing system and its verbatim ID together, including in caches."""
@@ -104,8 +119,10 @@ def validate_events(c):
         if not 1 <= len(event['metrics']) <= 16:
             raise ValueError('Expected 1–16 metrics per event')
         for m in event['metrics']:
-            if set(m) - {'name', 'unit', 'alarm', 'condition'}:
-                raise ValueError('Event metrics declare name, unit and optional alarm ownership only')
+            if set(m) - {'name', 'unit', 'alarm', 'condition', 'attributes'}:
+                raise ValueError('Event metrics declare name, unit, optional alarm ownership and attributes only')
+            if 'attributes' in m:
+                validate_attribute_names(m['attributes'])
             if not NAME.fullmatch(m['name']) or m['name'] in metric_names:
                 raise ValueError('Metric names must be valid and globally unique')
             metric_names.add(m['name'])

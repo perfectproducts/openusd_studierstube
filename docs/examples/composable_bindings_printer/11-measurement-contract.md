@@ -13,7 +13,7 @@ In the last chapter we turned a native fleet record into an ingestion request. N
 
 ## Write the minimal base contract
 
-The reference sample's base configuration needs four files. Simulation is optional, and we have none: our data comes from an adapter. All four follow the sample's schemas (`config.py`, version 1):
+The reference sample's base configuration needs four files. Simulation is optional, and we have none: our data comes from an adapter. All four follow the sample's schemas ([`config.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/reference_sample/source/composable_bindings/reference/config.py), version 1):
 
 === "events.json"
 
@@ -100,7 +100,7 @@ The edge now sits between the adapter and every reader, and only accepted readin
 
 ```mermaid
 flowchart LR
-  A["adapter"] --> E["edge: validate against<br/>events.json · bindings.json"]:::new
+  A["adapter"] --> E["edge service: validate against<br/>events.json · bindings.json"]:::new
   E -- accepted --> B["event bus / SSE<br/>snapshot + live"]
   E -- rejected --> X["HTTP 400"]
   B --> C1["console"]

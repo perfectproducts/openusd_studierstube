@@ -67,9 +67,9 @@ def main():
                         "additions": [str(C / x) for x in additions]})
 
     cases = {
-        "ch15": ("base_14", "nozzle_15"),
-        "ch16": ("base_14", "nozzle_15", "erp_16"),
-        "ch17": ("base_17", "nozzle_15", "erp_17"),
+        "ch15": ("base_14", "extruder_15"),
+        "ch16": ("base_14", "extruder_15", "erp_16"),
+        "ch17": ("base_17", "extruder_15", "erp_17"),
     }
     configs = {"ch11": load_configuration(C / "base_11"), "ch13": load_configuration(C / "base_13"),
                "ch14": load_configuration(C / "base_14")}
@@ -83,7 +83,7 @@ def main():
         except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
             check(f"{name}: {base} + {' + '.join(additions)} composes", False, str(error))
     try:
-        composed("base_14", "nozzle_15", "nozzle_15")
+        composed("base_14", "extruder_15", "extruder_15")
         check("adding the same fragment twice is rejected", False)
     except ValueError as error:
         check("adding the same fragment twice is rejected", True, str(error))
@@ -100,13 +100,14 @@ def main():
     fixtures = [
         ("ch11", "print_farm", "ch10_print_farm.jsonl", True),
         ("ch11", "print_farm", "ch11_rejected.jsonl", False),
-        ("ch11", "print_farm_nozzle", "ch15_nozzle.jsonl", False),  # undeclared before chapter 15
+        ("ch11", "print_farm_extruder", "ch15_extruder.jsonl", False),  # undeclared before chapter 15
         ("ch11", "print_farm", "ch12_54.jsonl", True),
         ("ch11", "print_farm", "ch12_65.jsonl", True),
         ("ch13", "print_farm", "ch13_print_farm.jsonl", True),
         ("ch14", "print_farm", "ch14_print_farm.jsonl", True),
-        ("ch15", "print_farm_nozzle", "ch15_nozzle.jsonl", True),
+        ("ch15", "print_farm_extruder", "ch15_extruder.jsonl", True),
         ("ch16", "erp", "ch16_erp.jsonl", True),
+        ("ch16", "print_farm_extruder", "ch16_spool_swap.jsonl", True),
         ("ch17", "print_farm", "ch17_print_farm.jsonl", True),
         ("ch17", "erp", "ch17_erp.jsonl", True),
     ]
@@ -132,6 +133,30 @@ def main():
                 ours = offline_edge.transform(raw, assets, events, rules)
                 ours["data"]["resourceMetrics"][0]["scopeMetrics"][0]["scope"]["name"] = "reference-edge"
                 check(f"{label} offline_edge output identical to the sample's", ours == official)
+
+    # tutorial extension of the sample: text attributes are declared, short and verbatim
+    source, bindings, _view = configs["ch16"]
+    edge = Edge(source, bindings)
+    good = adapt(json.loads((C / "readings" / "ch16_erp.jsonl").read_text(encoding="utf-8").splitlines()[0]), mappings["erp"])
+    texts = {a["key"]: a["value"]["stringValue"]
+             for a in edge.transform(good)["data"]["resourceMetrics"][0]["scopeMetrics"][0]["metrics"][0]["gauge"]["dataPoints"][0]["attributes"]}
+    check("attributes travel verbatim on the data point", texts == {"quality": "good", "material": "PETG-CF", "order": "SO-2041"}, str(texts))
+    for label, attributes in (("an undeclared attribute", {"erp.nextOrderFilament": {"colour": "black"}}),
+                              ("an attribute of an undeclared metric", {"erp.purchasePrice": {"material": "PLA"}}),
+                              ("a non-text attribute value", {"erp.nextOrderFilament": {"material": 42}})):
+        try:
+            edge.transform(dict(good, attributes=attributes))
+            check(f"{label} is rejected", False, "was accepted")
+        except ValueError as error:
+            check(f"{label} is rejected", True, str(error))
+    from composable_bindings.reference.config import validate_events
+    contract = json.loads((C / "erp_16" / "events.json").read_text(encoding="utf-8"))
+    contract["events"][0]["metrics"][0]["attributes"] = ["quality"]
+    try:
+        validate_events(contract)
+        check("a reserved attribute name in the contract is rejected", False, "was accepted")
+    except ValueError as error:
+        check("a reserved attribute name in the contract is rejected", True, str(error))
 
     failed = [r for r in results if not r[0]]
     print(f"{len(results) - len(failed)} / {len(results)} contract checks passed")

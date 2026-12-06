@@ -8,7 +8,7 @@ from pxr import Sdf, Usd
 
 # Decoding public events needs no OpenUSD; it lives in eventlib, which the
 # dashboard and the historian share. Re-exported here for the OpenUSD client.
-from eventlib import SOURCE_PREFIX, decode_event, gradient_color, iso_time  # noqa: F401
+from eventlib import SOURCE_PREFIX, decode_event, event_attributes, gradient_color, iso_time  # noqa: F401
 
 LIVE_NAMESPACE = "live:"              # teaching convention of this tutorial
 ENVIRONMENT = "Environment"           # teaching convention: the room, brought in as a payload
@@ -99,6 +99,13 @@ def set_live_value(stage, path, metric, value):
             attr.Block()  # missing reading: explicit "no value", not the previous one
         else:
             attr.Set(float(value))
+
+
+def set_live_text(stage, path, metric, name, text):
+    """Author a transient string next to a live value, e.g. live:filamentRemaining:material."""
+    prim = stage.GetPrimAtPath(path)
+    with Usd.EditContext(stage, stage.GetSessionLayer()):
+        prim.CreateAttribute(f"{attribute_name(metric)}:{name}", Sdf.ValueTypeNames.String, custom=True).Set(text)
 
 
 def clear_live_values(stage, path):

@@ -40,6 +40,7 @@ class Sample:
     quality: str
     alarm: object
     alarm_expected: bool
+    attributes: tuple = ()  # tutorial extension: (name, text) pairs declared on the metric
 
     @property
     def identity(self):
@@ -82,9 +83,11 @@ def decode(event):
             else:
                 if m["name"] in points:
                     raise ValueError("Duplicate metric")
-                points[m["name"]] = (value, m["unit"], a.get("quality", "good"))
+                texts = tuple(sorted((k, v) for k, v in a.items() if k != "quality"))
+                points[m["name"]] = (value, m["unit"], a.get("quality", "good"), texts)
     return [Sample(source, source_id, event['id'], observed, name, value, unit, quality,
-                   conditions.get(name), name in conditions) for name, (value, unit, quality) in points.items()]
+                   conditions.get(name), name in conditions, texts)
+            for name, (value, unit, quality, texts) in points.items()]
 
 
 class ViewModel:
@@ -147,8 +150,9 @@ class ViewModel:
                 if spec["kind"] == "gauge":
                     n = round(d["fraction"] * 12)
                     gauge = " [" + "#" * n + "-" * (12 - n) + "]"
+                texts = "".join(f" {k}={v}" for k, v in sample.attributes)  # tutorial extension
                 lines.append(f"{utc(sample.observed)} {sample.source}/{sample.source_id} {spec['title']}: "
-                             f"{d['text']}{gauge} {d['state'].upper()} event={sample.event_id}")
+                             f"{d['text']}{gauge}{texts} {d['state'].upper()} event={sample.event_id}")
         return lines
 
 

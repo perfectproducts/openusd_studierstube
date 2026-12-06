@@ -1,7 +1,8 @@
 $ uv run scripts/live_state.py apply checkpoints/16/twin.usda out/ch16_events.jsonl --view contracts/base_14/view.json
 2026-11-27T09:04:30Z print_farm/PRN-01: printer.chamberTemperature=65 Cel ALARM -> /World/Shopfloor/Printer_01
-2026-11-27T09:05:00Z print_farm/PRN-01: printer.nozzleTemperature=245 Cel (alarm: no) -> /World/Shopfloor/Printer_01
-2026-11-27T09:05:10Z print_farm/PRN-01: printer.nozzleTemperature=255 Cel ALARM -> /World/Shopfloor/Printer_01
-2026-11-27T09:06:00Z erp/EQ-4711: erp.purchasePrice=4500 EUR -> /World/Shopfloor/Printer_01
+2026-11-27T09:05:00Z print_farm/PRN-01: printer.nozzleTemperature=245 Cel (alarm: no), printer.filamentRemaining=240 g material=PLA -> /World/Shopfloor/Printer_01
+2026-11-27T09:05:10Z print_farm/PRN-01: printer.nozzleTemperature=255 Cel ALARM, printer.filamentRemaining=220 g material=PLA -> /World/Shopfloor/Printer_01
+2026-11-27T09:06:00Z erp/EQ-4711: erp.nextOrderFilament=380 g material=PETG-CF order=SO-2041 -> /World/Shopfloor/Printer_01
+2026-11-27T09:12:00Z print_farm/PRN-01: printer.nozzleTemperature=240 Cel (alarm: no), printer.filamentRemaining=1000 g material=PETG-CF -> /World/Shopfloor/Printer_01
 composed state:
-  /World/Shopfloor/Printer_01: {'live:chamberTemperature': 65.0, 'live:nozzleTemperature': 255.0, 'live:purchasePrice': 4500.0}  StatusLight=(0.9, 0.05, 0.02)
+  /World/Shopfloor/Printer_01: {'live:chamberTemperature': 65.0, 'live:filamentRemaining': 1000.0, 'live:filamentRemaining:material': 'PETG-CF', 'live:nextOrderFilament': 380.0, 'live:nextOrderFilament:material': 'PETG-CF', 'live:nextOrderFilament:order': 'SO-2041', 'live:nozzleTemperature': 240.0}  StatusLight=(0.9, 0.05, 0.02)

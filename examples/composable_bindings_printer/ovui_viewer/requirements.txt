@@ -1,0 +1,5 @@
+# The live viewer's own environment (Python 3.12+), separate from the example's .venv:
+# ovrtx brings its own USD build, so this environment has no usd-core.
+ovui>=0.3.1
+ovrtx>=0.7
+numpy

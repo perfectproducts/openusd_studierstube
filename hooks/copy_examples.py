@@ -25,7 +25,7 @@ EXAMPLE_FILES = [
 EXAMPLE_ZIPS = [
     ("examples/composable_bindings_printer",
      "examples/composable_bindings_printer/composable_bindings_printer.zip",
-     {"vendor", ".venv", "out", ".runtime", "__pycache__"}),
+     {"vendor", ".venv", ".venv-viewer", "out", ".runtime", "__pycache__"}),
     ("examples/two_pump_bindings",
      "examples/two_pump_bindings/two_pump_bindings.zip",
      {".venv", "out", ".runtime", "__pycache__"}),

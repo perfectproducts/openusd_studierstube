@@ -2,9 +2,9 @@
   "version": 1,
   "displays": [
     {
-      "id": "erp_purchase_price",
-      "metric": "erp.purchasePrice",
-      "title": "Purchase price",
+      "id": "erp_next_order_filament",
+      "metric": "erp.nextOrderFilament",
+      "title": "Next order needs",
       "kind": "label",
       "decimals": 0
     }

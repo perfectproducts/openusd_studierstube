@@ -7,7 +7,7 @@ hide:
 
 In [the Part 2 intro](part2.md#a-star-not-a-web) we drew a star: sources on one side, the edge in the middle, and on the other side several consumers, each of them connected once. So far we have built only one consumer, the OpenUSD client. Now let's add the other two from the picture, a **dashboard** and a **historian**, and check that the star keeps its promise: three consumers, no new integration with the fleet manager, and the same meaning everywhere.
 
-**You start with:** chapter 14, plus the second printer of chapter 17 (`contracts/base_17`). **New:** `scripts/dashboard.py`, `scripts/historian.py`, and one simulated shift of readings, `contracts/readings/shift_print_farm.jsonl`.
+**You start with:** chapter 14, plus the second printer of chapter 17 (`contracts/base_17`). **New:** [`scripts/dashboard.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/dashboard.py), [`scripts/historian.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/historian.py), and one simulated shift of readings, [`contracts/readings/shift_print_farm.jsonl`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/contracts/readings/shift_print_farm.jsonl).
 
 ## One shift of readings
 
@@ -17,7 +17,7 @@ A handful of readings is not much of a history, so let's simulate a whole shift:
 uv run scripts/make_events.py shift
 ```
 
-This writes the 146 native records and runs them through the offline edge with the chapter 17 contract, into `out/shift_events.jsonl`. With the service running, send them with `reference.py adapt` instead, as in chapter 11. The edge doesn't care whether a record is one of four or one of 146.
+This writes the 146 native records and runs them through the offline edge with the chapter 17 contract, into `out/shift_events.jsonl`. With the service running, send them with [`reference.py adapt`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/reference_sample/reference.py) instead, as in chapter 11. The edge doesn't care whether a record is one of four or one of 146.
 
 ## What each consumer knows
 
@@ -25,9 +25,9 @@ The three consumers read the same events. What they need besides the events is v
 
 | Consumer | Reads | Also needs | Knows nothing about |
 |---|---|---|---|
-| OpenUSD client (`live_state.py`) | public events | the stage, `view.json` | dashboards, history |
-| Dashboard (`dashboard.py`) | public events | `view.json` | OpenUSD, prim paths, thresholds |
-| Historian (`historian.py`) | public events | a SQLite file | OpenUSD, `view.json`, thresholds |
+| OpenUSD client ([`live_state.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/live_state.py)) | public events | the stage, `view.json` | dashboards, history |
+| Dashboard ([`dashboard.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/dashboard.py)) | public events, or the historian's file for playback | `view.json` | OpenUSD, prim paths, thresholds |
+| Historian ([`historian.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/historian.py)) | public events | a SQLite file | OpenUSD, `view.json`, thresholds |
 
 All three decode events with the same small module, [`scripts/eventlib.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/eventlib.py), which knows the public event format and nothing else. It doesn't even import OpenUSD.
 
@@ -81,6 +81,67 @@ uv run scripts/dashboard.py serve --events out/shift_events.jsonl --view contrac
 
 Then open <http://127.0.0.1:8050>.
 
+## Play back the history
+
+The live dashboard forgets what scrolled by. The historian doesn't, so let's put the two together: in **history mode** the dashboard reads the historian's SQLite file instead of events, and shows the same cards and charts as they were at any recorded moment, with the recorded readings listed below:
+
+```powershell
+uv run scripts/dashboard.py history --view contracts/base_17/view.json
+```
+
+Then open <http://127.0.0.1:8051>. Drag the timeline, step from one recorded moment to the next, or press **Play** and watch the afternoon unfold: PRN-02 cooling down over lunch, PRN-01 heating up past 60 °C around 14:20. Click a row in the table to jump to that reading.
+
+![The history player at 14:30: a timeline with play and step buttons, the two printer cards as they were at that moment, and below them the recorded readings, newest first, the two at 14:30 highlighted](img/history_1430.png)
+
+Nothing in the picture is recomputed. Each value, alarm badge and text attribute is a row the historian stored, so the playback shows what the edge decided at the time, even if a rule has changed since. That's the difference between a history and a re-simulation. Because the player only reads the file, it can run while the historian is still recording: reload the page to see the new readings.
+
+## Let the slider drive the 3D view
+
+The dashboard is not the only consumer that should be able to look back. The historian can turn its rows into public events again, one per occurrence ID:
+
+```powershell
+uv run scripts/historian.py replay --until 2026-11-26T14:30:00Z --output out/replay_1430.jsonl
+uv run scripts/live_state.py apply checkpoints/17/twin.usda out/replay_1430.jsonl --view contracts/base_17/view.json
+```
+
+The OpenUSD client ends up in exactly the state the live events of chapter 17 gave it: printer 1 at 63.5 °C with a red light. A rebuilt event carries what the historian kept: the binding key, the values with their units and text attributes, and the edge's alarm decisions. Its type, `org.example.historian.replay.v1`, says that it is a replay and not the original. It keeps the original occurrence ID, so recording a replay again adds nothing.
+
+??? note "How the historian rebuilds an event"
+
+    ```python title="scripts/historian.py (excerpt)"
+    --8<-- "scripts/historian.py:rebuild"
+    ```
+
+The history player goes one step further: it publishes its position as a stream, in the same format as the reference service, and writes a `client.json` into `.runtime/history`, as the service does into its `--state` folder. Every client of the service can follow it without any change: [`live_state.py listen ... --state .runtime/history`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/live_state.py) does, for example. To *see* it, let's use a small live viewer, [`ovui_viewer/viewer.py`](https://github.com/perfectproducts/openusd_studierstube/tree/main/examples/composable_bindings_printer/ovui_viewer). It renders the twin with NVIDIA's RTX renderer ovrtx in an ovui window. It needs an NVIDIA RTX GPU and its own Python environment, see its README:
+
+```powershell
+# once: the viewer's environment
+uv venv .venv-viewer --python 3.12
+uv pip install --python .venv-viewer/Scripts/python.exe -r ovui_viewer/requirements.txt
+# terminal 1: the history player
+uv run scripts/dashboard.py history --view contracts/base_17/view.json
+# terminal 2: the viewer, following the player
+.venv-viewer/Scripts/python ovui_viewer/viewer.py checkpoints/17/twin.usda --state .runtime/history
+```
+
+Now drag the slider in the browser, or press **Play**: the status lights in the viewer follow, from blue over lunch to red at 14:20, and the sidebar lists each printer's latest values, alarms and text attributes. To look around, drag in the picture: left button to orbit around the printers, middle button to pan, right button or the wheel to zoom; **reset view** goes back to the room's camera. The room is lit for a darker look, so the viewer adds a dome light of its own, with the environment texture that ships with ovrtx; the **light** slider sets its intensity. With `--state .runtime/printer` the same viewer follows the reference sample's service instead.
+
+![The live viewer at 14:30: the shop floor rendered with ovrtx, printer 1 with a red status light, printer 2 with a blue one; on the right, a card per printer with its binding keys, chamber temperature and alarm state](img/viewer_1430.png)
+
+The viewer is one more consumer, built like the others: it decides nothing. The colour rule is the same function the OpenUSD client uses (`eventlib.status_color`, from `view.json`), and the status lights change through live attribute writes to the renderer, not by editing USD: the twin's files stay as they are. The same goes for the camera and the light: you look through a viewer camera that starts where the room's camera is, the dome light is the viewer's own, and moving or dimming them are live writes. The viewer doesn't even load OpenUSD itself, because ovrtx brings its own USD build. It asks [`scripts/binding_index.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/binding_index.py) once which prim carries which source ID, the composed `sourceIds` of chapter 08.
+
+How does a client cope with time running backwards? The player sends two kinds of packets, like the reference service:
+
+| You… | The player sends | The client |
+|---|---|---|
+| connect | a **snapshot**: the newest event per binding key at the current moment | applies it |
+| step or play forward | the readings in between, as **events** | applies them on top |
+| go back, or jump | a new **snapshot** | **replaces** its state: drops every value it wrote, then applies the snapshot |
+
+The replacing is new in this chapter, and it's right for the reference service too: a snapshot is the complete state, so a value that isn't in it must go. Without it, jumping back from 09:12 to 09:06 in chapter 16 would leave the new PETG-CF spool on the printer, although at 09:06 the old PLA spool was still loaded.
+
+Notice what we did *not* do: the 3D view never reads the historian's file, and the historian knows nothing about OpenUSD. The player is just another source of public events, so the star keeps its shape.
+
 ## The same moment, three times
 
 Let's give the OpenUSD client the same shift up to 14:30, and look at the printers in the room:
@@ -114,7 +175,7 @@ uv run scripts/historian.py listen --state .runtime/printer --duration 60
 uv run python reference_sample/reference.py adapt --mapping contracts/adapters/print_farm.json --input contracts/readings/shift_print_farm.jsonl --state .runtime/printer
 ```
 
-**You should see** the dashboard count up to 146 events, and afterwards `historian.py at print_farm PRN-01 printer.chamberTemperature 2026-11-26T14:32:00Z` give the same answer as offline. Adding the dashboard and the historian didn't touch the fleet manager, the adapter, the contract or the OpenUSD client.
+**You should see** the dashboard count up to 146 events, and afterwards [`historian.py at print_farm PRN-01 printer.chamberTemperature 2026-11-26T14:32:00Z`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/historian.py) give the same answer as offline. Adding the dashboard and the historian didn't touch the fleet manager, the adapter, the contract or the OpenUSD client.
 
 ## Where we are
 

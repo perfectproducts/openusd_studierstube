@@ -156,7 +156,7 @@
   function resolver(root) {
     var EVENTS = [
       { label: "print_farm / PRN-01 · 65 °C", system: "print_farm", id: "PRN-01", owner: "fleet", value: "65 Cel" },
-      { label: "erp / EQ-4711 · purchase price 4500", system: "erp", id: "EQ-4711", owner: "erp", value: "4500" },
+      { label: "erp / EQ-4711 · next order needs 380 g PETG-CF", system: "erp", id: "EQ-4711", owner: "erp", value: "380 g PETG-CF" },
       { label: "print_farm / PRN-07 · 61 °C (rejected by the edge)", system: "print_farm", id: "PRN-07", owner: null, value: "61 Cel" },
     ];
     var pick = 0, on = { fleet: true, erp: true };
