@@ -136,14 +136,17 @@ def cmd_listen(a):
     db = connect(a.db)
     deadline = time.monotonic() + a.duration if a.duration else float("inf")
     new = 0
-    for packet in eventlib.stream_packets(a.state):
-        if time.monotonic() >= deadline:
-            break
-        if packet is None:
-            continue  # heartbeat
-        events = packet["events"] if packet["kind"] == "snapshot" else [packet["event"]]
-        new += sum(store(db, e) for e in events)
-        db.commit()
+    try:
+        for packet in eventlib.stream_packets(a.state):
+            if time.monotonic() >= deadline:
+                break
+            if packet is None:
+                continue  # heartbeat
+            events = packet["events"] if packet["kind"] == "snapshot" else [packet["event"]]
+            new += sum(store(db, e) for e in events)
+            db.commit()
+    except KeyboardInterrupt:
+        pass  # Ctrl+C: every reading so far is committed
     print(f"recorded {new} new readings")
 
 

@@ -17,7 +17,7 @@ A handful of readings is not much of a history, so let's simulate a whole shift:
 uv run scripts/make_events.py shift
 ```
 
-This writes the 146 native records and runs them through the offline edge with the chapter 17 contract, into `out/shift_events.jsonl`. With the service running, send them with [`reference.py adapt`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/reference_sample/reference.py) instead, as in chapter 11. The edge doesn't care whether a record is one of four or one of 146.
+This writes the 146 native records and runs them through the offline edge with the chapter 17 contract, into `out/shift_events.jsonl`. A recorded shift lets us look back at a whole day at once; [at the end of this page](#try-it-yourself-three-consumers-on-the-live-shop) we run the same consumers on the live shop. The edge doesn't care whether a record comes from the fleet manager this second or from a file of 146.
 
 ## What each consumer knows
 
@@ -160,22 +160,28 @@ uv run scripts/live_state.py apply checkpoints/17/twin.usda out/shift_1430.jsonl
 
 Three consumers, built independently, show the same thing at 14:30: printer 1 at 63.5 °C in alarm, printer 2 at 42.1 °C and fine. The dashboard, the historian and the 3D view agree because none of them decided anything. They only show what the edge decided once.
 
-## Try it yourself
+## Try it yourself: three consumers on the live shop
 
-Offline, as above. With the reference sample's service (chapter 11), run each consumer in its own terminal, next to the OpenUSD client, and then send the shift:
+Now let's do it live. Start the shop with the chapter 17 contract, so that the edge accepts both printers, and then each consumer in its own terminal. None of them knows the others are there:
 
 ```powershell
-# terminal 1: the service with the chapter 17 contract
-uv run python reference_sample/reference.py serve --config contracts/base_17 --state .runtime/printer
+# terminal 1: the shop, with both printers in the contract (Windows: live_all.bat base_17)
+uv run scripts/run_live.py --contract contracts/base_17 --open
 # terminals 2-4: three independent consumers of the same stream
-uv run scripts/live_state.py listen checkpoints/17/twin.usda --state .runtime/printer --duration 60
+uv run scripts/live_state.py listen checkpoints/17/twin.usda --state .runtime/printer
 uv run scripts/dashboard.py serve --state .runtime/printer --view contracts/base_17/view.json
-uv run scripts/historian.py listen --state .runtime/printer --duration 60
-# terminal 5: the fleet manager's records
-uv run python reference_sample/reference.py adapt --mapping contracts/adapters/print_farm.json --input contracts/readings/shift_print_farm.jsonl --state .runtime/printer
+uv run scripts/historian.py --db out/live.sqlite listen --state .runtime/printer
 ```
 
-**You should see** the dashboard count up to 146 events, and afterwards [`historian.py at print_farm PRN-01 printer.chamberTemperature 2026-11-26T14:32:00Z`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/historian.py) give the same answer as offline. Adding the dashboard and the historian didn't touch the fleet manager, the adapter, the contract or the OpenUSD client.
+Open the dashboard at <http://127.0.0.1:8050>, next to the fleet manager and the edge monitor. With the live viewer (`live_3d.bat`, or `.venv-viewer/Scripts/python ovui_viewer/viewer.py checkpoints/17/twin.usda --state .runtime/printer`) there's a fourth. Now play with the fleet manager: give printer 1 a heat spike, let printer 2 cool down by switching off **Printing**. **You should see** all of them change within a reading: the dashboard's card turns red with an **ALARM** badge, the monitor shows *alarm: above 60*, the client prints `ALARM`, and in the viewer the light on printer 1 turns red. The historian files every reading; stop it with Ctrl+C after a while, and ask it about a moment in between:
+
+```powershell
+uv run scripts/historian.py --db out/live.sqlite range print_farm PRN-01 printer.chamberTemperature 2026-12-11T00:00:00Z 2026-12-31T00:00:00Z
+```
+
+(Use today's date.) Or play your own session back, in the history player from above: `uv run scripts/dashboard.py history --db out/live.sqlite --view contracts/base_17/view.json`. We gave the historian its own file, `out/live.sqlite`, so that your live readings don't mix with the recorded shift of 26 November.
+
+Adding the dashboard and the historian didn't touch the fleet manager, the adapter, the contract or the OpenUSD client.
 
 ## Where we are
 

@@ -45,6 +45,11 @@ stage.UnmuteLayer(erp)
 
 **You should see** only the muted systems' IDs disappear. The serial number and the geometry (same prim count, same bounds) stay. An ERP lookup now reports **UNMATCHED**; it does not fall back to some other ID.
 
+!!! note "Muting is not saved"
+    Muting belongs to the stage you have open, not to any file. `MuteLayer` writes nothing into the layers, not even into the session layer, and marks no layer as changed, so saving has nothing to keep. Open `twin.usda` again, or open a second stage on the same files, and the ERP IDs are back. The same holds for muting in usdview: close it, and the layer is unmuted. To switch an integration off for good, remove its sublayer from `twin.usda`.
+
+    One exception to watch out for: flattening or exporting the composed stage *while* a layer is muted (`stage.Flatten()`, `stage.Export()`, *File › Save Flattened As* in usdview) bakes in the result without that layer. The flattened file has no ERP IDs at all, and nothing in it says that they were muted.
+
 Let's get a feel for it first. Untick a binding layer and watch what is left of the composed `assetInfo`:
 
 <div class="twin-widget" data-widget="bindings"></div>

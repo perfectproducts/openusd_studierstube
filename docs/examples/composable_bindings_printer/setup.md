@@ -79,6 +79,46 @@ uv run python reference_sample/reference.py --help
 
 [`reference_sample/UPSTREAM.md`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/reference_sample/UPSTREAM.md) names the upstream commit (`4d41d90`, 2026-11-18), lists the files the tutorial changed, and what was left out (the Kit and dashboard clients, the docs and the tests). To explore those, clone the sample from GitHub.
 
-Each OpenUSD step of Part 2 can also be followed **without** the service: [`scripts/offline_edge.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/offline_edge.py) is a clearly labeled offline stand-in that turns native records into public events in the sample's envelope. The [validation report](validation.md) states exactly what was run and what was not.
+### The live print shop (Part 2 onwards)
+
+From chapter 10 on, we run our print shop live. Next to the sample's edge service, the example brings three small apps that play the parts of our own systems, and a monitor to watch them. All of them are mocks written for this tutorial, with Python's standard library only, and every reading is simulated:
+
+| App | Address | Plays | Script |
+|---|---|---|---|
+| **Fleet manager** | <http://127.0.0.1:8710/> | our print-farm software: three printers whose temperatures you control, publishing their records | [`fleet_manager.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/fleet_manager.py) |
+| **ERP** | <http://127.0.0.1:8730/> | our ERP: equipment records and the next production order per machine (chapter 16) | [`erp_mock.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/erp_mock.py) |
+| **Adapter** | webhook on port 8711 | the integration: maps each system's records with the sample's own adapter code and posts them to the edge | [`live_adapter.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/live_adapter.py) |
+| **Edge service** | port 9861 | NVIDIA's reference sample: validates, decides, publishes | [`reference.py serve`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/reference_sample/reference.py) |
+| **Edge monitor** | <http://127.0.0.1:8720/> | a window into the middle of the star: every record, its ingestion request and what the edge made of it | [`edge_monitor.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/edge_monitor.py) |
+
+One command starts them all, each as its own process, and prints the command of each so you can see what runs. Ctrl+C stops everything:
+
+```powershell
+uv run scripts/run_live.py --contract contracts/base_11 --open
+```
+
+On Windows, the example folder has a batch file for each part, so you can also give each its own window:
+
+| Batch file | Starts |
+|---|---|
+| `live_all.bat [contract]` | everything above in one window (default `base_14`), and opens the fleet manager and the monitor |
+| `live_edge.bat [contract]` | the edge service; start it first |
+| `live_adapter.bat [--dry-run]` | the adapter |
+| `live_fleet.bat` | the fleet manager, and opens its page |
+| `live_erp.bat` | the ERP, and opens its page |
+| `live_monitor.bat` | the edge monitor, and opens its page |
+| `live_contract.bat base_13` · `+extruder_15` · `-extruder_15` | switches the running edge to another contract, or adds or removes a fragment |
+| `live_3d.bat [stage]` | the live 3D view (see below) |
+
+`[contract]` is a folder name in `contracts/`, such as `base_11`. All parts share the folder `.runtime/printer`: the edge writes its credentials there, and every other part reads them from there.
+
+**The 3D view.** The OpenUSD client of chapter 12, [`live_state.py listen`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/live_state.py), prints what it writes onto the stage and needs nothing else. To *see* the printers change colour, there is a small live viewer, [`ovui_viewer/viewer.py`](https://github.com/perfectproducts/openusd_studierstube/tree/main/examples/composable_bindings_printer/ovui_viewer), rendered with NVIDIA's ovrtx. It needs an NVIDIA RTX GPU and its own Python environment, which you create once:
+
+```powershell
+uv venv .venv-viewer --python 3.12
+uv pip install --python .venv-viewer/Scripts/python.exe -r ovui_viewer/requirements.txt
+```
+
+**No service at hand?** Every OpenUSD step of Part 2 can also be followed offline, from files: [`scripts/offline_edge.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/offline_edge.py) is a clearly labeled stand-in that turns the recorded native records in `contracts/readings/` into public events in the sample's envelope. It checks less than the sample: it doesn't deduplicate and doesn't reject readings from the future. Each chapter shows the offline commands in a collapsed box. The [validation report](validation.md) states exactly what was run and what was not.
 
 Ready? Let's meet the people behind the layers in [chapter 00](00-who-brings-what.md), or go straight to [chapter 01](01-product-asset.md).

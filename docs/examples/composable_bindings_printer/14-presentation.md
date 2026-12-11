@@ -9,7 +9,7 @@ hide:
 
 In the last chapter we taught the edge when a temperature is an alarm. Now let's decide how a temperature should *look* in the 3D scene, and who gets to decide that.
 
-**You start with:** chapter 13. **New:** [`contracts/base_14/view.json`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/contracts/base_14/view.json) (a `scene` entry with `display_color`).
+**You start with:** chapter 13, the shop still running. **New:** [`contracts/base_14/view.json`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/contracts/base_14/view.json) (a `scene` entry with `display_color`).
 
 ## Add a color gradient to the view
 
@@ -19,13 +19,13 @@ Let's extend the view configuration with a `scene` entry:
 --8<-- "contracts/base_14/view.json"
 ```
 
-`display_color` with `mode: gradient` is the sample's own presentation option. It maps 40 °C → blue and 60 °C → red, interpolates linear RGB in between, clamps outside the range, and uses grey for a missing value. Notice that the entry refers to the **source identity** `(print_farm, PRN-01)`, never to a prim path. We apply it just like the rule in chapter 13:
+`display_color` with `mode: gradient` is the sample's own presentation option. It maps 40 °C → blue and 60 °C → red, interpolates linear RGB in between, clamps outside the range, and uses grey for a missing value. Notice that the entry refers to the **source identity** `(print_farm, PRN-01)`, never to a prim path. We apply it to the running edge just like the rule in chapter 13:
 
 ```powershell
-uv run python reference_sample/reference.py configure --set contracts/base_14 --state .runtime/printer
+uv run python reference_sample/reference.py configure --set contracts/base_14 --bindings contracts/base_14/bindings.json --state .runtime/printer
 ```
 
-A view-only change keeps retained readings.
+(On Windows: `live_contract.bat base_14`.) A view-only change keeps retained readings. The edge monitor shows the new revision, a *scene colours* line in the contract panel, and a coloured dot next to `PRN-01`'s temperature: the colour `view.json` assigns to the current reading.
 
 Before we run the client, let's see what the gradient does. Move the temperature and switch `view.json` off and on:
 
@@ -36,19 +36,15 @@ Before we run the client, let's see what the gradient does. Move the temperature
 
 ## Let the client paint the StatusLight
 
-Now [`live_state.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/live_state.py) has something to draw. It reads the view (from the SSE snapshot, or `--view` offline), computes the color and writes `primvars:displayColor` on `<bound prim>/StatusLight`, in a **private anonymous layer under the session layer**:
+Now [`live_state.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/live_state.py) has something to draw. It reads the view (from the SSE snapshot, or `--view` offline), computes the color and writes `primvars:displayColor` on `<bound prim>/StatusLight`, in a **private anonymous layer under the session layer**.
 
-Offline, let's build this chapter's events with the edge stand-in and apply them. [`make_events.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/make_events.py) prints the [`offline_edge.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/offline_edge.py) commands it runs.
+Keep the shop running and restart the client of chapter 12 on this chapter's checkpoint, so that it picks up the view from the stream's snapshot:
 
 ```powershell
-uv run scripts/make_events.py 14
-uv run scripts/live_state.py apply checkpoints/14/twin.usda out/ch14_events.jsonl --view contracts/base_14/view.json --snapshot out/ch14_snapshot
+uv run scripts/live_state.py listen checkpoints/14/twin.usda --state .runtime/printer
 ```
 
-
-```text
---8<-- "outputs/14_apply.txt"
-```
+Now drag `PRN-01`'s setpoint in the fleet manager through the range, and stop at a few temperatures. When you stop the client with Ctrl+C, the last line shows the colour of the status light, for example `StatusLight=(0.649, 0.094, 0.28)` at 54 °C:
 
 | Reading | Color | Alarm (from the edge) |
 |---|---|---|
@@ -59,7 +55,15 @@ uv run scripts/live_state.py apply checkpoints/14/twin.usda out/ch14_events.json
 
 Look at the 60 °C row: **the gradient is independent of the alarm.** At exactly 60 °C the light is fully red while the alarm is false. Presentation and policy are configured separately, and that is intended.
 
-To see this moment in usdview, we use the snapshot folder written by `--snapshot`: `usdview out/ch14_snapshot/view.usda`. The composed `presentation.usda` contains only:
+## See it in 3D
+
+Numbers are fine, but this is the moment to look at the printer. The live viewer of [the setup page](setup.md#the-live-print-shop-part-2-onwards) follows the same stream and colours the status light the same way, from the same `view.json`:
+
+```powershell
+.venv-viewer/Scripts/python ovui_viewer/viewer.py checkpoints/14/twin.usda --state .runtime/printer
+```
+
+(On Windows: `live_3d.bat checkpoints\14\twin.usda`.) Drag the setpoint, or click **Heat spike**, and the light on printer 1 turns from blue to red in the room. It needs an NVIDIA RTX GPU; without one, write a snapshot with the client (`live_state.py listen ... --snapshot out/ch14_snapshot`) and open it in usdview: `usdview out/ch14_snapshot/view.usda`. The composed `presentation.usda` contains only:
 
 ```usda
 over "World" { over "Shopfloor" { over "Printer_01" { over "StatusLight" {
@@ -67,9 +71,22 @@ over "World" { over "Shopfloor" { over "Printer_01" { over "StatusLight" {
 } } } }
 ```
 
-And here is that snapshot rendered with ovrtx. The geometry is untouched, only the `StatusLight` turned red at 65 °C:
+And here is such a snapshot rendered with ovrtx. The geometry is untouched, only the `StatusLight` turned red at 65 °C:
 
 ![The printer with a red StatusLight at 65 °C, rendered from the chapter 14 snapshot](img/render_14_status.png)
+
+??? example "Without the live apps: four recorded readings"
+
+    [`make_events.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/make_events.py) prints the [`offline_edge.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/offline_edge.py) commands it runs.
+
+    ```powershell
+    uv run scripts/make_events.py 14
+    uv run scripts/live_state.py apply checkpoints/14/twin.usda out/ch14_events.jsonl --view contracts/base_14/view.json --snapshot out/ch14_snapshot
+    ```
+
+    ```text
+    --8<-- "outputs/14_apply.txt"
+    ```
 
 ## Why we color a StatusLight, and not the printer
 

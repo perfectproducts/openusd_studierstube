@@ -42,6 +42,20 @@ Every captured output on the chapter pages comes from [`scripts/capture_outputs.
 
 The ovui viewer ([`ovui_viewer/viewer.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/ovui_viewer/viewer.py)) needs an NVIDIA RTX GPU, so it is not part of [`validate_examples.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/validate_examples.py). On 2026-12-06 it ran with ovui 0.3.1 and ovrtx 0.7 (Windows 11, RTX 6000 Ada), following the history player: at 14:30 of the shift printer 1's light turned red and printer 2's blue, matching the dashboard and the OpenUSD client; with chapter 16, moving from 09:06 to 09:12 replaced the PLA spool (220 g) by PETG-CF (1000 g) in the sidebar. Orbit (left drag), pan (middle drag) and zoom (right drag and wheel) were tried with real mouse input; the status lights kept their colours while the camera moved. The picture on the [consumers page](consumers.md#let-the-slider-drive-the-3d-view) is a capture of that window.
 
+## The live print shop: run by hand
+
+The live apps of Part 2 ([`fleet_manager.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/fleet_manager.py), [`erp_mock.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/erp_mock.py), [`live_adapter.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/live_adapter.py), [`edge_monitor.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/edge_monitor.py), started with [`run_live.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/run_live.py)) are not covered by the automated checks. On 2026-12-11 (Windows 11, Python 3.12, the bundled sample) they ran against the real edge service, and the results matched the pages:
+
+* chapter 10: with `--no-edge`, every record reaches the monitor as a mapped ingestion request, not sent;
+* chapter 11 (`base_11`): `PRN-01` published; `PRN-02` and `PRN-07` rejected (*not in the contract*); extruder records rejected (*no event type*);
+* chapter 13: `configure --set base_13` while running; the invalid contract refused with *Each alarm rule requires a metric and a finite numeric threshold*, `base_13` still active; a chamber setpoint of 75 °C published with alarm 1;
+* chapters 14–16: `base_14`, `+extruder_15`, `+erp_16` while running; `PRN-01`'s extruder records published, a nozzle setpoint of 258 °C with alarm 1; `PRN-02`'s and `PRN-07`'s rejected; the ERP order of `EQ-4711` accepted, `EQ-4712` rejected;
+* chapter 17: `base_17` with `--bindings`, `+extruder_15`, `+erp_17`: `PRN-02`'s chamber readings published, both status lights coloured by the OpenUSD client; `PRN-02`'s extruder records still rejected (*may not send*); with `+erp_17` and the order of `EQ-4711` released, a spool swap to PETG-CF in the fleet manager, and `live_state.py listen` showed on `Printer_01` the new spool (1000 g PETG-CF), the order SO-2041 (380 g PETG-CF) and the nozzle temperature next to the chamber temperature;
+* the consumers page: `historian.py listen` stored live readings, and `range` returned them;
+* the batch files `live_contract.bat` (switch, add, status) and `live_3d.bat` (the viewer started and followed the edge; its picture was not inspected).
+
+Not run: the console client next to the live apps, the dashboard in live mode next to them, and the live viewer with every chapter's checkpoint.
+
 ## Offline stand-in: run, but it is not the sample
 
 Chapters 12–17 on the OpenUSD side were exercised with events from [`scripts/offline_edge.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/offline_edge.py). It mirrors the sample's adapter mapping, edge validation subset, strict `above` rule and public envelope as read from the sample's source code ([`json_source.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/reference_sample/source/composable_bindings/reference/json_source.py), [`service.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/reference_sample/source/composable_bindings/reference/service.py)). It is **not** the reference implementation. [`validate_contracts.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/validate_contracts.py) compares its output with the sample's `Edge.transform` for every fixture.
@@ -66,7 +80,7 @@ The same trial found gaps in the pages (missing commands for the offline event f
 ## Not tested
 
 * **Kit** (the sample's Kit client with `stageFile` pointing at our `twin.usda`): not run.
-* **Live recap B1–B4** and the **interactive cards** in the browser: not part of the trial.
+* **Live recap B1–B4** as a whole, and the **interactive cards** in the browser: not part of the trial (the single steps of B ran in the live trial above).
 * **Physics:** the collision proxy has `PhysicsCollisionAPI` authored; it was never simulated.
 * **usdview screenshots:** none; usd-core has no viewer. Pages show text output and ovrtx renders instead.
 * **SimReady textures:** not downloaded; materials were not checked visually.

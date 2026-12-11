@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edge monitor</title>
+<style>
+:root{--bg:#0e1116;--panel:#161b22;--ink:#e6edf3;--mute:#8b949e;--line:#2a313c;--acc:#58a6ff;--ok:#3fb950;--bad:#f85149;--warn:#d29922}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.5 "Segoe UI",system-ui,sans-serif}
+header{padding:14px max(3vw,16px);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+header h1{font-size:19px;margin:0;font-weight:600}
+.pill{font-size:13px;padding:3px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
+.pill.ok{color:var(--ok);border-color:#23863655}.pill.bad{color:var(--bad);border-color:#f8514955}
+main{padding:18px max(3vw,16px);max-width:1500px;margin:0 auto;display:grid;gap:18px}
+h2{font-size:14px;font-weight:600;color:var(--mute);margin:0 0 10px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative}
+.node{text-align:center;padding:10px 6px;position:relative;z-index:1}
+.node b{display:block;font-size:15px}
+.node span{display:block;font-size:12.5px;color:var(--mute)}
+.node .n{font:600 24px/1.2 Consolas,monospace;color:var(--ink);margin-top:4px}
+.node .n i{font-style:normal;font-size:13px;color:var(--bad);margin-left:6px}
+.box{width:62px;height:62px;margin:0 auto 6px;border-radius:12px;border:2px solid var(--line);background:#0b0f14;display:grid;place-items:center;font-size:12px;color:var(--mute);transition:border-color .2s,box-shadow .2s}
+.box.hit{border-color:var(--acc);box-shadow:0 0 0 4px #58a6ff33}
+.box.rej{border-color:var(--bad);box-shadow:0 0 0 4px #f8514933}
+.wire{position:absolute;top:41px;left:12.5%;right:12.5%;height:2px;background:var(--line)}
+.dot{position:absolute;top:36px;width:12px;height:12px;border-radius:50%;margin-left:-6px;z-index:2;background:var(--acc)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px}
+.contract dl{display:grid;grid-template-columns:7em minmax(0,1fr);gap:4px 12px;margin:0;font-size:13.5px}
+.contract dt{color:var(--mute)}
+.contract dd{margin:0}
+code{font:12.5px Consolas,monospace;overflow-wrap:anywhere}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.tile{border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:grid;gap:2px;position:relative}
+.tile .sw{position:absolute;right:12px;top:12px;width:22px;height:22px;border-radius:50%;border:2px solid #fff3}
+.tile .v{font:600 26px/1.2 Consolas,monospace}
+.tile .v small{font-size:13px;color:var(--mute);font-weight:400}
+.tile .m{font-size:12.5px;color:var(--mute)}
+.badge{display:inline-block;font-size:12px;padding:1px 8px;border-radius:4px;background:#23863633;color:var(--ok);justify-self:start}
+.badge.al{background:#f8514933;color:var(--bad)}
+.badge.na{background:#30363d;color:var(--mute)}
+.lanes{display:grid}
+.lane{display:grid;grid-template-columns:5.2em minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr);gap:12px;padding:8px 4px;border-bottom:1px solid var(--line);align-items:start;cursor:pointer}
+.lane.head{color:var(--mute);font-size:12.5px;cursor:default}
+.lane .t{font:12.5px Consolas,monospace;color:var(--mute)}
+.lane .c{font:12.5px Consolas,monospace;overflow-wrap:anywhere;color:#c9d1d9}
+.lane .o{font-size:13px}
+.lane .o b{font-weight:600}
+.lane pre{display:none;grid-column:1/-1;margin:6px 0 0;background:#0b0f14;border:1px solid var(--line);border-radius:6px;padding:10px;font:12px/1.45 Consolas,monospace;overflow:auto;max-height:340px;white-space:pre}
+.lane.open pre{display:block}
+.lane.sys{color:var(--acc);font-size:13px;cursor:default}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}.mute{color:var(--mute)}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}.lane{grid-template-columns:4.6em minmax(0,1fr)}.lane .c:nth-of-type(2),.lane.head span:nth-child(2),.lane.head span:nth-child(3){display:none}}
+@media(prefers-reduced-motion:reduce){.dot{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Edge monitor</h1>
+  <span class="pill" id="edge">edge: connecting…</span>
+  <span class="pill" id="rev">contract: –</span>
+  <span class="mute" style="font-size:13px">One more subscriber of the edge's event stream, plus what the adapter reports. All readings simulated.</span>
+</header>
+<main>
+  <section class="panel">
+    <div class="flow" id="flow">
+      <div class="wire"></div>
+      <div class="node"><div class="box" id="b0">source</div><b>Sources</b><span>fleet manager · ERP</span><div class="n" id="n0">0</div></div>
+      <div class="node"><div class="box" id="b1">adapter</div><b>Adapters</b><span>mapping → ingestion request</span><div class="n" id="n1">0</div></div>
+      <div class="node"><div class="box" id="b2">edge</div><b>Edge service</b><span>contract · rules · one format</span><div class="n" id="n2">0<i></i></div></div>
+      <div class="node"><div class="box" id="b3">stream</div><b>Event stream</b><span>every subscriber gets the same</span><div class="n" id="n3">0</div></div>
+    </div>
+  </section>
+  <div class="two">
+    <section class="panel contract"><h2>Active contract, as the edge publishes it</h2><dl id="contract"><dt>status</dt><dd class="mute">waiting for the edge's snapshot</dd></dl></section>
+    <section class="panel"><h2>Latest state per binding</h2><div class="tiles" id="tiles"><span class="mute">no events yet</span></div></section>
+  </div>
+  <section class="panel">
+    <h2>Each record, step by step (click a row for the full JSON)</h2>
+    <div class="lanes" id="lanes">
+      <div class="lane head"><span>time</span><span>native record (source)</span><span>ingestion request (adapter)</span><span>edge</span></div>
+    </div>
+  </section>
+</main>
+<script>
+{
+const q = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const counts = [0, 0, 0, 0]; let rejected = 0;
+let view = null, catalog = null;
+const latest = {};          // "source/id" -> {metric: {value, unit, time, alarm, threshold}}
+const rows = new Map();     // event id -> {el, report, event}
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const t0 = performance.now();
+const replaying = () => performance.now() - t0 < 1200;   // the monitor first replays recent history
+const later = (fn, ms) => replaying() ? fn() : setTimeout(fn, ms);
+
+function count(i) { counts[i]++; q("n" + i).firstChild.textContent = counts[i]; }
+function flash(i, cls = "hit") { if (replaying()) return; const b = q("b" + i); b.classList.add(cls); setTimeout(() => b.classList.remove(cls), 350); }
+function pulse(from, to, color) {
+  if (reduce || replaying()) return;
+  const flow = q("flow"), dot = document.createElement("div");
+  dot.className = "dot"; dot.style.background = color;
+  const x = i => (12.5 + 25 * i) + "%";
+  dot.style.left = x(from); flow.appendChild(dot);
+  dot.animate([{left: x(from)}, {left: x(to)}], {duration: 380 * (to - from), easing: "ease-in-out"}).onfinish = () => dot.remove();
+}
+
+function metrics(event) {
+  const out = {};
+  for (const rm of event.data?.resourceMetrics || []) for (const sm of rm.scopeMetrics || []) for (const m of sm.metrics || []) {
+    const p = m.gauge?.dataPoints?.[0] || {};
+    const at = Object.fromEntries((p.attributes || []).map(a => [a.key, a.value?.stringValue]));
+    out[m.name] = {value: p.flags ? null : p.asDouble, unit: m.unit, at};
+  }
+  return out;
+}
+function gradient(value, spec) {
+  const c = spec.colors; if (value == null) return c.unknown;
+  const t = Math.max(0, Math.min(1, (value - spec.range[0]) / (spec.range[1] - spec.range[0])));
+  return c.low.map((a, i) => a + t * (c.high[i] - a));
+}
+const rgb = c => `rgb(${c.map(v => Math.round(v * 255)).join(",")})`;
+
+function absorb(event) {
+  const key = event.source.replace("urn:example:source:", "") + "/" + event.subject;
+  const m = metrics(event), slot = latest[key] ||= {};
+  for (const [name, d] of Object.entries(m)) {
+    if (name.endsWith(".alarm")) continue;
+    const al = m[name + ".alarm"];
+    slot[name] = {value: d.value, unit: d.unit, time: event.time, attrs: d.at,
+                  alarm: al ? al.value : undefined, threshold: al?.at?.threshold, rule: al?.at?.rule};
+  }
+}
+function tiles() {
+  const keys = Object.keys(latest);
+  if (!keys.length) { q("tiles").innerHTML = '<span class="mute">no events yet</span>'; return; }
+  const label = k => catalog?.bindings?.find(b => b.source + "/" + b.id === k)?.label || "";
+  q("tiles").innerHTML = keys.sort().flatMap(k => Object.entries(latest[k]).map(([name, d]) => {
+    const scene = view?.scene?.find(s => s.source + "/" + s.id === k && s.display_color?.metric === name);
+    const sw = scene ? `<span class="sw" title="display_color from view.json" style="background:${rgb(gradient(d.value, scene.display_color))}"></span>` : "";
+    const badge = d.alarm === undefined ? '<span class="badge na">no rule</span>'
+      : d.alarm == null ? '<span class="badge na">alarm unknown</span>'
+      : d.alarm ? `<span class="badge al">alarm: above ${esc(d.threshold)}</span>` : `<span class="badge">ok: not above ${esc(d.threshold ?? "")}</span>`;
+    const extra = Object.entries(d.attrs || {}).filter(([a]) => a !== "quality").map(([a, v]) => `${esc(a)} ${esc(v)}`).join(" · ");
+    return `<div class="tile">${sw}<span class="m">${esc(label(k))} · <code>${esc(k)}</code></span><span class="m"><code>${esc(name)}</code></span>
+      <span class="v">${d.value == null ? "–" : esc(d.value.toFixed(1))} <small>${esc(d.unit)}</small></span>${badge}
+      <span class="m">${esc((d.time || "").slice(11, 19))} UTC${extra ? " · " + extra : ""}</span></div>`;
+  })).join("");
+}
+
+function contract(packet) {
+  catalog = packet.catalog || catalog; view = packet.view || view;
+  q("rev").textContent = "contract revision " + (packet.config_revision ?? "–");
+  q("rev").className = "pill" + (packet.config_error ? " bad" : " ok");
+  const b = (catalog?.bindings || []).map(x => `<code>${esc(x.source)}/${esc(x.id)}</code> ${esc(x.label)}`).join("<br>") || "–";
+  const m = (catalog?.metrics || []).map(x => `<code>${esc(x.name)}</code> [${esc(x.unit)}]`).join("<br>") || "–";
+  const d = (view?.displays || []).map(x => `${esc(x.title)} (${esc(x.kind)}, ${esc(x.range?.join("–"))})`).join("<br>") || "–";
+  const s = (view?.scene || []).map(x => `<code>${esc(x.source)}/${esc(x.id)}</code> ${esc(x.display_color?.mode)} ${esc(x.display_color?.range?.join("–"))}`).join("<br>") || "none";
+  q("contract").innerHTML = `<dt>bindings</dt><dd>${b}</dd><dt>metrics</dt><dd>${m}</dd><dt>displays</dt><dd>${d}</dd><dt>scene colours</dt><dd>${s}</dd>`
+    + (packet.config_error ? `<dt>error</dt><dd class="bad">${esc(packet.config_error)}</dd>` : "");
+}
+
+function sysline(text) {
+  const el = document.createElement("div"); el.className = "lane sys";
+  el.innerHTML = `<span class="t">${new Date().toTimeString().slice(0, 8)}</span><span style="grid-column:2/-1">${esc(text)}</span>`;
+  insert(el);
+}
+function insert(el) {
+  const lanes = q("lanes"); lanes.insertBefore(el, lanes.children[1] || null);
+  while (lanes.children.length > 120) lanes.lastChild.remove();
+}
+function row(id) {
+  let r = rows.get(id);
+  if (!r) {
+    const el = document.createElement("div"); el.className = "lane";
+    el.addEventListener("click", () => el.classList.toggle("open"));
+    r = {el}; rows.set(id, r); insert(el);
+    if (rows.size > 400) rows.delete(rows.keys().next().value);
+  }
+  return r;
+}
+const compact = o => o == null ? "" : esc(JSON.stringify(o));
+function draw(r) {
+  const rep = r.report, ev = r.event;
+  const time = (rep?.native?.observed_at || rep?.native?.changed_at || ev?.time || "").slice(11, 19);
+  let out;
+  if (ev) {
+    const m = metrics(ev), main = Object.entries(m).filter(([n]) => !n.endsWith(".alarm"))
+      .map(([n, d]) => `${esc(n.split(".").pop())} ${d.value == null ? "–" : esc(d.value)} ${esc(d.unit)}`).join(", ");
+    const al = Object.entries(m).filter(([n]) => n.endsWith(".alarm"))
+      .map(([, d]) => d.value == null ? "" : d.value ? ' · <b class="bad">alarm</b>' : " · no alarm").join("");
+    out = `<b class="ok">published</b> CloudEvent <code>${esc(ev.subject)}</code>: ${main}${al}`;
+  } else if (rep?.outcome === "rejected") {
+    out = `<b class="bad">rejected</b> ${rep.status ? "HTTP " + esc(rep.status) : "by the adapter"}<br><span class="mute">${rep.status ? "adapter's reading of the contract: " : ""}${esc(rep.reason)}</span>`;
+  } else if (rep?.outcome === "mapped") {
+    out = `<b class="warn">not sent</b> <span class="mute">${esc(rep.reason)}</span>`;
+  } else if (rep?.outcome === "duplicate") {
+    out = `<b class="warn">duplicate</b> <span class="mute">already published, ignored</span>`;
+  } else if (rep?.outcome === "unreachable") {
+    out = `<b class="bad">edge unreachable</b> <span class="mute">${esc(rep.reason)}</span>`;
+  } else out = '<span class="mute">accepted, waiting for the event…</span>';
+  const native = rep ? `<span class="mute">${esc(rep.topic)}</span> ${compact(rep.native)}` : '<span class="mute">(from another adapter)</span>';
+  r.el.innerHTML = `<span class="t">${esc(time)}</span><span class="c">${native}</span><span class="c">${rep ? compact(rep.request) : ""}</span><span class="o">${out}</span>`
+    + `<pre>${esc(JSON.stringify({native: rep?.native, ingestion_request: rep?.request, edge_answer: rep ? {outcome: rep.outcome, status: rep.status, reason: rep.reason} : undefined, public_event: ev}, null, 2))}</pre>`;
+}
+
+function onAdapter(rep) {
+  count(0); flash(0); pulse(0, 1, "#58a6ff");
+  if (rep.request) { count(1); later(() => flash(1), 380); }
+  const id = rep.request?.event_id || rep.native?.reading || ("x" + Math.random());
+  const r = row(id); r.report = rep; draw(r);
+  if (rep.stage === "edge") {
+    later(() => { pulse(1, 2, rep.outcome === "rejected" ? "#f85149" : "#58a6ff"); }, 380);
+    if (rep.outcome === "accepted" || rep.outcome === "duplicate") { count(2); later(() => flash(2), 760); }
+    if (rep.outcome === "rejected") { rejected++; q("n2").querySelector("i").textContent = rejected + " rejected"; later(() => flash(2, "rej"), 760); }
+  }
+}
+function onEdge(packet) {
+  if (packet.kind === "snapshot") {
+    contract(packet);
+    for (const k of Object.keys(latest)) delete latest[k];
+    for (const e of packet.events || []) absorb(e);
+    tiles();
+    sysline(`edge snapshot (${packet.reason}): contract revision ${packet.config_revision}, ${(packet.events || []).length} retained events`);
+  } else if (packet.kind === "event") {
+    const e = packet.event; absorb(e); tiles();
+    const r = row(e.id); r.event = e; draw(r);
+    later(() => { count(3); flash(3); pulse(2, 3, "#3fb950"); }, 760);
+  }
+}
+
+const es = new EventSource("/api/stream");
+es.onmessage = e => {
+  const m = JSON.parse(e.data);
+  if (m.kind === "adapter") onAdapter(m);
+  else if (m.kind === "edge") onEdge(m.packet);
+  else if (m.kind === "edge-status") {
+    q("edge").textContent = m.connected ? "edge: connected " + m.url : "edge: not connected";
+    q("edge").className = "pill " + (m.connected ? "ok" : "bad");
+  }
+};
+}
+</script>
+</body>
+</html>

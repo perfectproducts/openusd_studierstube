@@ -54,40 +54,56 @@ One mapping produces one event type, so the adapter needs a second mapping. Its 
 
 ## Activate the fragment
 
-Now let's add the fragment to the running configuration, checking the status before and after, and send the extruder readings. Here is one of them, as the fleet manager writes it:
+Let's start the shop where chapter 14 left it, and switch on the extruder data in the fleet manager:
 
-```json title="contracts/readings/ch15_extruder.jsonl (first record, simulated)"
+```powershell
+uv run scripts/run_live.py --contract contracts/base_14 --open      # Windows: live_all.bat base_14
+```
+
+Tick **Export extruder data** in the fleet manager. Each printer now also reports its nozzle temperature and spool, as a second kind of record. Here is one of them, as the fleet manager writes it:
+
+```json title="contracts/readings/ch15_extruder.jsonl (first record, recorded, simulated)"
 {"printer":"PRN-01","reading":"pf-1501","observed_at":"2026-11-27T09:05:00Z","nozzle_temp":245,"spool":{"material":"PLA","remaining_g":240}}
 ```
 
+The edge monitor shows them rejected, as in chapter 11: the contract has no extruder event type. Now let's add the fragment to the running configuration, checking the status before and after:
 
 ```powershell
 uv run python reference_sample/reference.py configure --status --state .runtime/printer            # before: additions []
 uv run python reference_sample/reference.py configure --add contracts/extruder_15 --state .runtime/printer
 uv run python reference_sample/reference.py configure --status --state .runtime/printer            # after: additions [.../extruder_15]
-uv run python reference_sample/reference.py adapt --mapping contracts/adapters/print_farm_extruder.json --input contracts/readings/ch15_extruder.jsonl --state .runtime/printer
 ```
 
-**Before/after catalog** (what the sample's `compose()` should produce; [`validate_contracts.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/validate_contracts.py) prints it, see the [validation report](validation.md)):
+(On Windows: `live_contract.bat +extruder_15`, and `live_contract.bat` for the status.) From the next report on, `PRN-01`'s extruder records are published. The adapter needed no restart: it already had the mapping, and the edge just started to accept what it sends.
+
+<figure markdown>
+  ![The fleet manager with extruder export on: each card shows a nozzle setpoint and the loaded spool; PRN-01's nozzle is at 258 °C with a PETG-CF spool; the export log shows extruder records, PRN-01's accepted, PRN-02's rejected because it may not send extruder data, PRN-07's rejected](img/live_fleet_extruder.jpg)
+  <figcaption>The fleet manager with <strong>Export extruder data</strong> on, a little later, in chapter 17. In the log, <code>PRN-01</code>'s extruder records are accepted. <code>PRN-02</code> is in the contract by then, but its extruder records are still rejected: the fragment declares the extruder event type for <code>PRN-01</code> only.</figcaption>
+</figure>
+
+`PRN-02`'s records, chamber and extruder, are still rejected: the printer isn't in the contract until chapter 17. Even then its extruder records will be rejected, with a different reason, *PRN-02 may not send org.example.printfarm.extruder.v1*, because the fragment declares the new event type for `PRN-01` only. The picture above shows that later moment.
+
+**Before/after catalog** (what the sample's `compose()` should produce; [`validate_contracts.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/validate_contracts.py) prints it, see the [validation report](validation.md)). The edge monitor's contract panel shows the same:
 
 | | Metrics | Bindings |
 |---|---|---|
 | before (`base_14`) | `printer.chamberTemperature` | `print_farm/PRN-01` |
 | after (`+ extruder_15`) | `printer.chamberTemperature`, `printer.nozzleTemperature`, `printer.filamentRemaining` | `print_farm/PRN-01` |
 
-The composed contract now accepts the readings that chapter 11 rejected. The 245 °C reading is not an alarm; 255 °C is (> 250). The filament has no rule, so it never raises an alarm.
+Now drag `PRN-01`'s **nozzle setpoint** above 250 °C. The rule of the fragment says above 250 is an alarm, and the monitor shows **alarm: above 250** under the nozzle temperature, while the chamber temperature next to it stays ok. The filament has no rule, so it never raises an alarm. The OpenUSD client of chapter 12 (`live_state.py listen checkpoints/15/twin.usda --state .runtime/printer`) writes the new values next to the chamber temperature, without any code change.
 
-Offline, let's build this chapter's events with the edge stand-in and apply them. [`make_events.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/make_events.py) prints the [`offline_edge.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/offline_edge.py) commands it runs.
+??? example "Without the live apps: two recorded extruder readings"
 
-```powershell
-uv run scripts/make_events.py 15
-uv run scripts/live_state.py apply checkpoints/15/twin.usda out/ch15_events.jsonl --view contracts/base_14/view.json
-```
+    With only the edge running, the sample's own adapter sends them: `reference.py adapt --mapping contracts/adapters/print_farm_extruder.json --input contracts/readings/ch15_extruder.jsonl --state .runtime/printer`. The 245 °C reading is not an alarm; 255 °C is. Without any service, [`make_events.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/make_events.py) prints the [`offline_edge.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/offline_edge.py) commands it runs:
 
+    ```powershell
+    uv run scripts/make_events.py 15
+    uv run scripts/live_state.py apply checkpoints/15/twin.usda out/ch15_events.jsonl --view contracts/base_14/view.json
+    ```
 
-```text
---8<-- "outputs/15_apply.txt"
-```
+    ```text
+    --8<-- "outputs/15_apply.txt"
+    ```
 
 ## See how it composes
 

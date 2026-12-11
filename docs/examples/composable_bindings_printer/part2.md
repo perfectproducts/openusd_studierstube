@@ -101,17 +101,41 @@ flowchart LR
 
 Two things stay out of scope. The twin only **reads**: it never sends commands back to a printer, which would need a very different level of safety and authorization. And the OpenUSD stage holds only the **current** state: live values are never saved (see the discussion of chapter 09). History belongs to a store that records the events, and at the end of this part we [build one, a historian](consumers.md#the-historian), as one more consumer.
 
-All readings in this part are simulated. The middle of the star is the **edge service** of NVIDIA's reference sample ([`reference.py serve`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/reference_sample/reference.py)):
+## Our print shop, live
+
+In this part we don't read readings from files: we run the shop. The example brings small mock versions of our systems, each a little web app, and NVIDIA's edge service in the middle. All of it runs on your machine, and every reading is simulated:
+
+* The **fleet manager** simulates three printers. You set their chamber temperatures with a slider, provoke a heat spike or switch a printer off, and it publishes a record for each printer every few seconds, in its own format. It knows one printer more than the twin does: `PRN-07`, a test printer in the back room that nobody bound.
+* The **ERP** keeps our equipment records, `EQ-4711` and `EQ-4712`, and the next production order planned on each machine. When planning releases an order, it publishes a change record. We connect it in [chapter 16](16-second-system.md), in Part 3; until then it runs alongside and waits.
+* The **adapter** receives the records of both systems on a webhook, maps them (chapter 10) and posts them to the edge.
+* The **edge service** of the [reference sample](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/reference_sample/reference.py) validates, decides and publishes:
 
 !!! note "What the edge service does"
-    * It **receives** the native records that the adapters send, on `POST /ingest`, guarded by a token.
-    * It **validates** each record against the contract and rejects what the contract doesn't declare: unknown event types, unbound printers, undeclared metrics, values that aren't numbers, observations from the future.
-    * It **turns** each accepted record into a public event: a CloudEvent with OpenTelemetry gauges, units and a quality flag. The source's own format ends here.
+    * It **receives** the ingestion requests that the adapters send, on `POST /ingest`, guarded by a token.
+    * It **validates** each request against the contract and rejects what the contract doesn't declare: unknown event types, unbound printers, undeclared metrics, values that aren't numbers, observations from the future.
+    * It **turns** each accepted request into a public event: a CloudEvent with OpenTelemetry-shaped gauges, units and a quality flag. The source's own format ends here.
     * It **decides** the alarms once, with the rule from the contract, and attaches each decision to the event.
     * It **publishes** the events as a stream: a new subscriber first gets a snapshot of the latest state, then every event as it comes.
 
     It knows nothing about OpenUSD: prim paths only appear in the clients.
 
-You can follow every OpenUSD step without running it: [`scripts/offline_edge.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/offline_edge.py) validates, transforms and decides the same way and writes the same public events into a file, checked against the sample's own code. What you miss offline is the live part: the stream, snapshots, reconnects and rejection while the service runs. [Set up your workspace](setup.md) explains both ways.
+* The **edge monitor** shows the middle of the star at work: each record as the source sent it, the ingestion request the adapter made of it, and what the edge did with it, published or rejected. Next to that it shows the active contract and the latest state of every binding.
 
-Let's start with the fleet manager: [chapter 10](10-fleet-adapter.md).
+<figure markdown>
+  ![The mock fleet manager: three printer cards, PRN-01 at 54 °C, PRN-02 at 42 °C and PRN-07 on the test bench at 35 °C, each with a chamber setpoint slider and buttons, and below them the export log of native records with the webhook's answers](img/live_fleet_manager.jpg)
+  <figcaption>The fleet manager, where the readings start. You set each printer's temperature; the export log lists every record it publishes, in its own format, and what came back. (This picture is from chapter 17, when the contract accepts both shop-floor printers.)</figcaption>
+</figure>
+
+<figure markdown>
+  ![The mock ERP: equipment EQ-4711 with its description, location, cost centre and next order SO-2041 (380 g PETG-CF), a form to schedule and release the next order, the same for EQ-4712, and below the change records sent](img/live_erp.jpg)
+  <figcaption>The ERP, the second system, at <a href="http://127.0.0.1:8730/">http://127.0.0.1:8730/</a>. It knows our printers as equipment <code>EQ-4711</code> and <code>EQ-4712</code>, never as <code>PRN-01</code>. Here the change record for <code>EQ-4711</code> is rejected, because the contract of chapter 11 doesn't declare ERP orders yet.</figcaption>
+</figure>
+
+<figure markdown>
+  ![The edge monitor: a flow from the sources through the adapters and the edge to the event stream with counters, the active contract, the latest chamber temperature of PRN-01, and a list of records, PRN-01's published, PRN-02's and PRN-07's rejected](img/live_monitor_11.jpg)
+  <figcaption>The edge monitor in chapter 11. Every two seconds, each printer reports. Only <code>PRN-01</code> is in the contract, so its readings are published; <code>PRN-02</code> and <code>PRN-07</code> are rejected.</figcaption>
+</figure>
+
+[Set up your workspace](setup.md#the-live-print-shop-part-2-onwards) lists the apps, their addresses and a batch file for each. Each chapter says which contract to run. Without the service, you can follow every OpenUSD step from recorded files instead: [`scripts/offline_edge.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/offline_edge.py) maps, validates and decides like the edge and writes the public events into a file. It checks less than the sample (no deduplication, no check for readings from the future), and of course nothing moves. Each chapter has the offline commands in a collapsed box.
+
+Let's open the fleet manager: [chapter 10](10-fleet-adapter.md).

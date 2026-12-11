@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fleet manager (mock)</title>
+<style>
+:root{--bg:#f6f4f1;--card:#fff;--ink:#1d1d1f;--mute:#6b6b72;--line:#e4e0da;--acc:#e8590c;--ok:#2b8a3e;--bad:#c92a2a;--warn:#e67700}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+header{background:#22201e;color:#fff;padding:14px max(3vw,16px);display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+header h1{font-size:19px;margin:0;font-weight:600}
+header h1 span{color:var(--acc)}
+header .sub{color:#b8b3ac;font-size:13.5px}
+header label{font-size:13.5px;color:#ddd;display:flex;gap:8px;align-items:center}
+header select,header input{font:inherit;font-size:14px}
+main{padding:20px max(3vw,16px);max-width:1400px;margin:0 auto}
+.note{font-size:13px;color:var(--mute);margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;display:grid;gap:10px}
+.card.off{opacity:.6}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.id{font:600 18px/1 Consolas,monospace}
+.name{font-size:13px;color:var(--mute)}
+.temp{font-size:44px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+.temp small{font-size:18px;color:var(--mute);font-weight:400}
+.state{font-size:13px;padding:2px 8px;border-radius:99px;background:#eee}
+.state.on{background:#e6f4ea;color:var(--ok)}
+svg.spark{width:100%;height:46px;display:block}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row label{font-size:13.5px;color:var(--mute);flex:1 1 100%}
+input[type=range]{flex:1;accent-color:var(--acc);height:28px}
+button{font:inherit;font-size:13.5px;min-height:36px;padding:0 12px;border-radius:6px;border:1px solid var(--line);background:#fff;cursor:pointer}
+button:hover{border-color:var(--acc)}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+h2{font-size:16px;margin:26px 0 8px}
+.ext{display:grid;gap:8px;border-top:1px dashed var(--line);padding-top:10px}.ext[hidden]{display:none}.spool{font-size:13.5px;flex:1 1 100%}select{font:inherit;font-size:13.5px;min-height:36px}
+.log{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.log div{display:grid;grid-template-columns:5.5em 5.5em minmax(0,1fr) minmax(0,16em);gap:10px;padding:6px 12px;border-bottom:1px solid var(--line);font-size:13px;align-items:baseline}
+.log div:first-child{color:var(--mute);background:#faf9f7}
+.log code{font:12.5px Consolas,monospace;overflow-wrap:anywhere}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+@media(max-width:700px){.log div{grid-template-columns:5em minmax(0,1fr)}.log div>:nth-child(2){display:none}.log div>:nth-child(4){grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Print<span>Farm</span> fleet manager</h1>
+  <span class="sub">Mock print-farm software for the tutorial · all readings simulated</span>
+  <label>Report every <select id="interval"><option>1</option><option>2</option><option selected>3</option><option>5</option><option>10</option></select> s</label>
+  <label><input type="checkbox" id="extruder"> Export extruder data (nozzle, spool)</label>
+</header>
+<main>
+<p class="note" id="hook">Publishing records to …</p>
+<div class="grid" id="printers"></div>
+<h2>Export log: what the fleet manager sends, in its own format</h2>
+<div class="log" id="log"><div><span>time</span><span>topic</span><span>native record</span><span>webhook answer</span></div></div>
+</main>
+<script>
+{
+const q = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const hist = {};
+let built = false;
+const post = (url, body) => fetch(url, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+
+function spark(values) {
+  if (values.length < 2) return "";
+  const lo = Math.min(...values) - 1, hi = Math.max(...values) + 1, w = 280, h = 46;
+  const pts = values.map((v, i) => `${(i / (values.length - 1) * w).toFixed(1)},${(h - (v - lo) / (hi - lo) * h).toFixed(1)}`).join(" ");
+  return `<polyline points="${pts}" fill="none" stroke="#e8590c" stroke-width="2"/>`;
+}
+
+function build(printers) {
+  q("printers").innerHTML = printers.map(p => `
+    <section class="card" id="c-${esc(p.id)}">
+      <div class="top"><div><div class="id">${esc(p.id)}</div><div class="name">${esc(p.name)}</div></div><span class="state" data-f="state"></span></div>
+      <div class="temp"><span data-f="chamber"></span><small> °C chamber</small></div>
+      <svg class="spark" viewBox="0 0 280 46" preserveAspectRatio="none" data-f="spark"></svg>
+      <div class="row"><label for="s-${esc(p.id)}">Chamber setpoint <b data-f="setpoint"></b> °C</label>
+        <input type="range" min="20" max="90" step="1" id="s-${esc(p.id)}" data-p="${esc(p.id)}"></div>
+      <div class="row">
+        <button type="button" data-a="printing" data-p="${esc(p.id)}">Printing</button>
+        <button type="button" data-a="publishing" data-p="${esc(p.id)}">Publishing</button>
+        <button type="button" data-a="spike" data-p="${esc(p.id)}">Heat spike +12 °C</button>
+        <button type="button" data-a="now" data-p="${esc(p.id)}">Report now</button>
+      </div>
+      <div class="ext">
+        <div class="row"><label for="n-${esc(p.id)}">Nozzle setpoint <b data-f="nozzle"></b> °C</label>
+          <input type="range" min="200" max="280" step="1" id="n-${esc(p.id)}" data-p="${esc(p.id)}" data-k="nozzle"></div>
+        <div class="row"><span class="spool">Spool: <b data-f="spool"></b></span>
+          <select id="m-${esc(p.id)}" aria-label="material of the new spool"><option>PLA</option><option>PETG</option><option>PETG-CF</option><option>ABS</option><option>TPU</option></select>
+          <button type="button" data-a="swap" data-p="${esc(p.id)}">Load new spool</button></div>
+      </div>
+    </section>`).join("");
+  built = true;
+}
+
+function render(s) {
+  if (!built) build(s.printers);
+  q("hook").textContent = `Publishing each printer's records every ${s.interval} s to the webhook ${s.webhook}/<topic>. The fleet manager doesn't know who listens there.`;
+  q("interval").value = String(s.interval).replace(/\.0$/, "");
+  q("extruder").checked = s.extruder;
+  for (const p of s.printers) {
+    const c = q("c-" + p.id); if (!c) continue;
+    (hist[p.id] ||= []).push(p.chamber); if (hist[p.id].length > 90) hist[p.id].shift();
+    c.classList.toggle("off", !p.publishing);
+    c.querySelector('[data-f=chamber]').textContent = p.chamber.toFixed(1);
+    c.querySelector('[data-f=setpoint]').textContent = p.setpoint.toFixed(0);
+    const st = c.querySelector('[data-f=state]');
+    st.textContent = p.printing ? "printing" : "idle"; st.classList.toggle("on", p.printing);
+    c.querySelector('[data-f=spark]').innerHTML = spark(hist[p.id]);
+    const r = c.querySelector("input[type=range]");
+    if (document.activeElement !== r) r.value = p.setpoint;
+    const n = c.querySelector("input[data-k=nozzle]");
+    if (document.activeElement !== n) n.value = p.nozzle;
+    c.querySelector('[data-f=nozzle]').textContent = p.nozzle;
+    c.querySelector('[data-f=spool]').textContent = `${p.material}, ${p.spool} g left`;
+    c.querySelector(".ext").hidden = !s.extruder;
+    c.querySelector('[data-a=printing]').classList.toggle("on", p.printing);
+    c.querySelector('[data-a=publishing]').classList.toggle("on", p.publishing);
+  }
+}
+
+function logline(m) {
+  const t = (m.record.observed_at || "").slice(11, 19);
+  const ok = m.status === 202 && /^accepted/.test(m.detail || "");
+  const cls = ok ? "ok" : m.status === 202 && /^(mapped|duplicate)/.test(m.detail || "") ? "warn" : "bad";
+  const answer = m.status === 202 ? m.detail : `${m.status}: ${m.detail}`;
+  const row = document.createElement("div");
+  row.innerHTML = `<span>${esc(t)}</span><span>${esc(m.topic)}</span><code>${esc(JSON.stringify(m.record))}</code><span class="${cls}">${esc(answer)}</span>`;
+  const log = q("log");
+  log.insertBefore(row, log.children[1] || null);
+  while (log.children.length > 41) log.lastChild.remove();
+}
+
+const es = new EventSource("/api/stream");
+es.onmessage = e => { const m = JSON.parse(e.data); if (m.kind === "state") render(m); else if (m.kind === "record") logline(m); };
+
+q("printers").addEventListener("click", e => {
+  const b = e.target.closest("button[data-a]"); if (!b) return;
+  const a = b.dataset.a, on = b.classList.contains("on");
+  if (a === "swap") return post("/api/printer/" + b.dataset.p, {spool_material: q("m-" + b.dataset.p).value});
+  post("/api/printer/" + b.dataset.p, a === "spike" || a === "now" ? {[a]: true} : {[a]: !on});
+});
+q("printers").addEventListener("input", e => {
+  if (e.target.type === "range") post("/api/printer/" + e.target.dataset.p, {[e.target.dataset.k || "setpoint"]: +e.target.value});
+});
+q("interval").addEventListener("change", e => post("/api/settings", {interval: +e.target.value}));
+q("extruder").addEventListener("change", e => post("/api/settings", {extruder: e.target.checked}));
+}
+</script>
+</body>
+</html>
