@@ -222,14 +222,17 @@ def cmd_listen(a):
                                      headers={"Authorization": "Bearer " + credentials["token"]})
     deadline = time.monotonic() + a.duration if a.duration else float("inf")
     print(f"listening to {credentials['url']}/events")
-    with urllib.request.urlopen(request, timeout=10) as stream:
-        while time.monotonic() < deadline:
-            line = stream.readline()
-            if not line:
-                break
-            if not line.startswith(b"data: "):
-                continue  # heartbeat
-            client.apply_packet(json.loads(line[6:]))
+    try:
+        with urllib.request.urlopen(request, timeout=10) as stream:
+            while time.monotonic() < deadline:
+                line = stream.readline()
+                if not line:
+                    break
+                if not line.startswith(b"data: "):
+                    continue  # heartbeat
+                client.apply_packet(json.loads(line[6:]))
+    except KeyboardInterrupt:
+        pass  # Ctrl+C: stop listening, report the state below
     print("composed state:")
     client.report()
     if a.snapshot:

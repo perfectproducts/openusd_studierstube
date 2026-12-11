@@ -18,24 +18,23 @@ Let's start with plain OpenUSD and switch layers on and off:
 | A3 | `--mute planning_view.usda` | Which representation do both printers show? *(detailed)* |
 | A4 | `uv run scripts/inspect_bindings.py checkpoints/07/twin_conflict.usda --stack /World/Shopfloor/Printer_01` | Which layer wins `print_farm`? *(conflict_experiment.usda → PRN-99)* |
 
-## B · Activate contracts (reference sample)
+## B · Activate contracts (the live shop)
 
-Now let's bring the live side back. We start a service, a console and the OpenUSD client:
+Now let's bring the live side back. We start the shop with the chapter 17 contract, but without the extruder fragment, and the OpenUSD client:
 
 ```powershell
-uv run python reference_sample/reference.py serve --config contracts/base_17 --bindings contracts/base_17/bindings.json --state .runtime/recap
-uv run python reference_sample/reference.py console --state .runtime/recap
-uv run scripts/live_state.py listen checkpoints/18/twin.usda --state .runtime/recap --duration 120 --snapshot out/recap
+uv run scripts/run_live.py --contract contracts/base_17 --open                    # Windows: live_all.bat base_17
+uv run scripts/live_state.py listen checkpoints/18/twin.usda --state .runtime/printer --snapshot out/recap
 ```
 
-Then we work through the table:
+Then we work through the table, watching the fleet manager, the edge monitor and the client:
 
 | # | Do | Predict |
 |---|---|---|
-| B1 | `adapt` with [`contracts/readings/ch15_extruder.jsonl`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/contracts/readings/ch15_extruder.jsonl) (extruder mapping) | Accepted? *(no: the event type is not declared yet)* |
-| B2 | `configure --add contracts/extruder_15`, then repeat B1 | Accepted now; which reading raises an alarm? *(255)* |
+| B1 | In the fleet manager, tick **Export extruder data** | Accepted? *(no: the event type is not declared yet)* |
+| B2 | `configure --add contracts/extruder_15` (`live_contract.bat +extruder_15`), then drag `PRN-01`'s nozzle setpoint to 255 °C | Accepted now; which printer's extruder records still fail, and why? Which nozzle reading raises an alarm? *(`PRN-02`: the fragment declares the event type for `PRN-01` only; above 250)* |
 | B3 | `configure --add contracts/extruder_15` a second time | *(no change: the same path is only added once; the sample's `compose()` rejects a genuinely duplicate event type)* |
-| B4 | `adapt` with [`contracts/readings/ch17_print_farm.jsonl`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/contracts/readings/ch17_print_farm.jsonl) | Which status light is red? *(Printer_01, 65 °C; Printer_02 at 42 °C is mostly blue)* |
+| B4 | Set `PRN-01` to 65 °C, leave `PRN-02` at 42 °C | Which status light is red? *(Printer_01; Printer_02 at 42 °C is mostly blue)* |
 
 ### B5 · The key experiment: data without identity
 
@@ -48,17 +47,17 @@ uv run scripts/make_events.py 17
 uv run scripts/live_state.py apply checkpoints/17/twin.usda out/ch17_events.jsonl --view contracts/base_17/view.json --mute fleet_binding.usda
 ```
 
-**Predict first**, then run it. *(Both events exist (in the live setup the console shows them), but the OpenUSD client reports `UNMATCHED (no prim carries this ID)`. No prim gets a temperature and both status lights stay grey.)*
+**Predict first**, then run it. *(Both events exist (in the live shop the edge monitor shows them), but the OpenUSD client reports `UNMATCHED (no prim carries this ID)`. No prim gets a temperature and both status lights stay grey.)*
 
 Now let's run the same command without `--mute`. The same events land on `Printer_01` and `Printer_02`. Nothing in the contract or the adapter changed. Only the binding layer came back. **Data finds its prim through composed identity, and only through it.**
 
-## C · Send a temperature by hand
+## C · Set a temperature by hand
 
-Next, let's write our own simulated readings:
+Next, let's choose the readings ourselves, with the shop of B still running:
 
-1. Edit a copy of [`contracts/readings/ch14_print_farm.jsonl`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/contracts/readings/ch14_print_farm.jsonl): give it **new** occurrence IDs and the values 40, 55, 61.
-2. Predict the color and the alarm for each. *(blue/no · reddish purple/no · red/yes)*
-3. Send it with `adapt` (or run it through [`offline_edge.py --contract contracts/base_14 … --output out/c.jsonl`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/offline_edge.py) and [`live_state.py apply … --view contracts/base_14/view.json`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/live_state.py)). Offline, `apply` prints each reading with its alarm, but only the **final** light color; to check each color, apply one reading at a time, or use the card in [chapter 14](14-presentation.md).
+1. In the fleet manager, set `PRN-01`'s chamber setpoint to 40, then 55, then 61 °C, and wait for the temperature to settle each time.
+2. Predict the color and the alarm for each, before you look. *(blue/no · reddish purple/no · red/yes)*
+3. Check each prediction in the edge monitor (the decision and the coloured dot) and, with an RTX GPU, in the live viewer (`live_3d.bat`). Offline, write a copy of [`contracts/readings/ch14_print_farm.jsonl`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/contracts/readings/ch14_print_farm.jsonl) with **new** occurrence IDs and these values, and run it through [`offline_edge.py --contract contracts/base_14 … --output out/c.jsonl`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/offline_edge.py) and [`live_state.py apply … --view contracts/base_14/view.json`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/live_state.py). `apply` prints each reading with its alarm, but only the **final** light color.
 
 ## D · Switch variants
 

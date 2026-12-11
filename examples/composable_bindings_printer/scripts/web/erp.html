@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ERP (mock)</title>
+<style>
+:root{--bg:#eef1f5;--card:#fff;--ink:#16202c;--mute:#5d6b7a;--line:#d5dbe3;--acc:#1c64b4;--ok:#1e7d32;--bad:#b3261e;--warn:#9a6700}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.5 Tahoma,"Segoe UI",sans-serif}
+header{background:var(--acc);color:#fff;padding:10px max(3vw,16px);display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline}
+header h1{font-size:18px;margin:0;font-weight:600}
+header span{font-size:13px;opacity:.85}
+nav{background:#dde3ea;padding:6px max(3vw,16px);font-size:13px;color:var(--mute)}
+main{padding:18px max(3vw,16px);max-width:1300px;margin:0 auto}
+.note{font-size:13px;color:var(--mute);margin:0 0 14px}
+.eq{background:var(--card);border:1px solid var(--line);margin-bottom:14px}
+.eq h2{font-size:15px;margin:0;padding:8px 12px;background:#f5f7fa;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.eq h2 code{font:600 15px Consolas,monospace}
+.eq dl{display:grid;grid-template-columns:9em minmax(0,1fr);gap:3px 12px;margin:0;padding:10px 12px;font-size:13.5px}
+.eq dt{color:var(--mute)}.eq dd{margin:0}
+form{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;padding:10px 12px 14px;border-top:1px solid var(--line)}
+form b{flex:1 1 100%;font-size:13.5px}
+label{display:grid;gap:2px;font-size:12.5px;color:var(--mute)}
+input,select{font:inherit;font-size:14px;padding:5px 8px;border:1px solid #aab4c0;border-radius:2px;min-height:34px;background:#fff;color:var(--ink)}
+input[type=number]{width:7em}
+button{font:inherit;font-size:14px;min-height:34px;padding:0 14px;border-radius:2px;border:1px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #f0a020;outline-offset:1px}
+.rel{font-size:12.5px;color:var(--mute)}
+h3{font-size:15px;margin:22px 0 8px}
+.log{background:var(--card);border:1px solid var(--line)}
+.log div{display:grid;grid-template-columns:5.5em minmax(0,1fr) minmax(0,16em);gap:10px;padding:6px 12px;border-bottom:1px solid var(--line);font-size:13px}
+.log div:first-child{color:var(--mute);background:#f5f7fa}
+.log code{font:12.5px Consolas,monospace;overflow-wrap:anywhere}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+@media(max-width:700px){.log div{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header><h1>ERP · Plant maintenance &amp; production orders</h1><span>Mock ERP for the tutorial · all records simulated</span></header>
+<nav>Equipment master data › Hall 1 › Additive manufacturing</nav>
+<main>
+<p class="note" id="hook">Change records are published to …</p>
+<div id="equipment"></div>
+<h3>Change records sent, in the ERP's own format</h3>
+<div class="log" id="log"><div><span>time</span><span>change record</span><span>webhook answer</span></div></div>
+</main>
+<script>
+{
+const q = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const MATERIALS = ["PLA", "PETG", "PETG-CF", "ABS", "TPU"];
+let built = false;
+
+function build(list) {
+  q("equipment").innerHTML = list.map(e => `
+    <section class="eq" id="e-${esc(e.equipment_no)}">
+      <h2><span>Equipment <code>${esc(e.equipment_no)}</code></span><span class="rel" data-f="rel"></span></h2>
+      <dl><dt>Description</dt><dd>${esc(e.description)}</dd><dt>Location</dt><dd>${esc(e.location)}</dd><dt>Cost centre</dt><dd>${esc(e.cost_centre)}</dd>
+        <dt>Next order</dt><dd data-f="next"></dd></dl>
+      <form data-e="${esc(e.equipment_no)}">
+        <b>Schedule the next order on this machine</b>
+        <label>Sales order<input name="order" id="o-${esc(e.equipment_no)}" value="${esc(e.next_order.order)}"></label>
+        <label>Material<select name="material" id="m-${esc(e.equipment_no)}">${MATERIALS.map(m => `<option${m === e.next_order.material ? " selected" : ""}>${m}</option>`).join("")}</select></label>
+        <label>Filament (g)<input name="filament_g" type="number" min="1" max="5000" id="g-${esc(e.equipment_no)}" value="${esc(e.next_order.filament_g)}"></label>
+        <button type="submit">Save and release</button>
+      </form>
+    </section>`).join("");
+  built = true;
+}
+function render(s) {
+  if (!built) build(s.equipment);
+  q("hook").textContent = `When you release an order, the ERP publishes a change record for the equipment to ${s.webhook}/erp. It doesn't know who listens there.`;
+  for (const e of s.equipment) {
+    const el = q("e-" + e.equipment_no); if (!el) continue;
+    const o = e.next_order;
+    el.querySelector("[data-f=next]").textContent = `${o.order}: ${o.filament_g} g ${o.material}`;
+    el.querySelector("[data-f=rel]").textContent = e.released ? "last released " + e.released.slice(11, 19) + " UTC" : "not released yet";
+  }
+}
+function logline(m) {
+  const ok = m.status === 202 && /^accepted/.test(m.detail || "");
+  const cls = ok ? "ok" : /^(rejected|unreachable)/.test(m.detail || "") || m.status !== 202 ? "bad" : "warn";
+  const row = document.createElement("div");
+  row.innerHTML = `<span>${esc((m.record.changed_at || "").slice(11, 19))}</span><code>${esc(JSON.stringify(m.record))}</code><span class="${cls}">${esc(m.status === 202 ? m.detail : m.status + ": " + m.detail)}</span>`;
+  const log = q("log"); log.insertBefore(row, log.children[1] || null);
+  while (log.children.length > 31) log.lastChild.remove();
+}
+q("equipment").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.target, no = f.dataset.e;
+  fetch("/api/release/" + no, {method: "POST", headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({order: f.order.value, material: f.material.value, filament_g: +f.filament_g.value})});
+});
+const es = new EventSource("/api/stream");
+es.onmessage = e => { const m = JSON.parse(e.data); if (m.kind === "state") render(m); else if (m.kind === "record") logline(m); };
+}
+</script>
+</body>
+</html>

@@ -49,31 +49,43 @@ It references **the same** `printer_type.usda`, which is why we kept the type id
 
 Now let's tell the edge about it. `PRN-02` must be added to the **existing** chamber event's asset list. A fragment cannot extend an existing event, so this is a base change (`contracts/base_17`), and the ERP fragment gets `EQ-4712` (`contracts/erp_17`). `--set` clears additions, so we re-add them. Because the catalog changes, we pass the new `bindings.json` explicitly: otherwise `configure --set` keeps the catalog path it used before.
 
+With the shop of chapter 16 still running:
+
 ```powershell
 uv run python reference_sample/reference.py configure --set contracts/base_17 --bindings contracts/base_17/bindings.json --state .runtime/printer
 uv run python reference_sample/reference.py configure --add contracts/extruder_15 --state .runtime/printer
 uv run python reference_sample/reference.py configure --add contracts/erp_17 --state .runtime/printer
-uv run python reference_sample/reference.py adapt --mapping contracts/adapters/print_farm.json --input contracts/readings/ch17_print_farm.jsonl --state .runtime/printer
-uv run python reference_sample/reference.py adapt --mapping contracts/adapters/erp.json --input contracts/readings/ch17_erp.jsonl --state .runtime/printer
 ```
 
-The last command sends the ERP record of the new printer, its next order `SO-2042` (150 g of PLA): `EQ-4712` resolves to `Printer_02`, just as `EQ-4711` resolves to `Printer_01`.
+On Windows: `live_contract.bat base_17` (it passes the catalog for you), `live_contract.bat +extruder_15` and `live_contract.bat +erp_17`.
+
+Now watch the edge monitor. `PRN-02` has been reporting all along, and every one of its chamber readings was rejected since chapter 11. From the next report on, they are **published**, and the latest-state panel shows a second printer. Nothing changed in the fleet manager or the adapter. In the ERP, release the next order of `EQ-4712`, `SO-2042` (150 g of PLA): this time it's accepted, and `EQ-4712` resolves to `Printer_02`, just as `EQ-4711` resolves to `Printer_01`. `PRN-07` is still rejected: it is not ours to show.
 
 **No new adapter code:** the same mapping carries `PRN-02` because the adapter copies the ID verbatim.
 
 ## Compare the two printers
 
-Offline, let's build this chapter's events with the edge stand-in and apply them. [`make_events.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/make_events.py) prints the [`offline_edge.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/offline_edge.py) commands it runs.
+Let's look at both on the stage, with the OpenUSD client on this chapter's checkpoint (stop it with Ctrl+C after a few seconds), and, if you have an RTX GPU, in the live viewer:
 
 ```powershell
-uv run scripts/make_events.py 17
-uv run scripts/live_state.py apply checkpoints/17/twin.usda out/ch17_events.jsonl --view contracts/base_17/view.json --snapshot out/ch17_snapshot
+uv run scripts/live_state.py listen checkpoints/17/twin.usda --state .runtime/printer
+.venv-viewer/Scripts/python ovui_viewer/viewer.py checkpoints/17/twin.usda --state .runtime/printer     # Windows: live_3d.bat
 ```
 
+Set `PRN-01` to 65 °C and leave `PRN-02` at 42 °C, and you get the picture below.
 
-```text
---8<-- "outputs/17_apply.txt"
-```
+??? example "Without the live apps: the readings from recorded files"
+
+    [`make_events.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/make_events.py) prints the [`offline_edge.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/offline_edge.py) commands it runs. With only the edge running, `reference.py adapt` sends `contracts/readings/ch17_print_farm.jsonl` (mapping `print_farm.json`) and `ch17_erp.jsonl` (mapping `erp.json`).
+
+    ```powershell
+    uv run scripts/make_events.py 17
+    uv run scripts/live_state.py apply checkpoints/17/twin.usda out/ch17_events.jsonl --view contracts/base_17/view.json --snapshot out/ch17_snapshot
+    ```
+
+    ```text
+    --8<-- "outputs/17_apply.txt"
+    ```
 
 | | Printer_01 | Printer_02 |
 |---|---|---|
@@ -82,7 +94,7 @@ uv run scripts/live_state.py apply checkpoints/17/twin.usda out/ch17_events.json
 | Fleet / ERP | PRN-01 / EQ-4711 | PRN-02 / EQ-4712 |
 | Chamber (simulated) | 65 °C → red, alarm | 42 °C → mostly blue, no alarm |
 
-Let's render the chapter 17 snapshot to see it. Two identical printers, two identities, two lights: `Printer_01` on the left is red (65 °C), `Printer_02` on the right is blue (42 °C):
+Here is the chapter 17 snapshot, rendered with ovrtx. Two identical printers, two identities, two lights: `Printer_01` on the left is red (65 °C), `Printer_02` on the right is blue (42 °C):
 
 ![Two identical printers with a red and a blue StatusLight, rendered from the chapter 17 snapshot](img/render_17_two_printers.png)
 

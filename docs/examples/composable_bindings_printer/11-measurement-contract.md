@@ -49,11 +49,36 @@ The reference sample's base configuration needs four files. Simulation is option
 
 Notice **the shared keys**: the source ID (`print_farm` / `PRN-01`) and the metric name (`printer.chamberTemperature`). The same pair appears in the adapter, the contract, the catalog, the event and the USD `sourceIds`.
 
+## Start the edge with the contract
+
+Let's check the contract, then start the whole shop again, this time with the edge service and `base_11` as its contract:
+
+```powershell
+uv run python reference_sample/reference.py validate --config contracts/base_11
+uv run scripts/run_live.py --contract contracts/base_11 --open
+```
+
+`validate` prints `Valid event contract, rules, source IDs and view configurations`. On Windows, `live_edge.bat base_11` starts the edge on its own, and the other batch files of chapter 10 (without `--dry-run`) the rest.
+
+## Watch accepted and rejected readings
+
+Now the right-hand column of the edge monitor fills up:
+
+![The edge monitor with base_11: PRN-01's readings published, PRN-02's and PRN-07's rejected with HTTP 400](img/live_monitor_11.jpg)
+
+* `PRN-01`'s readings are **published**: the contract declares `(print_farm, PRN-01)`, the event type and the metric.
+* `PRN-07`'s readings are **rejected** with HTTP 400. The contract doesn't declare this printer, so the edge refuses its readings, however valid they look. Our twin will never show the test printer, and nobody had to filter it out by hand.
+* `PRN-02`'s readings are rejected too, for the same reason. It *is* our second shop-floor printer, but the contract doesn't know it yet. That changes in [chapter 17](17-second-printer.md), by changing the contract, not the fleet manager or the adapter.
+
+The fleet manager's export log shows the same answers. The edge itself only answers `400 Invalid source event`. The reason under it, *print_farm/PRN-07 is not in the contract*, is the adapter's own reading of the contract the edge publishes on `/producer-config`, so the monitor labels it as such.
+
+An undeclared **metric** fails the same way. In the fleet manager, tick **Export extruder data**: the printers now also report their nozzle temperature and spool, as a second kind of record. The edge rejects all of them, because the contract declares no extruder event type (*the contract declares no event type org.example.printfarm.extruder.v1*). We'll declare it in chapter 15. Untick the box again.
+
 ## Look at what the edge emits
 
-Once a reading passes validation, the edge publishes a **CloudEvents 1.0** envelope. `source` is `urn:example:source:<system>`, `subject` is the source-issued ID, and `data` holds one **OTLP-shaped gauge** per metric. This is the sample's own profile `urn:example:composable:metrics:2`, a manually implemented subset, not an OpenTelemetry SDK.
+Click a published row in the monitor to see the public event. The edge publishes a **CloudEvents 1.0** envelope. `source` is `urn:example:source:<system>`, `subject` is the source-issued ID, and `data` holds one **OTLP-shaped gauge** per metric. This is the sample's own profile `urn:example:composable:metrics:2`, a manually implemented subset, not an OpenTelemetry SDK.
 
-??? example "The event for the 54 °C reading (offline stand-in, same envelope as the sample)"
+??? example "The event for a 54 °C reading"
 
     ```json
     --8<-- "outputs/11_event.txt"
@@ -61,34 +86,26 @@ Once a reading passes validation, the edge publishes a **CloudEvents 1.0** envel
 
 Gauge semantics: a gauge is the latest value at a point in time, not a counter. Every event carries the observation time from the source.
 
-The service fans events out over an **event bus**. Each reader gets a **Server-Sent Events** stream that starts with a **snapshot** (latest retained events + catalog + view) followed by live events, so a late joiner is immediately consistent.
+The service fans events out over an **event bus**. Each reader gets a **Server-Sent Events** stream that starts with a **snapshot** (latest retained events + catalog + view) followed by live events, so a late joiner is immediately consistent. Reload the edge monitor's page to see it: the snapshot shows up as a blue line, *edge snapshot (initial)*, and the latest state is there at once. The monitor is just one reader. The sample brings another one, a console client. Start it in a second terminal and watch it print the same events:
 
-## Send one accepted and one rejected reading
+```powershell
+uv run python reference_sample/reference.py console --state .runtime/printer
+```
 
-Now let's test the contract with a reading it should accept and one it should reject:
+??? example "Without the live apps: accepted and rejected records from files"
 
-=== "With the reference sample"
+    With only the edge service running (`live_edge.bat base_11`, or `reference.py serve --config contracts/base_11 --state .runtime/printer`), the sample's own adapter sends recorded records:
 
     ```powershell
-    # terminal 1: service with this contract (no simulator needed: 'serve', not 'demo')
-    uv run python reference_sample/reference.py validate --config contracts/base_11
-    uv run python reference_sample/reference.py serve --config contracts/base_11 --state .runtime/printer
-    # terminal 2: an independent console reader
-    uv run python reference_sample/reference.py console --state .runtime/printer
-    # terminal 3: accepted, then rejected (PRN-07 is not declared)
     uv run python reference_sample/reference.py adapt --mapping contracts/adapters/print_farm.json --input contracts/readings/ch10_print_farm.jsonl --state .runtime/printer
     uv run python reference_sample/reference.py adapt --mapping contracts/adapters/print_farm.json --input contracts/readings/ch11_rejected.jsonl --state .runtime/printer
     ```
 
-    **You should see** (from the sample's code; see the [validation report](validation.md) for what was run): `validate` prints `Valid event contract, rules, source IDs and view configurations`; the first `adapt` prints `{"accepted": true}` and the console shows the 54.0 Cel reading for `print_farm/PRN-01`; the second prints `Source record 1 rejected: HTTP Error 400: Bad Request`, followed by the command's usage text, and exits with code 2. That exit code is the rejection, not a mistake in the command.
-
-=== "Offline stand-in"
+    The first prints `{"accepted": true}`; the second, with `PRN-07`, prints `Source record 1 rejected: HTTP Error 400: Bad Request`, followed by the command's usage text, and exits with code 2. That exit code is the rejection, not a mistake in the command. Without any service, the offline stand-in shows the same decisions:
 
     ```text
     --8<-- "outputs/11_rejected.txt"
     ```
-
-    An undeclared **metric** fails the same way. The nozzle sensor of chapter 15 sent too early:
 
     ```text
     --8<-- "outputs/11_undeclared_metric.txt"
@@ -103,7 +120,7 @@ flowchart LR
   A["adapter"] --> E["edge service: validate against<br/>events.json · bindings.json"]:::new
   E -- accepted --> B["event bus / SSE<br/>snapshot + live"]
   E -- rejected --> X["HTTP 400"]
-  B --> C1["console"]
+  B --> C1["edge monitor · console"]
   B --> C2["OpenUSD client (ch. 12)"]
   classDef new stroke:#2563eb,stroke-width:3px
 ```
@@ -112,7 +129,7 @@ All OpenUSD layers stay unchanged. The contract mentions no prim path.
 
 ## Where we are
 
-We now have validated, public events for `(print_farm, PRN-01)` and a console that shows them. The stage doesn't know about them yet. In the next chapter, let's write a small OpenUSD client that connects these events to the printer prim.
+We now have validated, public events for `(print_farm, PRN-01)`, and two readers that show them. The stage doesn't know about them yet. Leave the shop running. In the next chapter, let's write a small OpenUSD client that connects these events to the printer prim.
 
 !!! question "Discussion"
     The contract rejects `PRN-07`. Should a scene that contains a prim with `sourceIds.print_farm.id = PRN-07` be considered broken, or just unbound?

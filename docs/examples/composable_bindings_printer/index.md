@@ -40,6 +40,13 @@ Like any business of our size, we already run several information systems, and e
 | **ERP** | purchasing, accounting, our equipment records | `EQ-4711` | the next order and the filament it needs (chapter 16) |
 | **Maintenance** | planning service and keeping service records | `M-0815` | nothing yet: the ID is bound, but no data is connected |
 
+In this tutorial our systems are small mock apps that run on your machine: a fleet manager and an ERP, each with its own web page. Here is the fleet manager, with a card for each printer of our farm and, below, every record it publishes in its own format. You set the temperatures yourself, and from Part 2 on you watch the readings flow into the twin:
+
+<figure markdown>
+  ![The mock fleet manager: three printer cards, PRN-01 at 54 °C, PRN-02 at 42 °C and PRN-07 on the test bench at 35 °C, each with a chamber setpoint slider and buttons, and below them the export log of native records with the webhook's answers](img/live_fleet_manager.jpg)
+  <figcaption>The mock fleet manager. Each card is a printer with a setpoint slider; the export log lists every record it publishes and whether it was accepted. <code>PRN-07</code>, a test printer, is rejected: the twin doesn't know it.</figcaption>
+</figure>
+
 The printers themselves come from a **manufacturer**, the one party outside our organization. It describes the model once for all its customers; NVIDIA's SimReady printer plays that part here.
 
 None of our systems knows about 3D, and none of them knows the others' IDs. What we want is **one 3D view of our shop floor** in which each printer shows what our systems know about it right now: which machine it is, how hot it is, whether that's a problem. We want it without building yet another system that copies their data, and without a mapping table that someone has to keep up to date by hand.
@@ -87,7 +94,7 @@ We'll start by meeting the people behind each layer, then work through four part
 |---|---|---|
 | 0 · The project | [00](00-who-brings-what.md) | the roles, the phases and the hand-offs |
 | 1 · OpenUSD first | [01](01-product-asset.md)–[09](09-session-state.md) | product type, identity, placement, three binding layers, muting, an index, session state |
-| 2 · Connect to the physical world | [10](10-fleet-adapter.md)–[14](14-presentation.md), [consumers](consumers.md) | adapter, measurement contract, live events on the stage, alarm rule, status color, a dashboard and a historian |
+| 2 · Connect to the physical world | [10](10-fleet-adapter.md)–[14](14-presentation.md), [consumers](consumers.md) | a live print shop (mock fleet manager, edge service, edge monitor), adapter, measurement contract, live events on the stage, alarm rule, status color, a dashboard and a historian |
 | 3 · Extend by composition | [15](15-additional-measurement.md)–[18](18-variants.md) | a second metric, a second system, a second printer, alternative representations |
 | 4 · Synthesis | [Architecture](architecture.md), [Hands-on recap](exercises.md) | the whole picture and a final exercise |
 
@@ -108,6 +115,7 @@ Python, uv, the example files, usdview and the SimReady assets: [Set up your wor
 | CloudEvents + OTLP-shaped gauge envelope, SSE snapshot/live stream | [`scripts/live_state.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/live_state.py), a small OpenUSD client |
 | Kit client colors all renderable descendants of a bound prim in a session sublayer | this client writes `live:*` floats and colors only `<prim>/StatusLight` |
 | – | `assetInfo.serialNumber`, the `representation` variant set, the asset-local binding refactor |
+| `reference.py adapt` (reads a file, stops at the first rejection) | the live print shop: mock fleet manager and ERP with web pages, a webhook adapter using the sample's `adapt()`, an edge monitor ([`run_live.py`](https://github.com/perfectproducts/openusd_studierstube/blob/main/examples/composable_bindings_printer/scripts/run_live.py)) |
 
 **Diagram conventions.** In the composition diagrams, solid arrows are **sublayers** (one layer stack), dashed arrows are **references** (a new layer stack is composed onto a prim), and blue outlines mark what is new in a chapter. The figure at the top of each chapter is conceptual, not an OpenUSD render. In Part 1 and chapter 18 it shows the layer stack on the left, strongest on top, with one color per owner, and what is composed on `Printer_01` on the right; a **NEW** badge marks what the chapter adds. From chapter 10 to 17 it shows the event flow instead, from left to right: a source system's native record, the adapter, the edge service, the public event and the OpenUSD client with what it writes into the session layer. Blue marks what the chapter adds. The printer images inside the chapters are real ovrtx renders of the checkpoint files.
 
