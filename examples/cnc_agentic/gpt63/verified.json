@@ -1,0 +1,20 @@
+{
+  "frames": 5630,
+  "mesh_volume_mm3": 161869.76681736484,
+  "watertight": true,
+  "bounds_mm": [
+    [
+      -55.0,
+      -75.0,
+      -26.0
+    ],
+    [
+      55.0,
+      75.0,
+      -1.0
+    ]
+  ],
+  "max_volume_discrepancy_mm3": 0.0,
+  "usd_motion_verified": true,
+  "fmi_validation_passed": true
+}

@@ -1,0 +1,97 @@
+{
+  "frames": 5630,
+  "pose_keys": 10222,
+  "linear_moves": 4628,
+  "rapid_moves": 261,
+  "groups": {
+    "Fixed": 222,
+    "Table": 12,
+    "Head": 56,
+    "Saddle": 1,
+    "Tool": 1,
+    "Work": 1
+  },
+  "cross_group_pairs": 16641,
+  "stock_tiles": 192,
+  "stock_extent_samples": 10172,
+  "arm_ram_plane_gap_mm": 72.607,
+  "max_position_error_mm": 2.2744472971680807e-11,
+  "vertical_clearance_mm": {
+    "Head/ISO40_4": {
+      "Stock": 29.0,
+      "Table/Jaw0": 50.5,
+      "Table/Jaw2": 50.5,
+      "Table/Vise": 55.0,
+      "FMU highest remaining surface at video frames": 30.0
+    },
+    "Head/ISO40_0": {
+      "Stock": 122.0,
+      "Table/Jaw0": 143.5,
+      "Table/Jaw2": 143.5,
+      "Table/Vise": 148.0,
+      "FMU highest remaining surface at video frames": 123.0
+    },
+    "Head/Quill": {
+      "Stock": 146.5,
+      "Table/Jaw0": 168.0,
+      "Table/Jaw2": 168.0,
+      "Table/Vise": 172.5,
+      "FMU highest remaining surface at video frames": 147.5
+    },
+    "Cutter": {
+      "Stock": -19.0,
+      "Table/Jaw0": 2.5,
+      "Table/Jaw2": 2.5,
+      "Table/Vise": 7.0
+    }
+  },
+  "contacts": [
+    [
+      "Frame/Guide0",
+      "Head/Ram",
+      "guide or bearing"
+    ],
+    [
+      "Frame/Guide1",
+      "Head/Ram",
+      "guide or bearing"
+    ],
+    [
+      "Frame/Knee",
+      "Saddle/Slide",
+      "guide or bearing"
+    ],
+    [
+      "Table/Casting",
+      "Saddle/Slide",
+      "guide or bearing"
+    ],
+    [
+      "Table/Vise",
+      "Stock",
+      "clamp or seat"
+    ],
+    [
+      "Table/Jaw2",
+      "Stock",
+      "clamp or seat"
+    ],
+    [
+      "Table/Jaw0",
+      "Stock",
+      "clamp or seat"
+    ],
+    [
+      "Head/ISO40_4",
+      "Cutter",
+      "tool seat"
+    ],
+    [
+      "Cutter",
+      "Stock",
+      "FMU cutting"
+    ]
+  ],
+  "unresolved": [],
+  "scope": "Cross-motion groups. Conservative swept bounds include the whole starting stock and full rotating tool. Negative cutter-to-stock is programmed engagement. Fixed joins and components of each rigid subassembly are not self-tested."
+}

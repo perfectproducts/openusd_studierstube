@@ -1,0 +1,66 @@
+{
+  "program": "0 BEGIN PGM CORNER MM\n1 BLK FORM 0.1 Z X-30 Y-30 Z-20\n2 BLK FORM 0.2 X+30 Y+30 Z+0\n3 TOOL DEF 1 L+100 R+5\n4 TOOL CALL 1 Z S3000\n5 L X+0 Y+0 Z+5 R0 FMAX M3\n6 L X+20 Y+0 R0 F2400\n7 L X+20 Y+20 R0 F2400\n8 L Z+30 R0 FMAX M5\n9 END PGM CORNER MM",
+  "Claude_0.02": {
+    "midpoint_time_s": 0.5234338037624084,
+    "sample_gap_mm": 0.05572970810758665,
+    "around_corner": [
+      [
+        10.24,
+        19.779273,
+        0
+      ],
+      [
+        10.26,
+        19.996999,
+        0.055649
+      ],
+      [
+        10.28,
+        19.999434,
+        0.554373
+      ]
+    ]
+  },
+  "Claude_0.001": {
+    "midpoint_time_s": 0.5234338037623836,
+    "sample_gap_mm": 0.005691935975370654,
+    "around_corner": [
+      [
+        10.253,
+        19.987151,
+        0
+      ],
+      [
+        10.254,
+        19.994308,
+        0
+      ],
+      [
+        10.255,
+        19.995447,
+        0.00557
+      ]
+    ]
+  },
+  "GPT_0.001": {
+    "midpoint_time_s": 0.5,
+    "sample_gap_mm": 2.6290081223123707e-13,
+    "around_corner": [
+      [
+        0.544,
+        19.96,
+        0
+      ],
+      [
+        0.545,
+        20,
+        0
+      ],
+      [
+        0.546,
+        20,
+        0.04
+      ]
+    ]
+  }
+}

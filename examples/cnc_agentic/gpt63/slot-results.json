@@ -1,0 +1,113 @@
+{
+  "exact_mm3": 2035.6194490192343,
+  "trials": [
+    {
+      "model": "Claude",
+      "pitch": 0.4,
+      "segments": 1,
+      "offset": 0,
+      "mm3": 2035.4003204338258,
+      "pct_error": -0.010764712702759915,
+      "recut_mm3": 0
+    },
+    {
+      "model": "GPT",
+      "pitch": 0.4,
+      "segments": 1,
+      "offset": 0,
+      "mm3": 2104.3200000009006,
+      "pct_error": 3.3749211334548113,
+      "recut_mm3": 0
+    },
+    {
+      "model": "Claude",
+      "pitch": 0.4,
+      "segments": 80,
+      "offset": 0,
+      "mm3": 2035.4003204338262,
+      "pct_error": -0.010764712702737711,
+      "recut_mm3": 0
+    },
+    {
+      "model": "GPT",
+      "pitch": 0.4,
+      "segments": 80,
+      "offset": 0,
+      "mm3": 2104.3200000009006,
+      "pct_error": 3.3749211334548113,
+      "recut_mm3": 0
+    },
+    {
+      "model": "Claude",
+      "pitch": 0.4,
+      "segments": 80,
+      "offset": 0.2,
+      "mm3": 2034.9708867515626,
+      "pct_error": -0.03186068338972836,
+      "recut_mm3": 0
+    },
+    {
+      "model": "GPT",
+      "pitch": 0.4,
+      "segments": 80,
+      "offset": 0.2,
+      "mm3": 2036.1600000010176,
+      "pct_error": 0.02655461864660147,
+      "recut_mm3": 0
+    },
+    {
+      "model": "Claude",
+      "pitch": 0.5,
+      "segments": 1,
+      "offset": 0,
+      "mm3": 2034.7639832794666,
+      "pct_error": -0.04202483623252373,
+      "recut_mm3": 0
+    },
+    {
+      "model": "GPT",
+      "pitch": 0.5,
+      "segments": 1,
+      "offset": 0,
+      "mm3": 2037,
+      "pct_error": 0.06781969888483008,
+      "recut_mm3": 0
+    },
+    {
+      "model": "Claude",
+      "pitch": 0.5,
+      "segments": 80,
+      "offset": 0,
+      "mm3": 2034.7639832794666,
+      "pct_error": -0.04202483623252373,
+      "recut_mm3": 0
+    },
+    {
+      "model": "GPT",
+      "pitch": 0.5,
+      "segments": 80,
+      "offset": 0,
+      "mm3": 2037,
+      "pct_error": 0.06781969888483008,
+      "recut_mm3": 0
+    },
+    {
+      "model": "Claude",
+      "pitch": 0.5,
+      "segments": 80,
+      "offset": 0.25,
+      "mm3": 2035.1267631931696,
+      "pct_error": -0.024203238296927054,
+      "recut_mm3": 0
+    },
+    {
+      "model": "GPT",
+      "pitch": 0.5,
+      "segments": 80,
+      "offset": 0.25,
+      "mm3": 2124,
+      "pct_error": 4.341703014448384,
+      "recut_mm3": 0
+    }
+  ]
+}

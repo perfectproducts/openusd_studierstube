@@ -1,0 +1,78 @@
+{
+  "frames": 5630,
+  "housing_parts": 86,
+  "run": {
+    "Table": {
+      "swept_bounds_mm": [
+        [
+          -509.0,
+          -347.0,
+          818.0
+        ],
+        [
+          509.0,
+          347.0,
+          960.0
+        ]
+      ],
+      "nearest": "/VHF680/Frame/Knee",
+      "min_separation_mm": 72.5,
+      "rear_column_gap_mm": 183.0
+    },
+    "Saddle": {
+      "swept_bounds_mm": [
+        [
+          -395.0,
+          -304.0,
+          745.5
+        ],
+        [
+          395.0,
+          347.0,
+          818.0
+        ]
+      ],
+      "nearest": "/VHF680/Frame/Guide0",
+      "min_separation_mm": 182.0,
+      "rear_column_gap_mm": 183.0
+    }
+  },
+  "rated_XY": {
+    "Table": {
+      "swept_bounds_mm": [
+        [
+          -850.0,
+          -505.0,
+          818.0
+        ],
+        [
+          850.0,
+          505.0,
+          960.0
+        ]
+      ],
+      "nearest": "/VHF680/Frame/Left/Side",
+      "min_separation_mm": 3.5,
+      "rear_column_gap_mm": 25.0
+    },
+    "Saddle": {
+      "swept_bounds_mm": [
+        [
+          -395.0,
+          -462.0,
+          745.5
+        ],
+        [
+          395.0,
+          505.0,
+          818.0
+        ]
+      ],
+      "nearest": "/VHF680/Frame/Column",
+      "min_separation_mm": 25.0,
+      "rear_column_gap_mm": 25.0
+    }
+  },
+  "saddle_knee": "designed bearing contact",
+  "method": "Swept axis-aligned bounding boxes, fixed frame vs table including fixture and blank, plus separate saddle. XYZ gaps in mm."
+}

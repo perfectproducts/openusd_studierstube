@@ -1,0 +1,127 @@
+{
+  "Claude": {
+    "mesh_mm3": 600121.2076515914,
+    "watertight": true,
+    "consistent": true,
+    "aligned_bounds": [
+      [
+        -49.99999999809265,
+        -74.99999999809265,
+        -54.999999701976776
+      ],
+      [
+        50.00000149011612,
+        75.00000596046448,
+        -1.0728839691664938e-09
+      ]
+    ],
+    "areas": [
+      2506.871111299417,
+      2507.0257000202396,
+      2507.065315403297
+    ],
+    "mid_bounds": [
+      -48.00370572483716,
+      -69.00100140851802,
+      48.002173006534576,
+      67.34599471092224
+    ]
+  },
+  "GPT": {
+    "mesh_mm3": 161869.78521178348,
+    "watertight": true,
+    "consistent": true,
+    "aligned_bounds": [
+      [
+        -54.999999701976776,
+        -75.00000298023224,
+        -25.000000536441803
+      ],
+      [
+        54.999999701976776,
+        75.00000298023224,
+        -4.7497451305389404e-08
+      ]
+    ],
+    "areas": [
+      2577.9275779513673,
+      2577.927577951233,
+      2577.9275779465697
+    ],
+    "mid_bounds": [
+      -52.99993231892586,
+      -68.9999982714653,
+      52.99999937415123,
+      64.77964669466019
+    ]
+  },
+  "depth_mm": [
+    1.23,
+    9.13,
+    16.83
+  ],
+  "overlap": [
+    0.38231789788784976,
+    0.38233015221864014,
+    0.3823330524261753
+  ],
+  "width_scaled_mid_iou": 0.4324083862379724,
+  "VHF680_Controller.fmu": {
+    "variables": {
+      "parameter": 16,
+      "input": 4,
+      "output": 31
+    },
+    "files": [
+      "modelDescription.xml",
+      "binaries/win64/VHF680_Controller.dll",
+      "sources/controller.cpp",
+      "sources/fmi2_model.h",
+      "sources/klartext.h",
+      "resources/xmas_tree.h"
+    ]
+  },
+  "CNC_Milling_SDF.fmu": {
+    "variables": {
+      "parameter": 16,
+      "input": 16,
+      "output": 13
+    },
+    "files": [
+      "modelDescription.xml",
+      "binaries/win64/CNC_Milling_SDF.dll",
+      "sources/milling.cpp",
+      "sources/fmi2_model.h"
+    ]
+  },
+  "Controller.fmu": {
+    "variables": {
+      "input": 4,
+      "output": 4
+    },
+    "files": [
+      "modelDescription.xml",
+      "binaries/win64/Controller.dll"
+    ]
+  },
+  "Milling.fmu": {
+    "variables": {
+      "input": 5,
+      "output": 4,
+      "parameter": 4
+    },
+    "files": [
+      "modelDescription.xml",
+      "binaries/win64/Milling.dll"
+    ]
+  },
+  "Claude_csv": {
+    "rows": 9076,
+    "max_load": 119.523,
+    "rapid_flags": 0
+  },
+  "gpt_positive_phase_frames": 5630,
+  "flute0_twist_deg": 117.22715759277344,
+  "flute1_twist_deg": 117.22715759277344,
+  "flute2_twist_deg": 117.22715759277344
+}
