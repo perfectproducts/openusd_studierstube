@@ -3,11 +3,16 @@
 Files under examples/ are copied into the built site so the Examples chapter
 can embed and link them without duplicating them in docs/. Relative folder
 structure below the source directory is preserved.
+
+Markdown reports under examples/ are added to the build as regular pages,
+together with the images and data files they link to.
 """
 
 import shutil
 import zipfile
 from pathlib import Path
+
+from mkdocs.structure.files import File
 
 # (source directory relative to repo root, glob, target directory inside site)
 EXAMPLE_FILES = [
@@ -30,6 +35,25 @@ EXAMPLE_ZIPS = [
      "examples/two_pump_bindings/two_pump_bindings.zip",
      {".venv", "out", ".runtime", "__pycache__"}),
 ]
+
+
+# (directory relative to repo root, glob); site paths equal the repo paths
+EXAMPLE_PAGES = [
+    ("examples/cnc_agentic", "**/*.md"),
+    ("examples/cnc_agentic", "**/*.jpg"),
+    ("examples/cnc_agentic", "**/*.png"),
+    ("examples/cnc_agentic", "**/*.gif"),
+    ("examples/cnc_agentic", "**/*.json"),
+]
+
+
+def on_files(files, config, **kwargs):
+    root = Path(config["config_file_path"]).parent
+    for src_dir, pattern in EXAMPLE_PAGES:
+        for src in sorted((root / src_dir).glob(pattern)):
+            files.append(File(src.relative_to(root).as_posix(), str(root),
+                              config["site_dir"], config["use_directory_urls"]))
+    return files
 
 
 def on_post_build(config, **kwargs):

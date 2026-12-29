@@ -1,0 +1,16 @@
+{
+  "blocks": 4628,
+  "seconds": 1331.4855629001581,
+  "initial_mm3": 429000.0,
+  "removed_mm3": 267136.5,
+  "mesh_mm3": 161869.76668995156,
+  "closed": true,
+  "pitch": 0.5,
+  "wall_components": 1,
+  "voids": 1,
+  "iou": 0.9986422267481331,
+  "depth_histogram_mm": {
+    "19.0": 55697,
+    "1.0": 10303
+  }
+}

@@ -62,6 +62,12 @@ nav:
   - Examples:
     - examples/index.md
     - Agentic ABENE Modelling: examples/abene_agentic.md
+    - Agentic CNC Simulation:
+      - Overview: examples/cnc_agentic.md
+      - "Claude Opus 5.6: process report": examples/cnc_agentic/opus56/process.md
+      - "GPT-6.3: process report": examples/cnc_agentic/gpt63/ABENE-case-study.md
+      - "Claude Opus 5.6: comparison": examples/cnc_agentic/opus56/comparison.md
+      - "GPT-6.3: comparison": examples/cnc_agentic/gpt63/CNC-comparison.md
     - "3D Printer: Composable Digital Twin":
       - Overview: examples/composable_bindings_printer/index.md
       - Set up your workspace: examples/composable_bindings_printer/setup.md
