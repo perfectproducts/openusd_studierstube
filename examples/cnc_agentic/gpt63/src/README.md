@@ -31,3 +31,7 @@ To rebuild the DLLs, use an x64 Visual Studio developer shell with MSVC C++17 an
     .venv\Scripts\python -B build.py
 
 The build uses FMPy's FMI headers and generates stubs.inc from the installed headers. New GUIDs and archive timestamps mean rebuilt FMUs need functional validation rather than byte comparison. The prebuilt FMUs are included for normal use. No rendering, video, telemetry overlays or animated USD export are required.
+
+## License
+
+GNU Affero General Public License v3.0 (AGPL-3.0-only), copyright 2026 SyncTwin GmbH. You may use and change this work. If you pass it on, or let others use a changed version over a network, you must provide the source under the same license. See `LICENSE` and `NOTICE` in `examples/cnc_agentic` for the full terms and what they do not cover.

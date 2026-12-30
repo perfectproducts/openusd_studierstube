@@ -67,3 +67,7 @@ Results are written to `out/<program>/`:
 - The USD asset describes how the FMUs connect to its joints (`/Simulation`, `fmi:*` attributes). USD has no standard for this, so Omniverse does not run the FMUs by itself. `run_simulation.py` does.
 - `simulation.usda` replays the motion, so rigid-body physics is switched off in that file. The asset itself keeps its physics.
 - The final mesh can contain a few non-manifold edges where two surfaces touch within one voxel (none on the tree).
+
+## License
+
+GNU Affero General Public License v3.0 (AGPL-3.0-only), copyright 2026 SyncTwin GmbH. You may use and change this work. If you pass it on, or let others use a changed version over a network, you must provide the source under the same license. See `LICENSE` and `NOTICE` in `examples/cnc_agentic` for the full terms and what they do not cover.

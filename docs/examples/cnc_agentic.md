@@ -56,3 +56,8 @@ Times and volumes are not a score: each agent assumed its own block, tools and f
 
 !!! warning "Simulation only"
     Neither result has been compared with a real machine, and the agents reviewed their own work as well as each other's. GPT's report also states that an earlier draft drew on Claude's project; that draft was discarded and rebuilt.
+
+
+## License
+
+The code, CNC programs, FMUs and USD models of this example are free to use and change under the **GNU AGPL v3.0**. If you pass on a version, or let others use a changed one over a network, you must publish its source under the same license. Film frames, brand names and logos are not covered. The full terms are in `LICENSE` and `NOTICE` in the [example folder](https://github.com/perfectproducts/openusd_studierstube/tree/main/examples/cnc_agentic).
