@@ -1,0 +1,24 @@
+Agentic CNC simulation example
+Copyright (C) 2026 SyncTwin GmbH
+
+The code, CNC programs, FMUs and USD models in this folder and its subfolders
+are free software: you can redistribute them and/or modify them under the terms
+of the GNU Affero General Public License, version 3, as published by the Free
+Software Foundation. They come WITHOUT ANY WARRANTY. See the LICENSE file.
+
+In short (the LICENSE file is what counts):
+- You may use, study, change and share this work, also commercially.
+- If you pass on a version, changed or not, you must provide its source under
+  the same license.
+- If you let others use a changed version over a network, you must offer them
+  its source as well.
+
+Not covered by this license:
+- Frames from the reference video (https://www.youtube.com/watch?v=V4EFKOj-EkM)
+  shown in the reports. They belong to their owner.
+- Names, logos and trademarks of ABENE, HEIDENHAIN and others, including where
+  they appear on the machine model. No affiliation or endorsement is implied.
+- Third-party packages listed in the requirements files. They keep their own
+  licenses.
+
+The simulations are not certified for operating a real machine.

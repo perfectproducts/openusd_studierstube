@@ -1,0 +1,4 @@
+mdl 1.6;
+// Thin local module so the asset has no unanchored references; the materials are the standard Omniverse ones.
+export using ::OmniPBR import OmniPBR;
+export using ::OmniGlass import OmniGlass;

@@ -51,6 +51,8 @@ def on_files(files, config, **kwargs):
     root = Path(config["config_file_path"]).parent
     for src_dir, pattern in EXAMPLE_PAGES:
         for src in sorted((root / src_dir).glob(pattern)):
+            if "src" in src.relative_to(root / src_dir).parts:
+                continue  # agent source packages are not site pages
             files.append(File(src.relative_to(root).as_posix(), str(root),
                               config["site_dir"], config["use_directory_urls"]))
     return files
