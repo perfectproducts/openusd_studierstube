@@ -1,2 +1,5 @@
 # Windows batch files need CRLF line endings
 *.bat text eol=crlf
+
+# CNC programs compared byte for byte by the tests
+examples/cnc_agentic/gpt63/src/*.H -text

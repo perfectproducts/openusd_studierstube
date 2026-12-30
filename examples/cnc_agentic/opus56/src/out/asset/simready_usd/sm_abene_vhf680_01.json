@@ -1,0 +1,14 @@
+{
+ "identifier": "sm_abene_vhf680_01",
+ "version": "1.0.0",
+ "description": "ABENE VHF-680 CNC universal milling machine with controller FMU and material removal FMU",
+ "tags": [
+  "machine tool",
+  "cnc",
+  "milling machine",
+  "factory",
+  "fmi"
+ ],
+ "author": "cncsim",
+ "units": "m, kg, s"
+}

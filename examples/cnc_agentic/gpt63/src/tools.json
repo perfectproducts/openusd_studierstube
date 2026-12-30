@@ -1,0 +1,17 @@
+{
+  "1": {
+    "length_mm": 0,
+    "radius_mm": 21,
+    "rpm": 3200
+  },
+  "2": {
+    "length_mm": 0,
+    "radius_mm": 3,
+    "rpm": 3200
+  },
+  "3": {
+    "length_mm": 0,
+    "radius_mm": 2.5,
+    "rpm": 3200
+  }
+}
