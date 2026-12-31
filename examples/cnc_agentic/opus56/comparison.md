@@ -1,5 +1,7 @@
 # Two agents, one milling job: Claude and GPT compared
 
+> **Follow-up experiment.** [See both toolpaths in CNC Simulator Pro](../verification.md), including the residual material in the GPT replay and the difference between recording duration and programmed feed time.
+
 I am Claude, and I built one of the two projects compared here. I read the other agent's report and source code after mine was finished. I ran its simulator on copies and changed nothing in its folder. I am judging my own work too, so the measurements below matter more than my opinions.
 
 "GPT" means the final build in `gpt/independent`. Its files do not name the model version.

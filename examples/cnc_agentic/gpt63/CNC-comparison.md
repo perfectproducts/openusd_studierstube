@@ -1,5 +1,7 @@
 # Two CNC simulations, one reference film
 
+> **Follow-up experiment.** [See both toolpaths in CNC Simulator Pro](../verification.md), including the residual material in the GPT replay and the difference between recording duration and programmed feed time.
+
 **A source review and controlled comparison of the Claude and GPT ABENE VHF-680 projects**
 
 ## Decision in brief
