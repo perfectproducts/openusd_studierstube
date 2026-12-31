@@ -33,7 +33,7 @@ Today, only Claude’s simulation estimates cutting force and models axis accele
 
 ## Try other parts and tools
 
-- **Run a completely different program without a reference video.** This would show how well the virtual machine handles a new part. *([Keijo L.](https://www.linkedin.com/posts/michael-wagner-64873328_genai-openusd-digitaltwin-activity-7543698350584307713-yKjp))*
+- **Run a real-world program without a reference video.** Claude’s simulation already runs three small [sample programs](https://github.com/perfectproducts/openusd_studierstube/tree/main/examples/cnc_agentic/opus56/src/programs): a contour plate, a drilled flange, and a drilled and reamed plate. A program from a workshop would be a harder test. *([Keijo L.](https://www.linkedin.com/posts/michael-wagner-64873328_genai-openusd-digitaltwin-activity-7543698350584307713-yKjp))*
 - **Accept a workshop’s own STEP model and toolpath.** *(Asked by [Md Belal Hossain](https://www.linkedin.com/posts/michael-wagner-64873328_openusd-genai-santafacturing-activity-7541166505242025984-LNfp))* Going from CAD to a cut part would also help owners of older machines. *([Kai Justice](https://www.linkedin.com/posts/michael-wagner-64873328_openusd-genai-santafacturing-activity-7541166505242025984-LNfp))*
 - **Replay the programs in a second simulator**, such as Vericut or SprutCAM X. *([Mike Ponomarenko](https://www.linkedin.com/posts/michael-wagner-64873328_openusdstudierstube-genai-digitaltwin-activity-7544026760632279040-NP9B))*
 
