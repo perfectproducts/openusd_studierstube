@@ -64,6 +64,10 @@ Times and volumes are not a score: each agent assumed its own block, tools and f
 
 We also replayed both toolpaths in a separate simulator. Both adapted programs ran to completion, and the GPT replay showed a thin sliver of material still standing inside the tree. See [Verification with CNC Simulator Pro](cnc_agentic/verification.md).
 
+## Next steps
+
+Comments on our LinkedIn posts suggest where to go from here: comparing both parts against the same CAD model, measuring on a real machine, and modelling more of the physics. See [Next steps](cnc_agentic/next_steps.md). We are still looking for someone who can contribute real machining data.
+
 ## License
 
 The code, CNC programs, FMUs and USD models of this example are free to use and change under the **GNU AGPL v3.0**. If you pass on a version, or let others use a changed one over a network, you must publish its source under the same license. Film frames, brand names and logos are not covered. The full terms are in `LICENSE` and `NOTICE` in the [example folder](https://github.com/perfectproducts/openusd_studierstube/tree/main/examples/cnc_agentic).

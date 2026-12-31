@@ -71,6 +71,7 @@ nav:
         - Opus-vs-GPT: examples/cnc_agentic/opus56/comparison.md
         - GPT-vs-Opus: examples/cnc_agentic/gpt63/CNC-comparison.md
       - Verification: examples/cnc_agentic/verification.md
+      - Next Steps: examples/cnc_agentic/next_steps.md
     - "3D Printer: Composable Digital Twin":
       - Overview: examples/composable_bindings_printer/index.md
       - Set up your workspace: examples/composable_bindings_printer/setup.md
