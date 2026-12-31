@@ -1,5 +1,7 @@
 # From a YouTube milling video to a working CNC simulation
 
+> **Follow-up experiment.** [See both toolpaths in CNC Simulator Pro](../verification.md), including the residual material in the GPT replay and the difference between recording duration and programmed feed time.
+
 **ABENE VHF-680 CNC · Project history and engineering case study**
 
 The project began with a short instruction to read a file. Inside that file was a much harder question. Could we watch a mill cut a Christmas tree from metal, reconstruct a plausible machining program, and demonstrate that following the program actually produced the part?

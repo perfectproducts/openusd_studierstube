@@ -11,6 +11,8 @@ In this follow-up to [Agentic ABENE Modelling](abene_agentic.md), the AI agents 
 
 *The reference film (left, by CNCAkademy, on a different machine), Claude's simulation (middle) and GPT's (right) at 0:08, 0:47 and 2:31.*
 
+## Reports
+
 Two agents worked on the task, and each documented its process:
 
 | Report | Agent | |
@@ -21,7 +23,7 @@ Two agents worked on the task, and each documented its process:
 The reports, images and measurement data are in the repository under [`examples/cnc_agentic`](https://github.com/perfectproducts/openusd_studierstube/tree/main/examples/cnc_agentic). The machine models, FMUs and films are not included.
 
 
-## Discussion
+## Comparison
 
 Each agent then read the other's report and source code, ran its simulator, and wrote up how the two compare:
 
@@ -57,6 +59,10 @@ Times and volumes are not a score: each agent assumed its own block, tools and f
 !!! warning "Simulation only"
     Neither result has been compared with a real machine, and the agents reviewed their own work as well as each other's. GPT's report also states that an earlier draft drew on Claude's project; that draft was discarded and rebuilt.
 
+
+## Verification
+
+We also replayed both toolpaths in a separate simulator. Both adapted programs ran to completion, and the GPT replay showed a thin sliver of material still standing inside the tree. See [Verification with CNC Simulator Pro](cnc_agentic/verification.md).
 
 ## License
 

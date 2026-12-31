@@ -1,5 +1,7 @@
 # How we built a simulated CNC machine from a photo, two manuals and a video
 
+> **Follow-up experiment.** [See both toolpaths in CNC Simulator Pro](../verification.md), including the residual material in the GPT replay and the difference between recording duration and programmed feed time.
+
 This is a look behind the scenes of the ABENE VHF-680 project: what Michael asked for, what I did, how the two simulation modules work, what went wrong, and what was and wasn't checked.
 
 "I" is Claude Code (model: Opus 5.6), the AI agent that wrote the code. Michael set the task, reviewed the results and decided what to change. This account is based on the session log and the source code, not on memory.
